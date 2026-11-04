@@ -31,39 +31,40 @@ const STATS = [
 function HomePage() {
   return (
     <>
-      <section className="relative flex min-h-svh items-center overflow-hidden">
-        <img
-          src={heroImg}
-          alt="Balzaal van Luxury Venues met kristallen kroonluchters en gedekte tafels"
-          className="absolute inset-0 h-full w-full object-cover"
-          width={1920}
-          height={1088}
-          fetchPriority="high"
-        />
-        <div className="bg-hero-overlay absolute inset-0" aria-hidden />
-        <div className="container-lux relative z-10 pt-24 text-center">
-          <Reveal y={40}>
+      <section className="relative overflow-hidden bg-cream">
+        <div className="container-lux grid items-center gap-12 pb-16 pt-32 lg:min-h-svh lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-36">
+          <Reveal y={40} className="relative z-10">
             <p className="eyebrow mb-8">Luxury Venues Utrecht</p>
-            <h1 className="mx-auto max-w-5xl text-4xl leading-[1.02] text-foreground sm:text-6xl md:text-8xl lg:text-[7.5rem]">
+            <h1 className="max-w-2xl text-4xl leading-[1.02] text-foreground sm:text-6xl lg:text-7xl xl:text-[6.25rem]">
               Waar Uw Droom <em className="text-gold-gradient font-light">Werkelijkheid</em> Wordt
             </h1>
-            <GoldDivider className="mt-10" />
-            <p className="mx-auto mt-10 max-w-2xl text-base leading-relaxed text-foreground/80 md:text-lg">
+            <GoldDivider className="mt-10 justify-start" />
+            <p className="mt-10 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
               Luxury Venues Utrecht — specialist in bruiloften en exclusieve evenementen sinds 2000
             </p>
-            <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button asChild variant="goldOutline" size="xl">
-                <Link to="/zalen">Ontdek Onze Zalen</Link>
-              </Button>
+            <div className="mt-12 flex flex-col gap-4 sm:flex-row">
               <Button asChild variant="gold" size="xl">
                 <Link to="/planner">Plan Uw Evenement</Link>
               </Button>
+              <Button asChild variant="goldOutline" size="xl">
+                <Link to="/zalen">Ontdek Onze Zalen</Link>
+              </Button>
             </div>
           </Reveal>
-        </div>
-        <div className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex" aria-hidden>
-          <span className="eyebrow text-[0.55rem] text-foreground/60">Scroll</span>
-          <span className="h-14 w-px bg-gradient-to-b from-gold to-transparent" />
+          <div className="relative aspect-[4/3] overflow-hidden lg:absolute lg:bottom-0 lg:right-0 lg:top-24 lg:aspect-auto lg:w-[48%]">
+            <img
+              src={heroImg}
+              alt="Balzaal van Luxury Venues met kristallen kroonluchters en gedekte tafels"
+              className="h-full w-full object-cover"
+              width={1920}
+              height={1088}
+              fetchPriority="high"
+            />
+            <div className="absolute bottom-6 left-6 border border-border-gold/60 bg-card/90 px-6 py-4 shadow-soft backdrop-blur-md md:bottom-10 md:left-10">
+              <p className="font-display text-2xl text-foreground">Tot 750 gasten</p>
+              <p className="eyebrow mt-1 text-[0.58rem]">Drie balzalen · Utrecht</p>
+            </div>
+          </div>
         </div>
       </section>
 

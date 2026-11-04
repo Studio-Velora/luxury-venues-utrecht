@@ -18,7 +18,7 @@ const MAIN_LINKS = [
 ] as const;
 
 const navLink =
-  "whitespace-nowrap text-[0.7rem] font-normal uppercase tracking-[0.2em] text-foreground/80 transition-colors duration-500 hover:text-gold-dark data-[status=active]:text-gold";
+  "whitespace-nowrap text-[0.7rem] font-normal uppercase tracking-[0.2em] text-foreground/70 transition-colors duration-500 hover:text-gold data-[status=active]:text-gold-dark";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -40,7 +40,7 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-700",
         scrolled
-          ? "border-b border-border-gold/40 bg-background/90 py-3 backdrop-blur-xl"
+          ? "border-b border-border bg-card/95 py-3 shadow-sm backdrop-blur-md"
           : "border-b border-transparent bg-transparent py-6",
       )}
     >
@@ -57,7 +57,7 @@ export function SiteHeader() {
               <ChevronDown className="size-3 transition-transform duration-500 group-hover:rotate-180" aria-hidden />
             </Link>
             <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-5 opacity-0 transition-all duration-500 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="bg-card border border-border shadow-sm min-w-56 p-3 shadow-deep">
+              <ul className="min-w-56 border border-border-gold/50 bg-card p-3 shadow-deep">
                 {OCCASION_LINKS.map((l) => (
                   <li key={l.slug}>
                     <Link
@@ -101,7 +101,7 @@ export function SiteHeader() {
                 <Menu className="size-6" aria-hidden />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full border-l border-border-gold/50 bg-background p-0 sm:max-w-md [&>button]:hidden">
+            <SheetContent side="right" className="w-full border-l border-border-gold/50 bg-card p-0 sm:max-w-md [&>button]:hidden">
               <SheetTitle className="sr-only">Navigatie</SheetTitle>
               <div className="flex items-center justify-between border-b border-border px-6 py-6">
                 <span className="font-display text-2xl text-foreground">Luxury Venues</span>
