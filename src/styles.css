@@ -197,7 +197,8 @@
   --muted: var(--paper-deep);
   --muted-foreground: oklch(0.159 0 0 / 68%);
   --gold: var(--gold-deep);
-  --gold-light: oklch(0.68 0.095 78);
+  --gold-light: oklch(0.63 0.09 76);
+  --eyebrow: oklch(0.52 0.08 72);
   --accent: oklch(0.6 0.09 74 / 10%);
   --accent-foreground: var(--gold-deep);
   --border: oklch(0.159 0 0 / 12%);
@@ -221,7 +222,7 @@
   font-weight: 500;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--eyebrow, var(--gold));
 }
 
 @utility text-gold-gradient {

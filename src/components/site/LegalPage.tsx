@@ -40,7 +40,7 @@ export function LegalPage({ eyebrow, title, updated, intro, toc, children }: Pro
               ))}
             </ol>
           </aside>
-          <article className="prose-lux max-w-3xl text-ink/80">{children}</article>
+          <article className="prose-lux max-w-3xl">{children}</article>
         </div>
       </div>
     </section>
