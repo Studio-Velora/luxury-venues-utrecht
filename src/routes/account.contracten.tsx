@@ -22,7 +22,7 @@ function ContractsPage() {
   return (
     <div>
       <p className="eyebrow">Mijn Contracten</p>
-      <h1 className="mt-4 text-5xl text-cream md:text-6xl">Uw contracten</h1>
+      <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Uw contracten</h1>
       <p className="mt-4 text-muted-foreground">Contracten verschijnen hier zodra uw eventmanager ze heeft opgesteld.</p>
 
       <div className="mt-12 space-y-4">
@@ -35,13 +35,13 @@ function ContractsPage() {
           </div>
         )}
         {data?.map((c) => (
-          <article key={c.id} className="glass flex flex-wrap items-center justify-between gap-6 p-6 md:p-8">
+          <article key={c.id} className="bg-card border border-border shadow-sm flex flex-wrap items-center justify-between gap-6 p-6 md:p-8">
             <div className="flex items-start gap-5">
               <FileText className="mt-1 size-6 text-gold" strokeWidth={1.2} aria-hidden />
               <div>
-                <h2 className="font-display text-2xl text-cream">{c.title}</h2>
+                <h2 className="font-display text-2xl text-foreground">{c.title}</h2>
                 <p className="mt-1 text-sm text-muted-foreground">Opgesteld op {format(new Date(c.created_at), "d MMMM yyyy", { locale: nl })}</p>
-                <p className={`mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] ${c.signed ? "text-success" : "text-gold-light"}`}>
+                <p className={`mt-3 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] ${c.signed ? "text-success" : "text-gold"}`}>
                   {c.signed ? <CheckCircle2 className="size-4" aria-hidden /> : <Clock3 className="size-4" aria-hidden />}
                   {c.signed ? "Ondertekend" : "Wacht op ondertekening"}
                 </p>

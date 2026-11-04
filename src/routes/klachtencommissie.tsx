@@ -55,7 +55,7 @@ function KlachtenPage() {
       <div className="container-lux">
         <Reveal className="max-w-3xl">
           <p className="eyebrow mb-6">Klachtencommissie</p>
-          <h1 className="text-5xl text-cream md:text-7xl">Uw Ervaring Telt</h1>
+          <h1 className="text-5xl text-foreground md:text-7xl">Uw Ervaring Telt</h1>
           <div className="gold-rule mt-8 w-28" />
           <p className="mt-8 text-lg leading-relaxed text-muted-foreground">
             Wij doen er alles aan om uw evenement vlekkeloos te laten verlopen. Bent u toch ergens niet tevreden
@@ -65,26 +65,26 @@ function KlachtenPage() {
       </div>
     </div>
 
-    <section className="section-y section-light">
+    <section className="section-y bg-cream">
       <div className="container-lux">
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
-            <h2 className="text-4xl text-cream">De procedure</h2>
+            <h2 className="text-4xl text-foreground">De procedure</h2>
             <ol className="mt-10 space-y-8">
               {STEPS.map((s, i) => (
                 <Reveal key={s.t} delay={i * 0.08}>
                   <li className="flex gap-6 border-b border-border pb-8">
                     <span className="font-display text-4xl text-gold">{i + 1}</span>
                     <div>
-                      <h3 className="text-2xl text-cream">{s.t}</h3>
+                      <h3 className="text-2xl text-foreground">{s.t}</h3>
                       <p className="mt-2 text-muted-foreground">{s.d}</p>
                     </div>
                   </li>
                 </Reveal>
               ))}
             </ol>
-            <p className="mt-10 border-l border-gold pl-6 text-cream/85">
-              Reactietijd: <strong className="font-medium text-gold-light">binnen 5 werkdagen</strong>. U kunt uw
+            <p className="mt-10 border-l border-gold pl-6 text-foreground/85">
+              Reactietijd: <strong className="font-medium text-gold">binnen 5 werkdagen</strong>. U kunt uw
               klacht ook mailen naar{" "}
               <a href={`mailto:${CONTACT.email}`} className="link-gold text-gold">
                 {CONTACT.email}
@@ -100,7 +100,7 @@ function KlachtenPage() {
               </FormSuccess>
             ) : (
               <form onSubmit={onSubmit} className="space-y-8 border border-border bg-card p-8 shadow-sm md:p-12" noValidate>
-                <h2 className="text-3xl text-cream">Klacht indienen</h2>
+                <h2 className="text-3xl text-foreground">Klacht indienen</h2>
                 <Field label="Naam" htmlFor="k-name" error={errors.name}>
                   <Input id="k-name" name="name" autoComplete="name" maxLength={100} className={fieldClass} />
                 </Field>

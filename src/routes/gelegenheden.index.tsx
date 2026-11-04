@@ -40,13 +40,13 @@ function GelegenhedenPage() {
                 <div className={`relative min-h-72 overflow-hidden ${i % 2 === 1 ? "md:order-2" : ""}`}>
                   <img src={o.image} alt={o.name} loading="lazy" width={1600} height={1008} className="img-zoom absolute inset-0 h-full w-full object-cover" />
                 </div>
-                <div className="flex flex-col justify-center bg-surface p-10 md:p-16">
+                <div className="flex flex-col justify-center bg-card p-10 md:p-16">
                   <div className="flex items-center gap-4">
                     <o.icon className="size-6 text-gold" strokeWidth={1.2} aria-hidden />
                     <span className="eyebrow">0{i + 1}</span>
                   </div>
-                  <h2 className="mt-8 text-5xl text-cream md:text-6xl">{o.name}</h2>
-                  <p className="mt-4 font-display text-2xl italic text-gold-light">{o.heroSubtitle}</p>
+                  <h2 className="mt-8 text-5xl text-foreground md:text-6xl">{o.name}</h2>
+                  <p className="mt-4 font-display text-2xl italic text-gold">{o.heroSubtitle}</p>
                   <p className="mt-6 leading-relaxed text-muted-foreground">{o.intro[0]}</p>
                   <span className="link-gold mt-10 inline-flex w-fit items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold">
                     Ontdek {o.name.toLowerCase()} <ArrowRight className="size-3.5" aria-hidden />

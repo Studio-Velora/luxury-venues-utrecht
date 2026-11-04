@@ -46,11 +46,11 @@ function OverOnsPage() {
     <>
       <PageHero eyebrow="Over Ons" title="Gastvrijheid Als Levenswerk" subtitle="Een familiebedrijf met de allure van een grand hotel en de warmte van een thuiskomst." image={heroImg} />
 
-      <section className="section-y section-light">
+      <section className="section-y bg-background">
         <div className="container-lux grid gap-16 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">Geschiedenis</p>
-            <h2 className="text-4xl text-cream md:text-5xl">Opgericht in 2000 met één droom: mensen een onvergetelijke dag bezorgen</h2>
+            <h2 className="text-4xl text-foreground md:text-5xl">Opgericht in 2000 met één droom: mensen een onvergetelijke dag bezorgen</h2>
             <p className="mt-8 leading-relaxed text-muted-foreground">
               Wat begon als een enkele zaal in Utrecht, groeide uit tot een begrip in de Nederlandse
               evenementenwereld. Generaties bruidsparen, bedrijven en families vonden bij ons het decor voor hun
@@ -72,20 +72,20 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y relative overflow-hidden bg-surface">
+      <section className="section-y relative overflow-hidden bg-cream">
         <div className="container-lux grid items-center gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <Reveal className="relative">
             <div className="overflow-hidden border border-border-gold/50">
               <img src={ballroomImg} alt="Balzaal van Luxury Venues" loading="lazy" width={1920} height={1088} className="aspect-[4/5] w-full object-cover" />
             </div>
-            <div className="glass absolute -bottom-8 -right-4 px-8 py-6 md:-right-8">
-              <p className="font-display text-2xl text-cream">Arie Omar</p>
+            <div className="bg-card border border-border shadow-sm absolute -bottom-8 -right-4 px-8 py-6 md:-right-8">
+              <p className="font-display text-2xl text-foreground">Arie Omar</p>
               <p className="eyebrow mt-1 text-[0.58rem]">CEO Luxury Venues</p>
             </div>
           </Reveal>
           <Reveal delay={0.15}>
             <Quote className="size-10 text-gold" strokeWidth={1} aria-hidden />
-            <blockquote className="mt-8 font-display text-4xl italic leading-tight text-cream md:text-5xl">
+            <blockquote className="mt-8 font-display text-4xl italic leading-tight text-foreground md:text-5xl">
               We think for you, we think with you, we think of you.
             </blockquote>
             <GoldDivider className="mt-10 justify-start" />
@@ -106,14 +106,14 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y section-light">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Onze waarden" title="Drie pijlers onder alles wat wij doen" />
           <div className="mt-20 grid gap-6 md:grid-cols-3">
             {VALUES.map((v, i) => (
-              <Reveal key={v.name} delay={i * 0.12} className="glass h-full p-10 text-center">
+              <Reveal key={v.name} delay={i * 0.12} className="bg-card border border-border shadow-sm h-full p-10 text-center">
                 <v.icon className="mx-auto size-8 text-gold" strokeWidth={1.1} aria-hidden />
-                <h3 className="mt-8 text-4xl text-cream">{v.name}</h3>
+                <h3 className="mt-8 text-4xl text-foreground">{v.name}</h3>
                 <p className="mt-5 leading-relaxed text-muted-foreground">{v.text}</p>
               </Reveal>
             ))}
@@ -121,16 +121,16 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y section-light border-t border-border-gold">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Het team" title="De mensen achter uw evenement" text="Een vast team van specialisten dat elkaar blind begrijpt." />
           <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-3">
             {TEAM.map((m, i) => (
-              <Reveal key={m.name} delay={(i % 3) * 0.1} className="group border border-border bg-surface p-8 text-center transition-colors duration-700 hover:border-gold/60 md:p-12">
-                <div className="mx-auto flex size-24 items-center justify-center rounded-full border border-gold/60 font-display text-3xl text-gold transition-colors duration-700 group-hover:bg-gold group-hover:text-ink md:size-28">
+              <Reveal key={m.name} delay={(i % 3) * 0.1} className="group border border-border bg-card p-8 text-center transition-colors duration-700 hover:border-gold/60 md:p-12">
+                <div className="mx-auto flex size-24 items-center justify-center rounded-full border border-gold/60 font-display text-3xl text-gold transition-colors duration-700 group-hover:bg-gold group-hover:text-primary-foreground md:size-28">
                   {m.initials}
                 </div>
-                <p className="mt-8 font-display text-2xl text-cream">{m.name}</p>
+                <p className="mt-8 font-display text-2xl text-foreground">{m.name}</p>
                 <p className="eyebrow mt-2 text-[0.58rem] text-muted-foreground">{m.role}</p>
               </Reveal>
             ))}

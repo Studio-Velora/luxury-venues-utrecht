@@ -5,9 +5,9 @@ export function AuthCard({ eyebrow, title, subtitle, children, footer }: { eyebr
   return (
     <div className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 pb-20 pt-36">
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" aria-hidden />
-      <Reveal className="glass relative w-full max-w-md p-8 shadow-deep md:p-12">
+      <Reveal className="bg-card border border-border shadow-sm relative w-full max-w-md p-8 shadow-deep md:p-12">
         <p className="eyebrow text-center">{eyebrow}</p>
-        <h1 className="mt-5 text-center text-4xl text-cream md:text-5xl">{title}</h1>
+        <h1 className="mt-5 text-center text-4xl text-foreground md:text-5xl">{title}</h1>
         <div className="gold-rule mx-auto mt-6 w-16" />
         {subtitle && <p className="mt-6 text-center text-sm text-muted-foreground">{subtitle}</p>}
         <div className="mt-10">{children}</div>

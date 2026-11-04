@@ -31,48 +31,49 @@ const STATS = [
 function HomePage() {
   return (
     <>
-      <section className="relative flex min-h-svh items-center overflow-hidden">
-        <img
-          src={heroImg}
-          alt="Balzaal van Luxury Venues met kristallen kroonluchters en gedekte tafels"
-          className="absolute inset-0 h-full w-full object-cover"
-          width={1920}
-          height={1088}
-          fetchPriority="high"
-        />
-        <div className="bg-hero-overlay absolute inset-0" aria-hidden />
-        <div className="container-lux relative z-10 pt-24 text-center">
-          <Reveal y={40}>
+      <section className="relative overflow-hidden bg-cream">
+        <div className="container-lux grid items-center gap-12 pb-16 pt-32 lg:min-h-svh lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-36">
+          <Reveal y={40} className="relative z-10">
             <p className="eyebrow mb-8">Luxury Venues Utrecht</p>
-            <h1 className="mx-auto max-w-5xl text-4xl leading-[1.02] text-cream sm:text-6xl md:text-8xl lg:text-[7.5rem]">
+            <h1 className="max-w-2xl text-4xl leading-[1.02] text-foreground sm:text-6xl lg:text-7xl xl:text-[6.25rem]">
               Waar Uw Droom <em className="text-gold-gradient font-light">Werkelijkheid</em> Wordt
             </h1>
-            <GoldDivider className="mt-10" />
-            <p className="mx-auto mt-10 max-w-2xl text-base leading-relaxed text-cream/80 md:text-lg">
+            <GoldDivider className="mt-10 justify-start" />
+            <p className="mt-10 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
               Luxury Venues Utrecht — specialist in bruiloften en exclusieve evenementen sinds 2000
             </p>
-            <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button asChild variant="goldOutline" size="xl">
-                <Link to="/zalen">Ontdek Onze Zalen</Link>
-              </Button>
+            <div className="mt-12 flex flex-col gap-4 sm:flex-row">
               <Button asChild variant="gold" size="xl">
                 <Link to="/planner">Plan Uw Evenement</Link>
               </Button>
+              <Button asChild variant="goldOutline" size="xl">
+                <Link to="/zalen">Ontdek Onze Zalen</Link>
+              </Button>
             </div>
           </Reveal>
-        </div>
-        <div className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex" aria-hidden>
-          <span className="eyebrow text-[0.55rem] text-cream/60">Scroll</span>
-          <span className="h-14 w-px bg-gradient-to-b from-gold to-transparent" />
+          <div className="relative aspect-[4/3] overflow-hidden lg:absolute lg:bottom-0 lg:right-0 lg:top-24 lg:aspect-auto lg:w-[48%]">
+            <img
+              src={heroImg}
+              alt="Balzaal van Luxury Venues met kristallen kroonluchters en gedekte tafels"
+              className="h-full w-full object-cover"
+              width={1920}
+              height={1088}
+              fetchPriority="high"
+            />
+            <div className="absolute bottom-6 left-6 border border-border-gold/60 bg-card px-6 py-4 shadow-soft md:bottom-10 md:left-10">
+              <p className="font-display text-2xl text-foreground">Tot 750 gasten</p>
+              <p className="eyebrow mt-1 text-[0.58rem]">Drie balzalen · Utrecht</p>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Intro strip */}
-      <section className="section-y section-light">
+      <section className="section-y bg-background">
         <div className="container-lux grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
             <p className="eyebrow mb-6">Sinds 2000</p>
-            <h2 className="text-4xl text-cream md:text-6xl">
+            <h2 className="text-4xl text-foreground md:text-6xl">
               Al meer dan 25 jaar de specialist in onvergetelijke momenten
             </h2>
             <p className="mt-8 max-w-xl leading-relaxed text-muted-foreground">
@@ -93,7 +94,7 @@ function HomePage() {
       </section>
 
       {/* Zalen */}
-      <section className="section-y">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Onze Zalen"
@@ -106,17 +107,16 @@ function HomePage() {
                 <Link
                   to="/zalen/$slug"
                   params={{ slug: hall.slug }}
-                  className="group block h-full border border-border bg-surface transition-colors duration-700 hover:border-gold/60"
+                  className="group block h-full overflow-hidden rounded-sm border border-border bg-card shadow-sm transition-all duration-700 hover:border-gold hover:shadow-[var(--shadow-gold)]"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <img src={hall.image} alt={hall.name} loading="lazy" width={1600} height={1008} className="img-zoom h-full w-full object-cover" />
-                    <div className="bg-veil absolute inset-0" aria-hidden />
-                    <span className="eyebrow absolute left-6 top-6 border border-gold/60 bg-background/60 px-3 py-1.5 text-[0.58rem] backdrop-blur">
+                    <span className="eyebrow absolute left-6 top-6 border border-gold/60 bg-card/90 px-3 py-1.5 text-[0.58rem] backdrop-blur">
                       Tot {hall.maxGuests} gasten
                     </span>
                   </div>
                   <div className="p-8">
-                    <h3 className="text-3xl text-cream">{hall.name}</h3>
+                    <h3 className="text-3xl text-foreground">{hall.name}</h3>
                     <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{hall.intro}</p>
                     <span className="link-gold mt-8 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gold">
                       Meer Informatie <ArrowRight className="size-3.5" aria-hidden />
@@ -130,7 +130,7 @@ function HomePage() {
       </section>
 
       {/* Gelegenheden */}
-      <section className="section-y section-light">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Gelegenheden"
@@ -143,10 +143,10 @@ function HomePage() {
                 <Link
                   to="/gelegenheden/$slug"
                   params={{ slug: o.slug }}
-                  className="group flex h-full flex-col p-8 transition-colors duration-700 hover:bg-ink/5"
+                  className="group flex h-full flex-col p-8 transition-colors duration-700 hover:bg-accent"
                 >
                   <o.icon className="size-7 text-gold transition-transform duration-700 group-hover:-translate-y-1" strokeWidth={1.2} aria-hidden />
-                  <h3 className="mt-10 text-2xl text-cream">{o.name}</h3>
+                  <h3 className="mt-10 text-2xl text-foreground">{o.name}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{o.short}</p>
                   <ArrowRight className="mt-8 size-4 text-gold opacity-0 transition-all duration-700 group-hover:translate-x-1 group-hover:opacity-100" aria-hidden />
                 </Link>
@@ -157,23 +157,23 @@ function HomePage() {
       </section>
 
       {/* CEO quote */}
-      <section className="section-y relative overflow-hidden">
+      <section className="section-y relative overflow-hidden bg-cream">
         <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-64 max-w-3xl -translate-y-1/2 rounded-full bg-gold/5 blur-3xl" aria-hidden />
         <div className="container-lux relative text-center">
           <Reveal>
             <Quote className="mx-auto size-12 text-gold" strokeWidth={1} aria-hidden />
-            <blockquote className="mx-auto mt-10 max-w-4xl font-display text-4xl italic leading-tight text-cream md:text-6xl">
+            <blockquote className="mx-auto mt-10 max-w-4xl font-display text-4xl italic leading-tight text-foreground md:text-6xl">
               We think for you, we think with you, we think of you.
             </blockquote>
             <GoldDivider className="mt-12" />
-            <p className="mt-8 font-display text-2xl text-gold-light">Arie Omar</p>
+            <p className="mt-8 font-display text-2xl text-gold">Arie Omar</p>
             <p className="eyebrow mt-2 text-[0.6rem] text-muted-foreground">CEO Luxury Venues</p>
           </Reveal>
         </div>
       </section>
 
       {/* Reviews */}
-      <section className="section-y section-light">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Ervaringen"
@@ -196,12 +196,12 @@ function HomePage() {
       </section>
 
       {/* Planner CTA */}
-      <section className="section-y">
+      <section className="section-y bg-cream">
         <div className="container-lux">
-          <Reveal className="gold-frame relative overflow-hidden bg-surface px-6 py-20 text-center md:py-28">
+          <Reveal className="gold-frame relative overflow-hidden bg-card px-6 py-20 text-center md:py-28">
             <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" aria-hidden />
             <p className="eyebrow mb-6">Evenementenplanner</p>
-            <h2 className="mx-auto max-w-3xl text-4xl text-cream md:text-7xl">Start uw planningsproces</h2>
+            <h2 className="mx-auto max-w-3xl text-4xl text-foreground md:text-7xl">Start uw planningsproces</h2>
             <p className="mx-auto mt-8 max-w-xl text-muted-foreground">
               In vijf rustige stappen stelt u uw evenement samen. Wij nemen binnen één werkdag persoonlijk
               contact met u op.
@@ -216,7 +216,7 @@ function HomePage() {
       </section>
 
       {/* Map */}
-      <section className="pb-24 md:pb-32">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Utrecht" title="Onze Locatie" text="Centraal gelegen in het hart van Nederland, met ruime parkeergelegenheid op eigen terrein." />
           <Reveal className="mt-16">

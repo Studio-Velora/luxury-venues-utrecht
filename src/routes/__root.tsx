@@ -47,7 +47,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-svh items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-4xl text-cream">Deze pagina kon niet worden geladen</h1>
+        <h1 className="text-4xl text-foreground">Deze pagina kon niet worden geladen</h1>
         <p className="mt-4 text-muted-foreground">
           Er ging iets mis. Probeer het opnieuw of ga terug naar de homepage.
         </p>
@@ -129,7 +129,7 @@ function RootComponent() {
         <SmoothScroll />
         <a
           href="#inhoud"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-primary-foreground"
         >
           Direct naar inhoud
         </a>
@@ -140,7 +140,7 @@ function RootComponent() {
           </PageTransition>
         </div>
         <SiteFooter />
-        <Toaster position="top-center" theme="dark" />
+        <Toaster position="top-center" theme="light" />
       </AuthProvider>
     </QueryClientProvider>
   );

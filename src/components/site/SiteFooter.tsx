@@ -13,11 +13,11 @@ const INFO_LINKS = [
   { to: "/toegankelijkheid", label: "Toegankelijkheid" },
 ] as const;
 
-const linkCls = "text-sm text-muted-foreground transition-colors duration-500 hover:text-gold-light";
+const linkCls = "text-sm text-muted-foreground transition-colors duration-500 hover:text-gold-dark";
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-border-gold/40 bg-background">
+    <footer className="relative border-t border-border-gold/40 bg-cream">
       <div className="container-lux py-20">
         <div className="flex flex-col items-start justify-between gap-8 border-b border-border pb-14 md:flex-row md:items-end">
           <div>
@@ -27,7 +27,7 @@ export function SiteFooter() {
               <span className="eyebrow text-[0.6rem]">Utrecht · Sinds 2000</span>
             </div>
           </div>
-          <p className="max-w-sm font-display text-xl italic text-cream/70">
+          <p className="max-w-sm font-display text-xl italic text-foreground/70">
             “We think for you, we think with you, we think of you.”
           </p>
         </div>

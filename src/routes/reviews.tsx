@@ -25,7 +25,7 @@ function ReviewsPage() {
         <div className="container-lux text-center">
           <Reveal>
             <p className="eyebrow mb-6">Reviews</p>
-            <h1 className="text-5xl text-cream md:text-7xl">Ervaringen Van Onze Gasten</h1>
+            <h1 className="text-5xl text-foreground md:text-7xl">Ervaringen Van Onze Gasten</h1>
             <div className="mx-auto mt-14 inline-flex flex-col items-center gap-4 border border-border-gold/60 px-12 py-10">
               <p className="text-gold-gradient font-display text-8xl leading-none">4.9</p>
               <Stars />
@@ -35,7 +35,7 @@ function ReviewsPage() {
         </div>
       </section>
 
-      <section className="section-y section-light">
+      <section className="section-y bg-cream">
         <div className="container-lux grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {REVIEWS.map((r, i) => (
             <Reveal key={r.name} delay={(i % 3) * 0.08}>

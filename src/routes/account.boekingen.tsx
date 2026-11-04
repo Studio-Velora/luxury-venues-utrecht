@@ -25,7 +25,7 @@ function BookingsPage() {
   return (
     <div>
       <p className="eyebrow">Mijn Boekingen</p>
-      <h1 className="mt-4 text-5xl text-cream md:text-6xl">Uw evenementen</h1>
+      <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Uw evenementen</h1>
 
       <div className="mt-12 overflow-x-auto border border-border">
         <table className="w-full min-w-[40rem] text-left text-sm">
@@ -65,10 +65,10 @@ function BookingsPage() {
             )}
             {data?.map((b) => (
               <tr key={b.id} className="border-b border-border transition-colors hover:bg-surface">
-                <td className="px-5 py-5 font-display text-lg text-cream">{b.event_type}</td>
-                <td className="px-5 py-5 text-cream/80">{fmt(b.event_date)}</td>
-                <td className="px-5 py-5 text-cream/80">{b.hall}</td>
-                <td className="px-5 py-5 text-cream/80">{b.guest_count ?? "–"}</td>
+                <td className="px-5 py-5 font-display text-lg text-foreground">{b.event_type}</td>
+                <td className="px-5 py-5 text-foreground/80">{fmt(b.event_date)}</td>
+                <td className="px-5 py-5 text-foreground/80">{b.hall}</td>
+                <td className="px-5 py-5 text-foreground/80">{b.guest_count ?? "–"}</td>
                 <td className="px-5 py-5">
                   <StatusBadge status={b.status} />
                 </td>
@@ -84,12 +84,12 @@ function BookingsPage() {
       </div>
 
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
-        <DialogContent className="glass max-w-lg rounded-none">
+        <DialogContent className="bg-card border border-border shadow-sm max-w-lg rounded-none">
           {selected && (
             <>
               <DialogHeader>
                 <p className="eyebrow text-[0.58rem]">Boeking</p>
-                <DialogTitle className="font-display text-4xl font-normal text-cream">{selected.event_type}</DialogTitle>
+                <DialogTitle className="font-display text-4xl font-normal text-foreground">{selected.event_type}</DialogTitle>
                 <DialogDescription>
                   {fmt(selected.event_date)} · {selected.hall}
                 </DialogDescription>
@@ -105,7 +105,7 @@ function BookingsPage() {
               {selected.notes && (
                 <div className="mt-4">
                   <p className="eyebrow mb-2 text-[0.58rem] text-muted-foreground">Opmerkingen</p>
-                  <p className="whitespace-pre-line text-sm text-cream/80">{selected.notes}</p>
+                  <p className="whitespace-pre-line text-sm text-foreground/80">{selected.notes}</p>
                 </div>
               )}
             </>
@@ -120,7 +120,7 @@ function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-6 py-3">
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-cream">{value}</dd>
+      <dd className="text-foreground">{value}</dd>
     </div>
   );
 }

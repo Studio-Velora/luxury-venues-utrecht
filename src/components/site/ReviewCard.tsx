@@ -15,11 +15,11 @@ export function ReviewCard({ review }: { review: Review }) {
   return (
     <figure className="flex h-full flex-col border border-border bg-card p-8 shadow-sm transition-colors duration-500 hover:border-gold">
       <Stars />
-      <blockquote className="mt-6 flex-1 font-display text-xl leading-snug text-cream/90">
+      <blockquote className="mt-6 flex-1 font-display text-xl leading-snug text-foreground/90">
         “{review.text}”
       </blockquote>
       <figcaption className="mt-8 border-t border-border pt-5">
-        <p className="text-sm font-medium text-cream">{review.name}</p>
+        <p className="text-sm font-medium text-foreground">{review.name}</p>
         <p className="mt-1 text-xs text-muted-foreground">
           {review.event} · {review.date}
         </p>

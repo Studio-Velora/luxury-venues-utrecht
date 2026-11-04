@@ -13,10 +13,10 @@ export type FormErrors = Partial<
 >;
 
 export const fieldClass =
-  "h-12 rounded-none border-0 border-b border-input bg-transparent px-0 text-base text-cream shadow-none placeholder:text-muted-foreground/60 focus-visible:border-gold focus-visible:ring-0";
+  "h-12 rounded-none border-0 border-b border-input bg-transparent px-0 text-base text-foreground shadow-none placeholder:text-muted-foreground/60 focus-visible:border-gold focus-visible:ring-0";
 
 export const areaClass =
-  "min-h-32 rounded-none border border-input bg-transparent p-4 text-base text-cream shadow-none placeholder:text-muted-foreground/60 focus-visible:border-gold focus-visible:ring-0";
+  "min-h-32 rounded-none border border-input bg-transparent p-4 text-base text-foreground shadow-none placeholder:text-muted-foreground/60 focus-visible:border-gold focus-visible:ring-0";
 
 export function Field({
   label,
@@ -57,11 +57,11 @@ export function RecaptchaNotice() {
 
 export function FormSuccess({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="glass p-10 text-center md:p-14" role="status">
+    <div className="bg-card border border-border shadow-sm p-10 text-center md:p-14" role="status">
       <span className="mx-auto flex size-14 items-center justify-center rounded-full border border-gold text-gold">
         <Check className="size-6" aria-hidden />
       </span>
-      <h3 className="mt-8 text-3xl text-cream md:text-4xl">{title}</h3>
+      <h3 className="mt-8 text-3xl text-foreground md:text-4xl">{title}</h3>
       <div className="mx-auto mt-5 max-w-md text-muted-foreground">{children}</div>
     </div>
   );

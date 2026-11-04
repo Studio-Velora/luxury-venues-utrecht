@@ -52,9 +52,9 @@ function AccountLayout() {
     <div className="pb-24 pt-32 md:pt-40">
       <div className="container-lux grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
         <aside className="lg:sticky lg:top-32 lg:self-start">
-          <div className="glass p-6">
+          <div className="bg-card border border-border shadow-sm p-6">
             <p className="eyebrow text-[0.58rem]">Mijn Account</p>
-            <p className="mt-3 truncate font-display text-2xl text-cream">{displayName(current)}</p>
+            <p className="mt-3 truncate font-display text-2xl text-foreground">{displayName(current)}</p>
             <p className="truncate text-xs text-muted-foreground">{current.email}</p>
             <nav className="mt-6 flex gap-1 overflow-x-auto border-t border-border pt-4 lg:flex-col" aria-label="Accountnavigatie">
               {NAV.map((n) => (
@@ -63,7 +63,7 @@ function AccountLayout() {
                   to={n.to}
                   activeOptions={{ exact: n.exact }}
                   className={cn(
-                    "flex shrink-0 items-center gap-3 px-3 py-3 text-sm text-muted-foreground transition-colors hover:text-gold-light",
+                    "flex shrink-0 items-center gap-3 px-3 py-3 text-sm text-muted-foreground transition-colors hover:text-gold-dark",
                     "data-[status=active]:bg-accent data-[status=active]:text-gold",
                   )}
                 >

@@ -26,16 +26,16 @@ function Overview() {
   return (
     <div>
       <p className="eyebrow">Overzicht</p>
-      <h1 className="mt-4 text-5xl text-cream md:text-6xl">Welkom, {name}</h1>
+      <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Welkom, {name}</h1>
       <p className="mt-4 text-muted-foreground">Hier vindt u al uw aanvragen, boekingen en contracten.</p>
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
-        <div className="glass p-8">
+        <div className="bg-card border border-border shadow-sm p-8">
           <div className="flex items-center justify-between">
             <CalendarDays className="size-6 text-gold" strokeWidth={1.2} aria-hidden />
             <span className="text-gold-gradient font-display text-6xl">{bookings.isLoading ? "–" : upcoming.length}</span>
           </div>
-          <h2 className="mt-6 text-2xl text-cream">Aankomende evenementen</h2>
+          <h2 className="mt-6 text-2xl text-foreground">Aankomende evenementen</h2>
           {upcoming[0] ? (
             <p className="mt-2 text-sm text-muted-foreground">
               Eerstvolgende: {upcoming[0].event_type} op{" "}
@@ -48,12 +48,12 @@ function Overview() {
             Bekijk boekingen <ArrowRight className="size-3.5" aria-hidden />
           </Link>
         </div>
-        <div className="glass p-8">
+        <div className="bg-card border border-border shadow-sm p-8">
           <div className="flex items-center justify-between">
             <FileSignature className="size-6 text-gold" strokeWidth={1.2} aria-hidden />
             <span className="text-gold-gradient font-display text-6xl">{contracts.isLoading ? "–" : pending.length}</span>
           </div>
-          <h2 className="mt-6 text-2xl text-cream">Openstaande contracten</h2>
+          <h2 className="mt-6 text-2xl text-foreground">Openstaande contracten</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {pending.length ? "Er wachten contracten op uw ondertekening." : "Alle contracten zijn ondertekend."}
           </p>
@@ -64,7 +64,7 @@ function Overview() {
       </div>
 
       <div className="mt-12 border border-border p-8">
-        <h2 className="text-3xl text-cream">Recente aanvragen</h2>
+        <h2 className="text-3xl text-foreground">Recente aanvragen</h2>
         {bookings.isError && <p className="mt-4 text-sm text-destructive">Uw boekingen konden niet worden geladen.</p>}
         {bookings.data && bookings.data.length === 0 && (
           <div className="mt-6">
@@ -78,7 +78,7 @@ function Overview() {
           {(bookings.data ?? []).slice(0, 3).map((b) => (
             <li key={b.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
               <div>
-                <p className="font-display text-xl text-cream">{b.event_type}</p>
+                <p className="font-display text-xl text-foreground">{b.event_type}</p>
                 <p className="text-sm text-muted-foreground">
                   {format(new Date(`${b.event_date}T00:00:00`), "d MMMM yyyy", { locale: nl })} · {b.hall}
                 </p>

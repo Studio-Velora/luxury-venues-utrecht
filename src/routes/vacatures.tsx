@@ -73,7 +73,7 @@ function VacaturesPage() {
     <>
       <PageHero eyebrow="Vacatures" title="Werken Bij Luxury Venues" subtitle="Word onderdeel van een team dat elke dag werkt aan de mooiste momenten in het leven van anderen." image={heroImg} size="compact" />
 
-      <section className="section-y section-light">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Openstaande functies" title="Huidige vacatures" />
           <div className="mt-16 space-y-6">
@@ -81,7 +81,7 @@ function VacaturesPage() {
               <Reveal key={j.title} delay={i * 0.08}>
                 <article className="grid gap-8 border border-border bg-card p-8 transition-colors duration-700 hover:border-gold/50 md:grid-cols-[1fr_1.4fr] md:p-12">
                   <div>
-                    <h3 className="text-4xl text-cream">{j.title}</h3>
+                    <h3 className="text-4xl text-foreground">{j.title}</h3>
                     <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
                       <Clock className="size-4 text-gold" aria-hidden /> {j.hours}
                     </p>
@@ -91,7 +91,7 @@ function VacaturesPage() {
                   </div>
                   <div>
                     <p className="leading-relaxed text-muted-foreground">{j.text}</p>
-                    <ul className="mt-6 space-y-2 text-sm text-cream/85">
+                    <ul className="mt-6 space-y-2 text-sm text-foreground/85">
                       {j.points.map((p) => (
                         <li key={p} className="flex items-center gap-3">
                           <span className="h-px w-4 bg-gold" aria-hidden />
@@ -107,7 +107,7 @@ function VacaturesPage() {
         </div>
       </section>
 
-      <section className="section-y bg-surface" id="solliciteren">
+      <section className="section-y bg-cream" id="solliciteren">
         <div className="container-lux max-w-3xl">
           <SectionHeading eyebrow="Solliciteren" title="Solliciteer direct" text="Wij reageren binnen vijf werkdagen op iedere sollicitatie." />
           <div className="mt-16">
@@ -116,7 +116,7 @@ function VacaturesPage() {
                 <p>Wij hebben uw sollicitatie ontvangen en nemen binnen vijf werkdagen contact met u op.</p>
               </FormSuccess>
             ) : (
-              <form onSubmit={onSubmit} className="glass grid gap-8 p-8 md:grid-cols-2 md:p-12" noValidate>
+              <form onSubmit={onSubmit} className="bg-card border border-border shadow-sm grid gap-8 p-8 md:grid-cols-2 md:p-12" noValidate>
                 <Field label="Functie" htmlFor="role" error={errors.role} className="md:col-span-2">
                   <Select value={role} onValueChange={setRole}>
                     <SelectTrigger id="role" className={fieldClass}>
