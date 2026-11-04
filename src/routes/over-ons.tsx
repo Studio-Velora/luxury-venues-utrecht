@@ -72,7 +72,7 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y relative overflow-hidden bg-card">
+      <section className="section-y relative overflow-hidden bg-background">
         <div className="container-lux grid items-center gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <Reveal className="relative">
             <div className="overflow-hidden border border-border-gold/50">
@@ -121,7 +121,7 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream border-t border-border-gold">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Het team" title="De mensen achter uw evenement" text="Een vast team van specialisten dat elkaar blind begrijpt." />
           <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-3">

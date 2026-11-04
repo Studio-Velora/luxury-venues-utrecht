@@ -7,7 +7,7 @@ export function MapEmbed({ className }: { className?: string }) {
       <iframe
         title="Locatie van Luxury Venues Utrecht op Google Maps"
         src={MAP_EMBED_URL}
-        className="absolute inset-0 h-full w-full grayscale invert-[0.92] contrast-[0.9]"
+        className="absolute inset-0 h-full w-full grayscale-[0.85] sepia-[0.15] contrast-[0.95]"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen

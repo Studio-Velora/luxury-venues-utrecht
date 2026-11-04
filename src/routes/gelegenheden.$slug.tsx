@@ -54,12 +54,12 @@ function OccasionPage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream border-t border-border-gold">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Inbegrepen" title="Onze diensten" />
           <ul className="mt-16 grid gap-px bg-border-gold/30 sm:grid-cols-2 lg:grid-cols-4">
             {o.services.map((s, i) => (
-              <Reveal key={s} delay={(i % 4) * 0.06} className="bg-card">
+              <Reveal key={s} delay={(i % 4) * 0.06} className="bg-cream">
                 <li className="flex h-full flex-col gap-6 p-8">
                   <span className="font-display text-3xl text-gold">{String(i + 1).padStart(2, "0")}</span>
                   <span className="text-foreground/80">{s}</span>
@@ -70,7 +70,7 @@ function OccasionPage() {
         </div>
       </section>
 
-      <section className="section-y">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Pakketten" title={o.packagesTitle} text="Elk pakket is een vertrekpunt. Wij stemmen alles af op uw wensen, aantallen en budget. Een persoonlijk voorstel ontvangt u op aanvraag." />
           <div className="mt-20 grid gap-6 lg:grid-cols-3">
@@ -79,7 +79,7 @@ function OccasionPage() {
                 <div
                   className={cn(
                     "flex h-full flex-col border p-10 transition-colors duration-700",
-                    p.featured ? "gold-frame bg-card" : "border-border bg-background hover:border-gold/50",
+                    p.featured ? "gold-frame bg-card" : "border-border bg-card shadow-sm hover:border-gold/50",
                   )}
                 >
                   {p.featured && <p className="eyebrow mb-6 text-[0.58rem]">Meest gekozen</p>}
@@ -104,7 +104,7 @@ function OccasionPage() {
         </div>
       </section>
 
-      <section className="section-y border-y border-border bg-card">
+      <section className="section-y bg-background">
         <div className="container-lux text-center">
           <Reveal>
             <Quote className="mx-auto size-10 text-gold" strokeWidth={1} aria-hidden />

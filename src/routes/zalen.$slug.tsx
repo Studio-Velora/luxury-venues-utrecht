@@ -61,7 +61,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream border-t border-border-gold">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Voorzieningen" title="Alles binnen handbereik" />
           <ul className="mt-16 grid gap-x-12 gap-y-6 md:grid-cols-2">
@@ -77,7 +77,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="section-y">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Opstellingen" title="Capaciteit per opstelling" />
           <Reveal className="mx-auto mt-16 max-w-3xl">
@@ -102,7 +102,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="pb-8">
+      <section className="pt-24 md:pt-32">
         <div className="container-lux">
           <p className="eyebrow mb-8 text-center">Ontdek ook</p>
           <div className="grid gap-6 md:grid-cols-2">
@@ -112,10 +112,10 @@ function HallPage() {
                 <div className="bg-veil absolute inset-0" aria-hidden />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-8">
                   <div>
-                    <h3 className="text-3xl text-foreground">{h.name}</h3>
-                    <p className="mt-1 text-sm text-foreground/70">Tot {h.maxGuests} gasten</p>
+                    <h3 className="text-3xl text-on-image">{h.name}</h3>
+                    <p className="mt-1 text-sm text-on-image/80">Tot {h.maxGuests} gasten</p>
                   </div>
-                  <ArrowRight className="size-5 text-gold transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
+                  <ArrowRight className="size-5 text-on-image transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
                 </div>
               </Link>
             ))}

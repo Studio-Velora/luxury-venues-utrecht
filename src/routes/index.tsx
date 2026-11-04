@@ -106,12 +106,11 @@ function HomePage() {
                 <Link
                   to="/zalen/$slug"
                   params={{ slug: hall.slug }}
-                  className="group block h-full border border-border bg-card transition-colors duration-700 hover:border-gold/60"
+                  className="group block h-full overflow-hidden rounded-sm border border-border bg-card shadow-sm transition-all duration-700 hover:border-gold hover:shadow-[var(--shadow-gold)]"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden">
                     <img src={hall.image} alt={hall.name} loading="lazy" width={1600} height={1008} className="img-zoom h-full w-full object-cover" />
-                    <div className="bg-veil absolute inset-0" aria-hidden />
-                    <span className="eyebrow absolute left-6 top-6 border border-gold/60 bg-card/85 px-3 py-1.5 text-[0.58rem] backdrop-blur">
+                    <span className="eyebrow absolute left-6 top-6 border border-gold/60 bg-card/90 px-3 py-1.5 text-[0.58rem] backdrop-blur">
                       Tot {hall.maxGuests} gasten
                     </span>
                   </div>

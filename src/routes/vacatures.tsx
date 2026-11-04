@@ -107,7 +107,7 @@ function VacaturesPage() {
         </div>
       </section>
 
-      <section className="section-y bg-card" id="solliciteren">
+      <section className="section-y bg-background" id="solliciteren">
         <div className="container-lux max-w-3xl">
           <SectionHeading eyebrow="Solliciteren" title="Solliciteer direct" text="Wij reageren binnen vijf werkdagen op iedere sollicitatie." />
           <div className="mt-16">

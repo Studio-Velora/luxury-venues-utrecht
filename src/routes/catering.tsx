@@ -77,7 +77,7 @@ function CateringPage() {
         </div>
       </section>
 
-      <section className="section-y bg-card">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Cateringopties" title="Drie manieren van gastvrijheid" />
           <div className="mt-20 grid gap-6 lg:grid-cols-3">

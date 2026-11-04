@@ -140,7 +140,7 @@ function RootComponent() {
           </PageTransition>
         </div>
         <SiteFooter />
-        <Toaster position="top-center" theme="dark" />
+        <Toaster position="top-center" theme="light" />
       </AuthProvider>
     </QueryClientProvider>
   );

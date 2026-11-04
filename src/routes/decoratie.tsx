@@ -76,7 +76,7 @@ function DecoratiePage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream border-t border-border-gold">
+      <section className="section-y bg-background">
         <div className="container-lux grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">Eigen decoratie</p>

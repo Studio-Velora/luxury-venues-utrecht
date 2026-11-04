@@ -59,7 +59,7 @@ function DuurzaamheidPage() {
         </div>
       </section>
 
-      <section className="section-y bg-card">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Certificeringen" title="Aantoonbaar verantwoord" />
           <div className="mt-16 grid gap-px bg-border-gold/30 md:grid-cols-3">
