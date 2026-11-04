@@ -18,7 +18,7 @@ const MAIN_LINKS = [
 ] as const;
 
 const navLink =
-  "text-[0.72rem] font-normal uppercase tracking-[0.2em] text-cream/80 transition-colors duration-500 hover:text-gold-light data-[status=active]:text-gold";
+  "whitespace-nowrap text-[0.7rem] font-normal uppercase tracking-[0.2em] text-cream/80 transition-colors duration-500 hover:text-gold-light data-[status=active]:text-gold";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -47,7 +47,7 @@ export function SiteHeader() {
       <div className="container-lux flex items-center justify-between gap-6">
         <Logo />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Hoofdnavigatie">
+        <nav className="hidden items-center gap-7 xl:flex 2xl:gap-9" aria-label="Hoofdnavigatie">
           <Link to="/zalen" className={navLink}>
             Zalen
           </Link>
@@ -95,7 +95,7 @@ export function SiteHeader() {
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <button
-                className="flex size-10 items-center justify-center text-cream lg:hidden"
+                className="flex size-10 items-center justify-center text-cream xl:hidden"
                 aria-label="Menu openen"
               >
                 <Menu className="size-6" aria-hidden />
