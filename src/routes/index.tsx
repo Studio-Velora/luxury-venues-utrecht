@@ -44,7 +44,7 @@ function HomePage() {
         <div className="container-lux relative z-10 pt-24 text-center">
           <Reveal y={40}>
             <p className="eyebrow mb-8">Luxury Venues Utrecht</p>
-            <h1 className="mx-auto max-w-5xl text-5xl leading-[1.02] text-cream sm:text-7xl md:text-8xl lg:text-[7.5rem]">
+            <h1 className="mx-auto max-w-5xl text-4xl leading-[1.02] text-cream sm:text-6xl md:text-8xl lg:text-[7.5rem]">
               Waar Uw Droom <em className="text-gold-gradient font-light">Werkelijkheid</em> Wordt
             </h1>
             <GoldDivider className="mt-10" />
@@ -68,7 +68,7 @@ function HomePage() {
       </section>
 
       {/* Intro strip */}
-      <section className="section-y border-b border-border">
+      <section className="section-y section-light">
         <div className="container-lux grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
             <p className="eyebrow mb-6">Sinds 2000</p>
@@ -130,7 +130,7 @@ function HomePage() {
       </section>
 
       {/* Gelegenheden */}
-      <section className="section-y bg-surface">
+      <section className="section-y section-light">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Gelegenheden"
@@ -139,11 +139,11 @@ function HomePage() {
           />
           <div className="mt-20 grid gap-px bg-border-gold/30 sm:grid-cols-2 lg:grid-cols-5">
             {OCCASIONS.map((o, i) => (
-              <Reveal key={o.slug} delay={i * 0.08} className="bg-surface">
+              <Reveal key={o.slug} delay={i * 0.08} className="bg-background">
                 <Link
                   to="/gelegenheden/$slug"
                   params={{ slug: o.slug }}
-                  className="group flex h-full flex-col p-8 transition-colors duration-700 hover:bg-background"
+                  className="group flex h-full flex-col p-8 transition-colors duration-700 hover:bg-ink/5"
                 >
                   <o.icon className="size-7 text-gold transition-transform duration-700 group-hover:-translate-y-1" strokeWidth={1.2} aria-hidden />
                   <h3 className="mt-10 text-2xl text-cream">{o.name}</h3>
@@ -173,7 +173,7 @@ function HomePage() {
       </section>
 
       {/* Reviews */}
-      <section className="section-y border-t border-border">
+      <section className="section-y section-light">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Ervaringen"

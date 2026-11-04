@@ -47,13 +47,13 @@ function DecoratiePage() {
     <>
       <PageHero eyebrow="Decoratie" title="De Kunst Van Sfeer" subtitle="Onze stylisten vertalen uw visie naar een decor dat klopt tot in de kleinste details, van tafelkaart tot plafondinstallatie." image={heroImg} />
 
-      <section className="section-y">
+      <section className="section-y section-light">
         <div className="container-lux">
           <SectionHeading eyebrow="Decoratiestijlen" title="Drie signatuurstijlen" text="Een vertrekpunt voor uw eigen ontwerp. Combineren en aanpassen kan altijd." />
           <div className="mt-20 grid gap-8 lg:grid-cols-3">
             {STYLES.map((s, i) => (
               <Reveal key={s.name} delay={i * 0.12}>
-                <article className="group h-full border border-border bg-surface">
+                <article className="group h-full border border-border bg-card">
                   <div className="overflow-hidden">
                     <img src={s.image} alt={`Decoratiestijl ${s.name}`} loading="lazy" width={1600} height={1008} className="img-zoom aspect-[4/5] w-full object-cover" />
                   </div>
@@ -76,7 +76,7 @@ function DecoratiePage() {
         </div>
       </section>
 
-      <section className="section-y bg-surface">
+      <section className="section-y section-light border-t border-border-gold">
         <div className="container-lux grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">Eigen decoratie</p>
@@ -93,7 +93,7 @@ function DecoratiePage() {
               { icon: Clock, t: "Opbouwtijd", d: "Wij reserveren standaard drie uur opbouwtijd voor uw stylist of leverancier." },
               { icon: Package, t: "Afbouw", d: "Na afloop bewaren wij uw decoratie tot de volgende ochtend 12.00 uur." },
             ].map((x, i) => (
-              <Reveal key={x.t} delay={i * 0.1} className="bg-surface p-8">
+              <Reveal key={x.t} delay={i * 0.1} className="bg-paper-deep p-8">
                 <x.icon className="size-6 text-gold" strokeWidth={1.2} aria-hidden />
                 <h3 className="mt-6 text-2xl text-cream">{x.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{x.d}</p>

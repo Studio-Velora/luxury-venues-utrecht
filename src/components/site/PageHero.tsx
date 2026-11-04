@@ -45,7 +45,7 @@ export function PageHero({ eyebrow, title, subtitle, image, size = "large", chil
           className="max-w-4xl"
         >
           {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
-          <h1 className="text-5xl text-cream sm:text-6xl md:text-7xl lg:text-8xl">{title}</h1>
+          <h1 className="text-4xl text-cream sm:text-6xl md:text-7xl lg:text-8xl">{title}</h1>
           <div className="gold-rule mt-8 w-28" />
           {subtitle && (
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-cream/80 md:text-xl">{subtitle}</p>

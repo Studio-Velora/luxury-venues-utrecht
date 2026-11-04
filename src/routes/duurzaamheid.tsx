@@ -36,7 +36,7 @@ function DuurzaamheidPage() {
     <>
       <PageHero eyebrow="Duurzaamheid" title="Luxury Sustainability" subtitle="Wij geloven dat ware luxe verantwoordelijk is. Onvergetelijke evenementen, met respect voor mens, stad en planeet." image={heroImg} />
 
-      <section className="section-y">
+      <section className="section-y section-light">
         <div className="container-lux">
           <SectionHeading eyebrow="Vier pijlers" title="Duurzaam zonder concessies" text="Uw gasten merken geen verschil in beleving. Wel in de impact die wij samen maken." />
           <div className="mt-20 grid gap-6 md:grid-cols-2">
