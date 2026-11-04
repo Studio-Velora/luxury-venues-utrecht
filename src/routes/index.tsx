@@ -69,7 +69,7 @@ function HomePage() {
       </section>
 
       {/* Intro strip */}
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
           <Reveal>
             <p className="eyebrow mb-6">Sinds 2000</p>
@@ -94,7 +94,7 @@ function HomePage() {
       </section>
 
       {/* Zalen */}
-      <section className="section-y">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Onze Zalen"
@@ -130,7 +130,7 @@ function HomePage() {
       </section>
 
       {/* Gelegenheden */}
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Gelegenheden"
@@ -157,7 +157,7 @@ function HomePage() {
       </section>
 
       {/* CEO quote */}
-      <section className="section-y relative overflow-hidden">
+      <section className="section-y relative overflow-hidden bg-cream">
         <div className="pointer-events-none absolute inset-x-0 top-1/2 mx-auto h-64 max-w-3xl -translate-y-1/2 rounded-full bg-gold/5 blur-3xl" aria-hidden />
         <div className="container-lux relative text-center">
           <Reveal>
@@ -173,7 +173,7 @@ function HomePage() {
       </section>
 
       {/* Reviews */}
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading
             eyebrow="Ervaringen"
@@ -196,7 +196,7 @@ function HomePage() {
       </section>
 
       {/* Planner CTA */}
-      <section className="section-y">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <Reveal className="gold-frame relative overflow-hidden bg-card px-6 py-20 text-center md:py-28">
             <div className="pointer-events-none absolute -top-32 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" aria-hidden />
@@ -216,7 +216,7 @@ function HomePage() {
       </section>
 
       {/* Map */}
-      <section className="pb-24 md:pb-32">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Utrecht" title="Onze Locatie" text="Centraal gelegen in het hart van Nederland, met ruime parkeergelegenheid op eigen terrein." />
           <Reveal className="mt-16">
