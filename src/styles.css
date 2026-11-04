@@ -2,11 +2,12 @@
 @source "../src";
 @import "tw-animate-css";
 
+/* No dark mode: the .dark class is never applied, so dark: variants stay inert. */
 @custom-variant dark (&:is(.dark *));
 
 /*
  * Luxury Venues Utrecht — design system.
- * Dark, ultra-luxury palette: near-black surfaces, cream type, gold accents.
+ * Light, editorial palette: near-white and cream surfaces, warm ink type, deep gold accents.
  * All colours are oklch tokens; components use semantic utilities only.
  */
 
@@ -34,11 +35,11 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-gold: var(--gold);
   --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-gold-deep: var(--gold-deep);
+  --color-on-image: var(--on-image);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -55,14 +56,14 @@
   --color-ring-offset-background: var(--background);
   --color-chart-1: var(--gold);
   --color-chart-2: var(--gold-light);
-  --color-chart-3: var(--cream);
+  --color-chart-3: var(--gold-dark);
   --color-chart-4: var(--muted-foreground);
-  --color-chart-5: var(--surface-raised);
-  --color-sidebar: var(--surface);
+  --color-chart-5: var(--surface);
+  --color-sidebar: var(--cream);
   --color-sidebar-foreground: var(--foreground);
   --color-sidebar-primary: var(--gold);
-  --color-sidebar-primary-foreground: var(--ink);
-  --color-sidebar-accent: var(--surface-raised);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--surface);
   --color-sidebar-accent-foreground: var(--foreground);
   --color-sidebar-border: var(--border);
   --color-sidebar-ring: var(--ring);
@@ -71,53 +72,50 @@
 :root {
   --radius: 0.125rem;
 
-  --ink: oklch(0.159 0 0); /* #0D0D0D */
-  --surface: oklch(0.191 0 0); /* #141414 */
-  --surface-raised: oklch(0.226 0 0); /* #1C1C1C */
-  --cream: oklch(0.957 0.012 79.8); /* #F5F0E8 */
-  --gold: oklch(0.75 0.085 82.1); /* #C9A96E */
-  --gold-light: oklch(0.877 0.068 89.7); /* #E8D5A3 */
-  --paper: oklch(0.957 0.012 79.8); /* cream page tone for light sections, never remapped */
-  --paper-deep: oklch(0.925 0.018 80);
-  --gold-deep: oklch(0.6 0.09 74); /* gold that stays legible on cream */
+  --background: oklch(0.99 0.004 80); /* near-white page */
+  --foreground: oklch(0.12 0.01 60); /* deep warm black */
+  --surface: oklch(0.96 0.008 80); /* light warm grey */
+  --surface-raised: oklch(0.985 0.005 80);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 60);
+  --cream: oklch(0.96 0.014 80); /* accent sections */
+  --ink: oklch(0.12 0.01 60);
+  --paper: oklch(1 0 0);
+  --on-image: oklch(0.99 0.004 80); /* text placed directly on photographs */
+  --gold: oklch(0.6 0.088 74);
+  --gold-light: oklch(0.72 0.075 78);
+  --gold-dark: oklch(0.46 0.07 68);
+  --gold-gradient-from: oklch(0.72 0.075 78);
+  --gold-gradient-to: oklch(0.52 0.088 68);
 
-  --background: var(--ink);
-  --foreground: var(--cream);
-  --card: var(--surface);
-  --card-foreground: var(--cream);
-  --popover: var(--surface);
-  --popover-foreground: var(--cream);
   --primary: var(--gold);
-  --primary-foreground: var(--ink);
-  --secondary: var(--surface-raised);
-  --secondary-foreground: var(--cream);
-  --muted: var(--surface-raised);
-  --muted-foreground: oklch(0.633 0 0); /* #8A8A8A */
-  --accent: oklch(0.75 0.085 82.1 / 12%);
-  --accent-foreground: var(--gold-light);
-  --destructive: oklch(0.62 0.17 27);
-  --destructive-foreground: var(--cream);
-  --success: oklch(0.72 0.11 155);
-  --border: oklch(0.957 0.012 79.8 / 9%);
-  --border-gold: oklch(0.75 0.085 82.1 / 35%);
-  --input: oklch(0.957 0.012 79.8 / 14%);
-  --ring: var(--gold);
+  --primary-foreground: oklch(1 0 0);
+  --border: oklch(0.12 0.01 60 / 10%);
+  --border-gold: oklch(0.6 0.088 74 / 35%);
+  --input: oklch(0.12 0.01 60 / 15%);
+  --ring: oklch(0.6 0.088 74 / 40%);
+  --muted: oklch(0.94 0.008 80);
+  --muted-foreground: oklch(0.12 0.01 60 / 62%);
+  --accent: oklch(0.6 0.088 74 / 8%);
+  --accent-foreground: oklch(0.46 0.07 68);
+  --secondary: oklch(0.95 0.01 80);
+  --secondary-foreground: oklch(0.12 0.01 60);
+  --destructive: oklch(0.55 0.22 28);
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.55 0.11 155);
 
   --gradient-gold: linear-gradient(
     120deg,
-    var(--gold) 0%,
-    var(--gold-light) 50%,
-    var(--gold) 100%
+    var(--gold-gradient-to) 0%,
+    var(--gold-gradient-from) 50%,
+    var(--gold-gradient-to) 100%
   );
-  --gradient-hero: linear-gradient(
-    180deg,
-    oklch(0.159 0 0 / 55%) 0%,
-    oklch(0.159 0 0 / 35%) 40%,
-    oklch(0.159 0 0 / 95%) 100%
-  );
-  --gradient-veil: linear-gradient(180deg, transparent 0%, oklch(0.159 0 0 / 92%) 100%);
-  --shadow-gold: 0 20px 60px -25px oklch(0.75 0.085 82.1 / 45%);
-  --shadow-deep: 0 30px 80px -30px oklch(0 0 0 / 80%);
+  /* Scrim for photos that carry overlaid text. */
+  --gradient-veil: linear-gradient(180deg, transparent 30%, oklch(0.12 0.01 60 / 78%) 100%);
+  --shadow-gold: 0 20px 50px -30px oklch(0.6 0.088 74 / 30%);
+  --shadow-soft: 0 18px 50px -28px oklch(0.12 0.01 60 / 22%);
   --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -128,7 +126,7 @@
 
   html {
     background-color: var(--color-background);
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -152,7 +150,7 @@
 
   ::selection {
     background: var(--gold);
-    color: var(--ink);
+    color: var(--primary-foreground);
   }
 
   html.lenis,
@@ -177,38 +175,6 @@
   }
 }
 
-/*
- * Light (cream) editorial section. Re-scopes the semantic tokens so every
- * child that uses text-cream / text-muted-foreground / bg-surface / border-border
- * automatically renders ink-on-cream, like a local light theme.
- */
-@utility section-light {
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --cream: var(--ink);
-  --surface: oklch(1 0 0);
-  --surface-raised: var(--paper-deep);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--ink);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--ink);
-  --secondary: var(--paper-deep);
-  --secondary-foreground: var(--ink);
-  --muted: var(--paper-deep);
-  --muted-foreground: oklch(0.159 0 0 / 68%);
-  --gold: var(--gold-deep);
-  --gold-light: oklch(0.63 0.09 76);
-  --eyebrow: oklch(0.52 0.08 72);
-  --accent: oklch(0.6 0.09 74 / 10%);
-  --accent-foreground: var(--gold-deep);
-  --border: oklch(0.159 0 0 / 12%);
-  --border-gold: oklch(0.6 0.09 74 / 40%);
-  --input: oklch(0.159 0 0 / 24%);
-  --shadow-gold: 0 20px 50px -30px oklch(0.6 0.09 74 / 50%);
-  background-color: var(--paper);
-  color: var(--ink);
-}
-
 @utility section-y {
   padding-block: 5rem;
   @media (min-width: 768px) {
@@ -222,7 +188,7 @@
   font-weight: 500;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--eyebrow, var(--gold));
+  color: var(--gold);
 }
 
 @utility text-gold-gradient {
@@ -230,13 +196,6 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-@utility glass {
-  background: color-mix(in oklab, var(--surface) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--border-gold);
 }
 
 @utility gold-frame {
@@ -249,10 +208,6 @@
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-@utility bg-hero-overlay {
-  background: var(--gradient-hero);
-}
-
 @utility bg-veil {
   background: var(--gradient-veil);
 }
@@ -262,7 +217,11 @@
 }
 
 @utility shadow-deep {
-  box-shadow: var(--shadow-deep);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
 }
 
 @utility link-gold {
@@ -281,7 +240,7 @@
     transition: transform 0.5s var(--ease-lux);
   }
   &:hover {
-    color: var(--gold-light);
+    color: var(--gold-dark);
   }
   &:hover::after {
     transform: scaleX(1);
@@ -305,7 +264,7 @@
     margin-bottom: 1rem;
   }
   & h3 {
-    color: var(--gold-light);
+    color: var(--gold-dark);
     font-size: 1.375rem;
     margin-top: 2rem;
     margin-bottom: 0.5rem;
