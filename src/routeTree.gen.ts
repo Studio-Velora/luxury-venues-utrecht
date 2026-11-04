@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorwaarden'
 import { Route as CateringRouteImport } from './routes/catering'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DecoratieRouteImport } from './routes/decoratie'
@@ -17,7 +18,9 @@ import { Route as DuurzaamheidRouteImport } from './routes/duurzaamheid'
 import { Route as KlachtencommissieRouteImport } from './routes/klachtencommissie'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as PlannerRouteImport } from './routes/planner'
+import { Route as PrivacyverklaringRouteImport } from './routes/privacyverklaring'
 import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as ToegankelijkheidRouteImport } from './routes/toegankelijkheid'
 import { Route as VacaturesRouteImport } from './routes/vacatures'
 import { Route as VeelgesteldeVragenRouteImport } from './routes/veelgestelde-vragen'
 import { Route as GelegenhedenIndexRouteImport } from './routes/gelegenheden.index'
@@ -28,6 +31,11 @@ import { Route as ZalenSlugRouteImport } from './routes/zalen.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlgemeneVoorwaardenRoute = AlgemeneVoorwaardenRouteImport.update({
+  id: '/algemene-voorwaarden',
+  path: '/algemene-voorwaarden',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CateringRoute = CateringRouteImport.update({
@@ -65,9 +73,19 @@ const PlannerRoute = PlannerRouteImport.update({
   path: '/planner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyverklaringRoute = PrivacyverklaringRouteImport.update({
+  id: '/privacyverklaring',
+  path: '/privacyverklaring',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReviewsRoute = ReviewsRouteImport.update({
   id: '/reviews',
   path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToegankelijkheidRoute = ToegankelijkheidRouteImport.update({
+  id: '/toegankelijkheid',
+  path: '/toegankelijkheid',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VacaturesRoute = VacaturesRouteImport.update({
@@ -103,6 +121,7 @@ const ZalenSlugRoute = ZalenSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
   '/decoratie': typeof DecoratieRoute
@@ -110,7 +129,9 @@ export interface FileRoutesByFullPath {
   '/klachtencommissie': typeof KlachtencommissieRoute
   '/over-ons': typeof OverOnsRoute
   '/planner': typeof PlannerRoute
+  '/privacyverklaring': typeof PrivacyverklaringRoute
   '/reviews': typeof ReviewsRoute
+  '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
@@ -120,6 +141,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
   '/decoratie': typeof DecoratieRoute
@@ -127,7 +149,9 @@ export interface FileRoutesByTo {
   '/klachtencommissie': typeof KlachtencommissieRoute
   '/over-ons': typeof OverOnsRoute
   '/planner': typeof PlannerRoute
+  '/privacyverklaring': typeof PrivacyverklaringRoute
   '/reviews': typeof ReviewsRoute
+  '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
@@ -138,6 +162,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
   '/decoratie': typeof DecoratieRoute
@@ -145,7 +170,9 @@ export interface FileRoutesById {
   '/klachtencommissie': typeof KlachtencommissieRoute
   '/over-ons': typeof OverOnsRoute
   '/planner': typeof PlannerRoute
+  '/privacyverklaring': typeof PrivacyverklaringRoute
   '/reviews': typeof ReviewsRoute
+  '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
@@ -157,6 +184,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/algemene-voorwaarden'
     | '/catering'
     | '/contact'
     | '/decoratie'
@@ -164,7 +192,9 @@ export interface FileRouteTypes {
     | '/klachtencommissie'
     | '/over-ons'
     | '/planner'
+    | '/privacyverklaring'
     | '/reviews'
+    | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/gelegenheden/$slug'
@@ -174,6 +204,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/algemene-voorwaarden'
     | '/catering'
     | '/contact'
     | '/decoratie'
@@ -181,7 +212,9 @@ export interface FileRouteTypes {
     | '/klachtencommissie'
     | '/over-ons'
     | '/planner'
+    | '/privacyverklaring'
     | '/reviews'
+    | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/gelegenheden/$slug'
@@ -191,6 +224,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/algemene-voorwaarden'
     | '/catering'
     | '/contact'
     | '/decoratie'
@@ -198,7 +232,9 @@ export interface FileRouteTypes {
     | '/klachtencommissie'
     | '/over-ons'
     | '/planner'
+    | '/privacyverklaring'
     | '/reviews'
+    | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/gelegenheden/$slug'
@@ -209,6 +245,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlgemeneVoorwaardenRoute: typeof AlgemeneVoorwaardenRoute
   CateringRoute: typeof CateringRoute
   ContactRoute: typeof ContactRoute
   DecoratieRoute: typeof DecoratieRoute
@@ -216,7 +253,9 @@ export interface RootRouteChildren {
   KlachtencommissieRoute: typeof KlachtencommissieRoute
   OverOnsRoute: typeof OverOnsRoute
   PlannerRoute: typeof PlannerRoute
+  PrivacyverklaringRoute: typeof PrivacyverklaringRoute
   ReviewsRoute: typeof ReviewsRoute
+  ToegankelijkheidRoute: typeof ToegankelijkheidRoute
   VacaturesRoute: typeof VacaturesRoute
   VeelgesteldeVragenRoute: typeof VeelgesteldeVragenRoute
   GelegenhedenSlugRoute: typeof GelegenhedenSlugRoute
@@ -232,6 +271,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/algemene-voorwaarden': {
+      id: '/algemene-voorwaarden'
+      path: '/algemene-voorwaarden'
+      fullPath: '/algemene-voorwaarden'
+      preLoaderRoute: typeof AlgemeneVoorwaardenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/catering': {
@@ -283,11 +329,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacyverklaring': {
+      id: '/privacyverklaring'
+      path: '/privacyverklaring'
+      fullPath: '/privacyverklaring'
+      preLoaderRoute: typeof PrivacyverklaringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reviews': {
       id: '/reviews'
       path: '/reviews'
       fullPath: '/reviews'
       preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/toegankelijkheid': {
+      id: '/toegankelijkheid'
+      path: '/toegankelijkheid'
+      fullPath: '/toegankelijkheid'
+      preLoaderRoute: typeof ToegankelijkheidRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/vacatures': {
@@ -337,6 +397,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlgemeneVoorwaardenRoute: AlgemeneVoorwaardenRoute,
   CateringRoute: CateringRoute,
   ContactRoute: ContactRoute,
   DecoratieRoute: DecoratieRoute,
@@ -344,7 +405,9 @@ const rootRouteChildren: RootRouteChildren = {
   KlachtencommissieRoute: KlachtencommissieRoute,
   OverOnsRoute: OverOnsRoute,
   PlannerRoute: PlannerRoute,
+  PrivacyverklaringRoute: PrivacyverklaringRoute,
   ReviewsRoute: ReviewsRoute,
+  ToegankelijkheidRoute: ToegankelijkheidRoute,
   VacaturesRoute: VacaturesRoute,
   VeelgesteldeVragenRoute: VeelgesteldeVragenRoute,
   GelegenhedenSlugRoute: GelegenhedenSlugRoute,
