@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorwaarden'
 import { Route as CateringRouteImport } from './routes/catering'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -23,10 +24,15 @@ import { Route as PrivacyverklaringRouteImport } from './routes/privacyverklarin
 import { Route as RegistrerenRouteImport } from './routes/registreren'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ToegankelijkheidRouteImport } from './routes/toegankelijkheid'
 import { Route as VacaturesRouteImport } from './routes/vacatures'
 import { Route as VeelgesteldeVragenRouteImport } from './routes/veelgestelde-vragen'
 import { Route as WachtwoordVergetenRouteImport } from './routes/wachtwoord-vergeten'
+import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountBoekingenRouteImport } from './routes/account.boekingen'
+import { Route as AccountContractenRouteImport } from './routes/account.contracten'
+import { Route as AccountProfielRouteImport } from './routes/account.profiel'
 import { Route as GelegenhedenIndexRouteImport } from './routes/gelegenheden.index'
 import { Route as GelegenhedenSlugRouteImport } from './routes/gelegenheden.$slug'
 import { Route as ZalenIndexRouteImport } from './routes/zalen.index'
@@ -35,6 +41,11 @@ import { Route as ZalenSlugRouteImport } from './routes/zalen.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlgemeneVoorwaardenRoute = AlgemeneVoorwaardenRouteImport.update({
@@ -102,6 +113,11 @@ const ReviewsRoute = ReviewsRouteImport.update({
   path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToegankelijkheidRoute = ToegankelijkheidRouteImport.update({
   id: '/toegankelijkheid',
   path: '/toegankelijkheid',
@@ -121,6 +137,26 @@ const WachtwoordVergetenRoute = WachtwoordVergetenRouteImport.update({
   id: '/wachtwoord-vergeten',
   path: '/wachtwoord-vergeten',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountBoekingenRoute = AccountBoekingenRouteImport.update({
+  id: '/boekingen',
+  path: '/boekingen',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountContractenRoute = AccountContractenRouteImport.update({
+  id: '/contracten',
+  path: '/contracten',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountProfielRoute = AccountProfielRouteImport.update({
+  id: '/profiel',
+  path: '/profiel',
+  getParentRoute: () => AccountRoute,
 } as any)
 const GelegenhedenIndexRoute = GelegenhedenIndexRouteImport.update({
   id: '/gelegenheden/',
@@ -145,6 +181,7 @@ const ZalenSlugRoute = ZalenSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRouteWithChildren
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
@@ -158,12 +195,17 @@ export interface FileRoutesByFullPath {
   '/registreren': typeof RegistrerenRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
+  '/account/boekingen': typeof AccountBoekingenRoute
+  '/account/contracten': typeof AccountContractenRoute
+  '/account/profiel': typeof AccountProfielRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
+  '/account/': typeof AccountIndexRoute
   '/gelegenheden/': typeof GelegenhedenIndexRoute
   '/zalen/': typeof ZalenIndexRoute
 }
@@ -182,18 +224,24 @@ export interface FileRoutesByTo {
   '/registreren': typeof RegistrerenRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
+  '/account/boekingen': typeof AccountBoekingenRoute
+  '/account/contracten': typeof AccountContractenRoute
+  '/account/profiel': typeof AccountProfielRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
+  '/account': typeof AccountIndexRoute
   '/gelegenheden': typeof GelegenhedenIndexRoute
   '/zalen': typeof ZalenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRouteWithChildren
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
@@ -207,12 +255,17 @@ export interface FileRoutesById {
   '/registreren': typeof RegistrerenRoute
   '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
+  '/account/boekingen': typeof AccountBoekingenRoute
+  '/account/contracten': typeof AccountContractenRoute
+  '/account/profiel': typeof AccountProfielRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
+  '/account/': typeof AccountIndexRoute
   '/gelegenheden/': typeof GelegenhedenIndexRoute
   '/zalen/': typeof ZalenIndexRoute
 }
@@ -220,6 +273,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/account'
     | '/algemene-voorwaarden'
     | '/catering'
     | '/contact'
@@ -233,12 +287,17 @@ export interface FileRouteTypes {
     | '/registreren'
     | '/reset-password'
     | '/reviews'
+    | '/sitemap.xml'
     | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/wachtwoord-vergeten'
+    | '/account/boekingen'
+    | '/account/contracten'
+    | '/account/profiel'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
+    | '/account/'
     | '/gelegenheden/'
     | '/zalen/'
   fileRoutesByTo: FileRoutesByTo
@@ -257,17 +316,23 @@ export interface FileRouteTypes {
     | '/registreren'
     | '/reset-password'
     | '/reviews'
+    | '/sitemap.xml'
     | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/wachtwoord-vergeten'
+    | '/account/boekingen'
+    | '/account/contracten'
+    | '/account/profiel'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
+    | '/account'
     | '/gelegenheden'
     | '/zalen'
   id:
     | '__root__'
     | '/'
+    | '/account'
     | '/algemene-voorwaarden'
     | '/catering'
     | '/contact'
@@ -281,18 +346,24 @@ export interface FileRouteTypes {
     | '/registreren'
     | '/reset-password'
     | '/reviews'
+    | '/sitemap.xml'
     | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/wachtwoord-vergeten'
+    | '/account/boekingen'
+    | '/account/contracten'
+    | '/account/profiel'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
+    | '/account/'
     | '/gelegenheden/'
     | '/zalen/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRouteWithChildren
   AlgemeneVoorwaardenRoute: typeof AlgemeneVoorwaardenRoute
   CateringRoute: typeof CateringRoute
   ContactRoute: typeof ContactRoute
@@ -306,6 +377,7 @@ export interface RootRouteChildren {
   RegistrerenRoute: typeof RegistrerenRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewsRoute: typeof ReviewsRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ToegankelijkheidRoute: typeof ToegankelijkheidRoute
   VacaturesRoute: typeof VacaturesRoute
   VeelgesteldeVragenRoute: typeof VeelgesteldeVragenRoute
@@ -323,6 +395,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/algemene-voorwaarden': {
@@ -416,6 +495,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/toegankelijkheid': {
       id: '/toegankelijkheid'
       path: '/toegankelijkheid'
@@ -443,6 +529,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/wachtwoord-vergeten'
       preLoaderRoute: typeof WachtwoordVergetenRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/account/': {
+      id: '/account/'
+      path: '/'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/boekingen': {
+      id: '/account/boekingen'
+      path: '/boekingen'
+      fullPath: '/account/boekingen'
+      preLoaderRoute: typeof AccountBoekingenRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/contracten': {
+      id: '/account/contracten'
+      path: '/contracten'
+      fullPath: '/account/contracten'
+      preLoaderRoute: typeof AccountContractenRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/profiel': {
+      id: '/account/profiel'
+      path: '/profiel'
+      fullPath: '/account/profiel'
+      preLoaderRoute: typeof AccountProfielRouteImport
+      parentRoute: typeof AccountRoute
     }
     '/gelegenheden/': {
       id: '/gelegenheden/'
@@ -475,8 +589,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AccountRouteChildren {
+  AccountBoekingenRoute: typeof AccountBoekingenRoute
+  AccountContractenRoute: typeof AccountContractenRoute
+  AccountProfielRoute: typeof AccountProfielRoute
+  AccountIndexRoute: typeof AccountIndexRoute
+}
+
+const AccountRouteChildren: AccountRouteChildren = {
+  AccountBoekingenRoute: AccountBoekingenRoute,
+  AccountContractenRoute: AccountContractenRoute,
+  AccountProfielRoute: AccountProfielRoute,
+  AccountIndexRoute: AccountIndexRoute,
+}
+
+const AccountRouteWithChildren =
+  AccountRoute._addFileChildren(AccountRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRouteWithChildren,
   AlgemeneVoorwaardenRoute: AlgemeneVoorwaardenRoute,
   CateringRoute: CateringRoute,
   ContactRoute: ContactRoute,
@@ -490,6 +622,7 @@ const rootRouteChildren: RootRouteChildren = {
   RegistrerenRoute: RegistrerenRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ReviewsRoute: ReviewsRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ToegankelijkheidRoute: ToegankelijkheidRoute,
   VacaturesRoute: VacaturesRoute,
   VeelgesteldeVragenRoute: VeelgesteldeVragenRoute,

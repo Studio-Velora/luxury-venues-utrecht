@@ -3,7 +3,6 @@ import { ArrowRight, Quote } from "lucide-react";
 
 import heroImg from "@/assets/hero-ballroom.jpg";
 import { Button } from "@/components/ui/button";
-import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading, GoldDivider } from "@/components/site/SectionHeading";
 import { ReviewCard } from "@/components/site/ReviewCard";
