@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Reveal } from "./Reveal";
 
-export function AuthCard({ eyebrow, title, subtitle, children, footer }: { eyebrow: string; title: string; subtitle?: string; children: ReactNode; footer?: ReactNode }) {
+export function AuthCard({ eyebrow, title, subtitle, children, footer }: { eyebrow: string; title: string; subtitle?: string | undefined; children: ReactNode; footer?: ReactNode }) {
   return (
     <div className="relative flex min-h-svh items-center justify-center overflow-hidden px-5 pb-20 pt-36">
       <div className="pointer-events-none absolute left-1/2 top-1/3 h-96 w-[40rem] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" aria-hidden />

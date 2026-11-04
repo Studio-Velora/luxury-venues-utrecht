@@ -23,7 +23,7 @@ export type ExtraId = (typeof EXTRAS)[number]["id"];
 
 export interface PlannerData {
   eventType: string;
-  date?: Date;
+  date?: Date | undefined;
   daypart: string;
   guests: number;
   hall: HallSlug | "";
