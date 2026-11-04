@@ -47,7 +47,7 @@ function DecoratiePage() {
     <>
       <PageHero eyebrow="Decoratie" title="De Kunst Van Sfeer" subtitle="Onze stylisten vertalen uw visie naar een decor dat klopt tot in de kleinste details, van tafelkaart tot plafondinstallatie." image={heroImg} />
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Decoratiestijlen" title="Drie signatuurstijlen" text="Een vertrekpunt voor uw eigen ontwerp. Combineren en aanpassen kan altijd." />
           <div className="mt-20 grid gap-8 lg:grid-cols-3">
@@ -76,7 +76,7 @@ function DecoratiePage() {
         </div>
       </section>
 
-      <section className="section-y bg-background">
+      <section className="section-y bg-cream">
         <div className="container-lux grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">Eigen decoratie</p>

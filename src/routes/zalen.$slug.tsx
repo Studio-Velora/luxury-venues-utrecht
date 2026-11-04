@@ -36,7 +36,7 @@ function HallPage() {
         </Button>
       </PageHero>
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux grid gap-16 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">De zaal</p>
@@ -61,7 +61,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="section-y bg-background">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Voorzieningen" title="Alles binnen handbereik" />
           <ul className="mt-16 grid gap-x-12 gap-y-6 md:grid-cols-2">
@@ -77,7 +77,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Opstellingen" title="Capaciteit per opstelling" />
           <Reveal className="mx-auto mt-16 max-w-3xl">
@@ -102,7 +102,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="pt-24 md:pt-32">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <p className="eyebrow mb-8 text-center">Ontdek ook</p>
           <div className="grid gap-6 md:grid-cols-2">

@@ -46,7 +46,7 @@ function OverOnsPage() {
     <>
       <PageHero eyebrow="Over Ons" title="Gastvrijheid Als Levenswerk" subtitle="Een familiebedrijf met de allure van een grand hotel en de warmte van een thuiskomst." image={heroImg} />
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux grid gap-16 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">Geschiedenis</p>
@@ -72,7 +72,7 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y relative overflow-hidden bg-background">
+      <section className="section-y relative overflow-hidden bg-cream">
         <div className="container-lux grid items-center gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <Reveal className="relative">
             <div className="overflow-hidden border border-border-gold/50">
@@ -106,7 +106,7 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Onze waarden" title="Drie pijlers onder alles wat wij doen" />
           <div className="mt-20 grid gap-6 md:grid-cols-3">
@@ -121,7 +121,7 @@ function OverOnsPage() {
         </div>
       </section>
 
-      <section className="section-y bg-background">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Het team" title="De mensen achter uw evenement" text="Een vast team van specialisten dat elkaar blind begrijpt." />
           <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-3">

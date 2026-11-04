@@ -73,7 +73,7 @@ function VacaturesPage() {
     <>
       <PageHero eyebrow="Vacatures" title="Werken Bij Luxury Venues" subtitle="Word onderdeel van een team dat elke dag werkt aan de mooiste momenten in het leven van anderen." image={heroImg} size="compact" />
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Openstaande functies" title="Huidige vacatures" />
           <div className="mt-16 space-y-6">
@@ -107,7 +107,7 @@ function VacaturesPage() {
         </div>
       </section>
 
-      <section className="section-y bg-background" id="solliciteren">
+      <section className="section-y bg-cream" id="solliciteren">
         <div className="container-lux max-w-3xl">
           <SectionHeading eyebrow="Solliciteren" title="Solliciteer direct" text="Wij reageren binnen vijf werkdagen op iedere sollicitatie." />
           <div className="mt-16">

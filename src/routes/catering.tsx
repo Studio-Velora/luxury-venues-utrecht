@@ -54,7 +54,7 @@ function CateringPage() {
     <>
       <PageHero eyebrow="Catering" title="Een Culinaire Ervaring" subtitle="Onze keukenbrigade vertaalt seizoensproducten en uw persoonlijke smaak naar gerechten die uw gasten nog lang bijblijven." image={heroImg} />
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux grid items-center gap-16 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">Onze keuken</p>
@@ -77,7 +77,7 @@ function CateringPage() {
         </div>
       </section>
 
-      <section className="section-y bg-background">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Cateringopties" title="Drie manieren van gastvrijheid" />
           <div className="mt-20 grid gap-6 lg:grid-cols-3">
@@ -101,7 +101,7 @@ function CateringPage() {
         </div>
       </section>
 
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux">
           <SectionHeading eyebrow="Dieetwensen" title="Iedere gast aan tafel" text="Wij nemen dieetwensen en allergieën uiterst serieus. Geef ze vooraf door en wij zorgen voor een gelijkwaardig alternatief." />
           <div className="mt-20 grid gap-px bg-border-gold/30 sm:grid-cols-2 lg:grid-cols-3">

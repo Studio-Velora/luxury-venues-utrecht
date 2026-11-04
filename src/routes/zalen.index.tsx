@@ -28,7 +28,7 @@ function ZalenPage() {
         subtitle="Drie balzalen met elk een eigen karakter, een eigen entree en dezelfde belofte: uw gasten voelen zich vanaf het eerste moment welkom."
         image={heroImg}
       />
-      <section className="section-y bg-cream">
+      <section className="section-y bg-background">
         <div className="container-lux space-y-28 md:space-y-40">
           {HALLS.map((hall, i) => (
             <article key={hall.slug} className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
