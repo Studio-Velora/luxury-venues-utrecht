@@ -47,7 +47,7 @@ function DecoratiePage() {
     <>
       <PageHero eyebrow="Decoratie" title="De Kunst Van Sfeer" subtitle="Onze stylisten vertalen uw visie naar een decor dat klopt tot in de kleinste details, van tafelkaart tot plafondinstallatie." image={heroImg} />
 
-      <section className="section-y section-light">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Decoratiestijlen" title="Drie signatuurstijlen" text="Een vertrekpunt voor uw eigen ontwerp. Combineren en aanpassen kan altijd." />
           <div className="mt-20 grid gap-8 lg:grid-cols-3">
@@ -58,9 +58,9 @@ function DecoratiePage() {
                     <img src={s.image} alt={`Decoratiestijl ${s.name}`} loading="lazy" width={1600} height={1008} className="img-zoom aspect-[4/5] w-full object-cover" />
                   </div>
                   <div className="p-10">
-                    <h3 className="text-5xl text-cream">{s.name}</h3>
+                    <h3 className="text-5xl text-foreground">{s.name}</h3>
                     <p className="mt-5 leading-relaxed text-muted-foreground">{s.text}</p>
-                    <ul className="mt-8 space-y-3 border-t border-border pt-6 text-sm text-cream/85">
+                    <ul className="mt-8 space-y-3 border-t border-border pt-6 text-sm text-foreground/85">
                       {s.details.map((d) => (
                         <li key={d} className="flex items-center gap-3">
                           <span className="h-px w-4 bg-gold" aria-hidden />
@@ -76,11 +76,11 @@ function DecoratiePage() {
         </div>
       </section>
 
-      <section className="section-y section-light border-t border-border-gold">
+      <section className="section-y bg-cream border-t border-border-gold">
         <div className="container-lux grid gap-16 lg:grid-cols-[1fr_1.2fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">Eigen decoratie</p>
-            <h2 className="text-4xl text-cream md:text-5xl">Uw eigen stijl, van harte welkom</h2>
+            <h2 className="text-4xl text-foreground md:text-5xl">Uw eigen stijl, van harte welkom</h2>
             <p className="mt-8 leading-relaxed text-muted-foreground">
               Heeft u een eigen stylist, familiestukken of een zelfgemaakt decor? U bent vrij om uw eigen decoratie
               mee te brengen. Ons team helpt bij het opbouwen en zorgt dat alles veilig en volgens de huisregels
@@ -93,9 +93,9 @@ function DecoratiePage() {
               { icon: Clock, t: "Opbouwtijd", d: "Wij reserveren standaard drie uur opbouwtijd voor uw stylist of leverancier." },
               { icon: Package, t: "Afbouw", d: "Na afloop bewaren wij uw decoratie tot de volgende ochtend 12.00 uur." },
             ].map((x, i) => (
-              <Reveal key={x.t} delay={i * 0.1} className="bg-paper-deep p-8">
+              <Reveal key={x.t} delay={i * 0.1} className="bg-card p-8">
                 <x.icon className="size-6 text-gold" strokeWidth={1.2} aria-hidden />
-                <h3 className="mt-6 text-2xl text-cream">{x.t}</h3>
+                <h3 className="mt-6 text-2xl text-foreground">{x.t}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{x.d}</p>
               </Reveal>
             ))}

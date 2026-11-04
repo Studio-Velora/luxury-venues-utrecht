@@ -13,7 +13,7 @@ const INFO_LINKS = [
   { to: "/toegankelijkheid", label: "Toegankelijkheid" },
 ] as const;
 
-const linkCls = "text-sm text-muted-foreground transition-colors duration-500 hover:text-gold-light";
+const linkCls = "text-sm text-muted-foreground transition-colors duration-500 hover:text-gold-dark";
 
 export function SiteFooter() {
   return (
@@ -27,7 +27,7 @@ export function SiteFooter() {
               <span className="eyebrow text-[0.6rem]">Utrecht · Sinds 2000</span>
             </div>
           </div>
-          <p className="max-w-sm font-display text-xl italic text-cream/70">
+          <p className="max-w-sm font-display text-xl italic text-foreground/70">
             “We think for you, we think with you, we think of you.”
           </p>
         </div>

@@ -68,7 +68,7 @@ function RegisterPage() {
         <div className="w-full max-w-lg">
           <FormSuccess title="Bevestig uw e-mailadres">
             <p>
-              Wij hebben een bevestigingslink gestuurd naar <strong className="text-cream">{confirmEmail}</strong>. Klik op de link om
+              Wij hebben een bevestigingslink gestuurd naar <strong className="text-foreground">{confirmEmail}</strong>. Klik op de link om
               uw account te activeren; u komt dan direct in uw persoonlijke portaal.
             </p>
           </FormSuccess>
@@ -106,7 +106,7 @@ function RegisterPage() {
         </Field>
         <div className="space-y-2">
           <label htmlFor="r-terms" className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
-            <Checkbox id="r-terms" checked={terms} onCheckedChange={(v) => setTerms(v === true)} className="mt-0.5 border-gold/70 data-[state=checked]:bg-gold data-[state=checked]:text-ink" />
+            <Checkbox id="r-terms" checked={terms} onCheckedChange={(v) => setTerms(v === true)} className="mt-0.5 border-gold/70 data-[state=checked]:bg-gold data-[state=checked]:text-primary-foreground" />
             <span>
               Ik ga akkoord met de{" "}
               <Link to="/algemene-voorwaarden" className="link-gold text-gold">

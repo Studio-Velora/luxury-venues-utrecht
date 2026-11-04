@@ -120,10 +120,10 @@ function ProfilePage() {
     <div className="space-y-12">
       <div>
         <p className="eyebrow">Profiel</p>
-        <h1 className="mt-4 text-5xl text-cream md:text-6xl">Uw gegevens</h1>
+        <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Uw gegevens</h1>
       </div>
 
-      <form onSubmit={saveProfile} className="glass grid gap-8 p-8 md:grid-cols-2 md:p-10">
+      <form onSubmit={saveProfile} className="bg-card border border-border shadow-sm grid gap-8 p-8 md:grid-cols-2 md:p-10">
         <Field label="Naam" htmlFor="p-name">
           <Input id="p-name" autoComplete="name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} maxLength={100} className={fieldClass} />
         </Field>
@@ -144,7 +144,7 @@ function ProfilePage() {
       </form>
 
       <form onSubmit={changePassword} className="border border-border p-8 md:p-10">
-        <h2 className="text-3xl text-cream">Wachtwoord wijzigen</h2>
+        <h2 className="text-3xl text-foreground">Wachtwoord wijzigen</h2>
         <div className="mt-8 grid gap-8 md:grid-cols-3">
           <Field label="Huidig wachtwoord" htmlFor="pw-current">
             <Input id="pw-current" type="password" autoComplete="current-password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} className={fieldClass} />
@@ -163,7 +163,7 @@ function ProfilePage() {
       </form>
 
       <div className="border border-destructive/40 p-8 md:p-10">
-        <h2 className="text-3xl text-cream">Account verwijderen</h2>
+        <h2 className="text-3xl text-foreground">Account verwijderen</h2>
         <p className="mt-3 max-w-xl text-sm text-muted-foreground">
           Hiermee verwijdert u uw account, profiel, aanvragen en contracten definitief. Deze actie kan niet ongedaan worden gemaakt.
         </p>
@@ -173,9 +173,9 @@ function ProfilePage() {
               Account Verwijderen
             </Button>
           </AlertDialogTrigger>
-          <AlertDialogContent className="glass rounded-none">
+          <AlertDialogContent className="bg-card border border-border shadow-sm rounded-none">
             <AlertDialogHeader>
-              <AlertDialogTitle className="font-display text-3xl font-normal text-cream">Weet u het zeker?</AlertDialogTitle>
+              <AlertDialogTitle className="font-display text-3xl font-normal text-foreground">Weet u het zeker?</AlertDialogTitle>
               <AlertDialogDescription>
                 Uw account en alle bijbehorende gegevens worden definitief verwijderd.
               </AlertDialogDescription>

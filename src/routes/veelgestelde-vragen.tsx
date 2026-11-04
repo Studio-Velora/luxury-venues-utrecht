@@ -71,7 +71,7 @@ function FaqPage() {
         <div className="container-lux">
           <Reveal className="max-w-3xl">
             <p className="eyebrow mb-6">Veelgestelde vragen</p>
-            <h1 className="text-5xl text-cream md:text-7xl">Alles Wat U Wilt Weten</h1>
+            <h1 className="text-5xl text-foreground md:text-7xl">Alles Wat U Wilt Weten</h1>
             <div className="gold-rule mt-8 w-28" />
             <p className="mt-8 text-lg text-muted-foreground">
               Staat uw vraag er niet bij?{" "}
@@ -83,13 +83,13 @@ function FaqPage() {
           </Reveal>
         </div>
       </div>
-      <div className="section-y section-light">
+      <div className="section-y bg-cream">
         <div className="container-lux grid gap-12 lg:grid-cols-[14rem_1fr] lg:gap-20">
           <nav aria-label="Categorieën" className="lg:sticky lg:top-32 lg:self-start">
             <ul className="flex flex-wrap gap-3 lg:flex-col lg:gap-2 lg:border-l lg:border-border-gold/50 lg:pl-5">
               {GROUPS.map((g) => (
                 <li key={g.id}>
-                  <a href={`#${g.id}`} className="text-sm text-muted-foreground transition-colors hover:text-gold-light">
+                  <a href={`#${g.id}`} className="text-sm text-muted-foreground transition-colors hover:text-gold-dark">
                     {g.title}
                   </a>
                 </li>
@@ -100,7 +100,7 @@ function FaqPage() {
             {GROUPS.map((g) => (
               <Reveal key={g.id}>
                 <section id={g.id} className="scroll-mt-32">
-                  <h2 className="mb-8 text-4xl text-cream">{g.title}</h2>
+                  <h2 className="mb-8 text-4xl text-foreground">{g.title}</h2>
                   <FaqList items={g.items} idPrefix={g.id} />
                 </section>
               </Reveal>

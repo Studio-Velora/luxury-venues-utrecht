@@ -36,11 +36,11 @@ function HallPage() {
         </Button>
       </PageHero>
 
-      <section className="section-y section-light">
+      <section className="section-y bg-cream">
         <div className="container-lux grid gap-16 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">De zaal</p>
-            <h2 className="font-display text-4xl italic text-gold-light md:text-5xl">{hall.tagline}</h2>
+            <h2 className="font-display text-4xl italic text-gold md:text-5xl">{hall.tagline}</h2>
             <div className="mt-10 space-y-6 text-lg leading-relaxed text-muted-foreground">
               {hall.description.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
@@ -53,7 +53,7 @@ function HallPage() {
               {hall.specs.map((s) => (
                 <div key={s.label} className="flex items-baseline justify-between gap-6 py-4">
                   <dt className="text-sm text-muted-foreground">{s.label}</dt>
-                  <dd className="text-right text-sm text-cream">{s.value}</dd>
+                  <dd className="text-right text-sm text-foreground">{s.value}</dd>
                 </div>
               ))}
             </dl>
@@ -61,7 +61,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="section-y section-light border-t border-border-gold">
+      <section className="section-y bg-cream border-t border-border-gold">
         <div className="container-lux">
           <SectionHeading eyebrow="Voorzieningen" title="Alles binnen handbereik" />
           <ul className="mt-16 grid gap-x-12 gap-y-6 md:grid-cols-2">
@@ -69,7 +69,7 @@ function HallPage() {
               <Reveal key={f} delay={(i % 2) * 0.08}>
                 <li className="flex items-start gap-4 border-b border-border pb-6">
                   <Check className="mt-1 size-4 shrink-0 text-gold" aria-hidden />
-                  <span className="text-cream/90">{f}</span>
+                  <span className="text-foreground/90">{f}</span>
                 </li>
               </Reveal>
             ))}
@@ -92,8 +92,8 @@ function HallPage() {
               <tbody>
                 {hall.setups.map((s) => (
                   <tr key={s.name} className="border-b border-border">
-                    <td className="py-5 font-display text-2xl text-cream">{s.name}</td>
-                    <td className="py-5 text-right text-cream/80">{s.guests}</td>
+                    <td className="py-5 font-display text-2xl text-foreground">{s.name}</td>
+                    <td className="py-5 text-right text-foreground/80">{s.guests}</td>
                   </tr>
                 ))}
               </tbody>
@@ -112,8 +112,8 @@ function HallPage() {
                 <div className="bg-veil absolute inset-0" aria-hidden />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-8">
                   <div>
-                    <h3 className="text-3xl text-cream">{h.name}</h3>
-                    <p className="mt-1 text-sm text-cream/70">Tot {h.maxGuests} gasten</p>
+                    <h3 className="text-3xl text-foreground">{h.name}</h3>
+                    <p className="mt-1 text-sm text-foreground/70">Tot {h.maxGuests} gasten</p>
                   </div>
                   <ArrowRight className="size-5 text-gold transition-transform duration-500 group-hover:translate-x-1" aria-hidden />
                 </div>

@@ -73,7 +73,7 @@ function LoginPage() {
           <Input id="l-password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={fieldClass} />
         </Field>
         <div className="flex justify-end">
-          <Link to="/wachtwoord-vergeten" className="text-xs text-muted-foreground transition-colors hover:text-gold-light">
+          <Link to="/wachtwoord-vergeten" className="text-xs text-muted-foreground transition-colors hover:text-gold-dark">
             Wachtwoord vergeten?
           </Link>
         </div>

@@ -55,7 +55,7 @@ function ContactPage() {
       <div className="container-lux">
         <Reveal className="max-w-3xl">
           <p className="eyebrow mb-6">Contact</p>
-          <h1 className="text-5xl text-cream md:text-7xl">Laten Wij Kennismaken</h1>
+          <h1 className="text-5xl text-foreground md:text-7xl">Laten Wij Kennismaken</h1>
           <div className="gold-rule mt-8 w-28" />
           <p className="mt-8 text-lg text-muted-foreground">
             Heeft u een vraag, wilt u een bezichtiging plannen of uw evenement bespreken? Wij horen graag van u.
@@ -64,7 +64,7 @@ function ContactPage() {
       </div>
     </div>
 
-    <section className="section-y section-light">
+    <section className="section-y bg-cream">
       <div className="container-lux">
         <div className="grid gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <Reveal className="space-y-10">
@@ -72,7 +72,7 @@ function ContactPage() {
               <Mail className="mt-1 size-5 text-gold" strokeWidth={1.3} aria-hidden />
               <div>
                 <p className="eyebrow text-[0.6rem] text-muted-foreground">E-mail</p>
-                <a href={`mailto:${CONTACT.email}`} className="link-gold mt-2 inline-block font-display text-2xl text-cream">
+                <a href={`mailto:${CONTACT.email}`} className="link-gold mt-2 inline-block font-display text-2xl text-foreground">
                   {CONTACT.email}
                 </a>
               </div>
@@ -81,7 +81,7 @@ function ContactPage() {
               <MapPin className="mt-1 size-5 text-gold" strokeWidth={1.3} aria-hidden />
               <div>
                 <p className="eyebrow text-[0.6rem] text-muted-foreground">Locatie</p>
-                <p className="mt-2 font-display text-2xl text-cream">
+                <p className="mt-2 font-display text-2xl text-foreground">
                   {CONTACT.city}, {CONTACT.country}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">Bezichtiging uitsluitend op afspraak</p>
@@ -91,7 +91,7 @@ function ContactPage() {
               <Clock className="mt-1 size-5 text-gold" strokeWidth={1.3} aria-hidden />
               <div>
                 <p className="eyebrow text-[0.6rem] text-muted-foreground">Reactietijd</p>
-                <p className="mt-2 font-display text-2xl text-cream">Wij reageren binnen 1 werkdag</p>
+                <p className="mt-2 font-display text-2xl text-foreground">Wij reageren binnen 1 werkdag</p>
               </div>
             </div>
           </Reveal>

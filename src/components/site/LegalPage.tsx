@@ -17,15 +17,15 @@ export function LegalPage({ eyebrow, title, updated, intro, toc, children }: Pro
       <div className="container-lux">
         <Reveal className="max-w-4xl">
           <p className="eyebrow mb-6">{eyebrow}</p>
-          <h1 className="text-5xl text-cream md:text-7xl">{title}</h1>
+          <h1 className="text-5xl text-foreground md:text-7xl">{title}</h1>
           <div className="gold-rule mt-8 w-28" />
           <p className="mt-6 text-sm text-muted-foreground">Laatst bijgewerkt: {updated}</p>
-          {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/80">{intro}</p>}
+          {intro && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">{intro}</p>}
         </Reveal>
       </div>
     </div>
 
-    <section className="section-y section-light">
+    <section className="section-y bg-cream">
       <div className="container-lux">
         <div className="grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-20">
           <aside className="lg:sticky lg:top-32 lg:self-start">
@@ -33,7 +33,7 @@ export function LegalPage({ eyebrow, title, updated, intro, toc, children }: Pro
             <ol className="space-y-2 border-l border-border-gold/50 pl-5 text-sm">
               {toc.map((t) => (
                 <li key={t.id}>
-                  <a href={`#${t.id}`} className="text-muted-foreground transition-colors hover:text-gold-light">
+                  <a href={`#${t.id}`} className="text-muted-foreground transition-colors hover:text-gold-dark">
                     {t.label}
                   </a>
                 </li>

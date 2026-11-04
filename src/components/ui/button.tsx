@@ -9,17 +9,17 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-gold-light",
+        default: "bg-primary text-primary-foreground shadow hover:bg-gold-dark",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
-        outline: "border border-input bg-transparent hover:border-gold hover:text-gold-light",
+        outline: "border border-input bg-transparent hover:border-gold hover:text-gold-dark",
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gold text-ink uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:bg-gold-light hover:shadow-[var(--shadow-gold)]",
+        gold: "bg-gold text-primary-foreground uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:bg-gold-dark hover:shadow-[var(--shadow-gold)]",
         goldOutline:
-          "border border-gold/70 bg-transparent text-cream uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:bg-gold hover:text-ink",
+          "border border-gold/70 bg-transparent text-foreground uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:bg-gold hover:text-primary-foreground",
         quiet:
-          "bg-transparent text-cream uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:text-gold-light",
+          "bg-transparent text-foreground uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:text-gold-dark",
       },
       size: {
         default: "h-9 px-4 py-2",

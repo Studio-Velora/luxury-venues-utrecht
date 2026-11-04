@@ -28,7 +28,7 @@ function ZalenPage() {
         subtitle="Drie balzalen met elk een eigen karakter, een eigen entree en dezelfde belofte: uw gasten voelen zich vanaf het eerste moment welkom."
         image={heroImg}
       />
-      <section className="section-y section-light">
+      <section className="section-y bg-cream">
         <div className="container-lux space-y-28 md:space-y-40">
           {HALLS.map((hall, i) => (
             <article key={hall.slug} className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
@@ -39,14 +39,14 @@ function ZalenPage() {
               </Reveal>
               <Reveal delay={0.15}>
                 <p className="eyebrow mb-5">0{i + 1} · Tot {hall.maxGuests} gasten</p>
-                <h2 className="text-5xl text-cream md:text-6xl">{hall.name}</h2>
-                <p className="mt-5 font-display text-2xl italic text-gold-light">{hall.tagline}</p>
+                <h2 className="text-5xl text-foreground md:text-6xl">{hall.name}</h2>
+                <p className="mt-5 font-display text-2xl italic text-gold">{hall.tagline}</p>
                 <p className="mt-6 leading-relaxed text-muted-foreground">{hall.intro}</p>
                 <dl className="mt-10 divide-y divide-border border-y border-border">
                   {hall.specs.map((s) => (
                     <div key={s.label} className="flex items-baseline justify-between gap-6 py-4">
                       <dt className="eyebrow text-[0.6rem] text-muted-foreground">{s.label}</dt>
-                      <dd className="text-right text-sm text-cream">{s.value}</dd>
+                      <dd className="text-right text-sm text-foreground">{s.value}</dd>
                     </div>
                   ))}
                 </dl>

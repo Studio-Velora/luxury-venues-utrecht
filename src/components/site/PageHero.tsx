@@ -34,7 +34,7 @@ export function PageHero({ eyebrow, title, subtitle, image, size = "large", chil
           height={1008}
         />
       ) : (
-        <div className="absolute inset-0 bg-surface" aria-hidden />
+        <div className="absolute inset-0 bg-card" aria-hidden />
       )}
       <div className="bg-hero-overlay absolute inset-0" aria-hidden />
       <div className="container-lux relative z-10 pb-20 pt-40 md:pb-28">
@@ -45,10 +45,10 @@ export function PageHero({ eyebrow, title, subtitle, image, size = "large", chil
           className="max-w-4xl"
         >
           {eyebrow && <p className="eyebrow mb-6">{eyebrow}</p>}
-          <h1 className="text-4xl text-cream sm:text-6xl md:text-7xl lg:text-8xl">{title}</h1>
+          <h1 className="text-4xl text-foreground sm:text-6xl md:text-7xl lg:text-8xl">{title}</h1>
           <div className="gold-rule mt-8 w-28" />
           {subtitle && (
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-cream/80 md:text-xl">{subtitle}</p>
+            <p className="mt-8 max-w-2xl text-base leading-relaxed text-foreground/80 md:text-xl">{subtitle}</p>
           )}
           {children && <div className="mt-10 flex flex-wrap gap-4">{children}</div>}
         </motion.div>

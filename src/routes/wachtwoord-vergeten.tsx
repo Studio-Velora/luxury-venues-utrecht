@@ -52,7 +52,7 @@ function ForgotPage() {
     >
       {sent ? (
         <p className="text-center text-muted-foreground" role="status">
-          Als er een account bestaat voor <strong className="text-cream">{email}</strong>, ontvangt u binnen enkele minuten een
+          Als er een account bestaat voor <strong className="text-foreground">{email}</strong>, ontvangt u binnen enkele minuten een
           e-mail met een link om uw wachtwoord opnieuw in te stellen.
         </p>
       ) : (

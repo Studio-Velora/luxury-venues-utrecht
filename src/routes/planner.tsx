@@ -152,7 +152,7 @@ function PlannerPage() {
       <div className="container-lux max-w-5xl">
         <div className="text-center">
           <p className="eyebrow mb-6">Evenementenplanner</p>
-          <h1 className="text-5xl text-cream md:text-7xl">Plan Uw Evenement</h1>
+          <h1 className="text-5xl text-foreground md:text-7xl">Plan Uw Evenement</h1>
           <p className="mx-auto mt-6 max-w-xl text-muted-foreground">
             Vijf korte stappen. Binnen één werkdag ontvangt u een persoonlijk voorstel van uw eventmanager.
           </p>
@@ -207,7 +207,7 @@ function PlannerPage() {
               </ol>
             </div>
 
-            <div className="glass mt-12 p-6 md:p-12">
+            <div className="bg-card border border-border shadow-sm mt-12 p-6 md:p-12">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={step}
@@ -216,7 +216,7 @@ function PlannerPage() {
                   exit={{ opacity: 0, x: -24 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <h2 className="text-3xl text-cream md:text-4xl">{STEPS[step]}</h2>
+                  <h2 className="text-3xl text-foreground md:text-4xl">{STEPS[step]}</h2>
                   <div className="gold-rule mb-10 mt-5 w-16" />
 
                   {step === 0 && (
@@ -237,7 +237,7 @@ function PlannerPage() {
                             )}
                           >
                             <Icon className={cn("size-6", active ? "text-gold" : "text-muted-foreground")} strokeWidth={1.2} aria-hidden />
-                            <span className="font-display text-2xl text-cream">{t.label}</span>
+                            <span className="font-display text-2xl text-foreground">{t.label}</span>
                             {active && <Check className="ml-auto size-4 text-gold" aria-hidden />}
                           </button>
                         );
@@ -259,7 +259,7 @@ function PlannerPage() {
                       </div>
                       <div>
                         <p className="eyebrow mb-3 text-[0.62rem] text-muted-foreground">Gekozen datum</p>
-                        <p className="font-display text-3xl text-cream">
+                        <p className="font-display text-3xl text-foreground">
                           {date ? format(date, "EEEE d MMMM yyyy", { locale: nl }) : "Nog geen datum gekozen"}
                         </p>
                         {errors.date && <p className="mt-2 text-xs text-destructive">{errors.date}</p>}
@@ -274,7 +274,7 @@ function PlannerPage() {
                               onClick={() => setDaypart(d)}
                               className={cn(
                                 "border px-4 py-4 text-sm transition-all duration-500",
-                                daypart === d ? "border-gold bg-accent text-gold-light" : "border-border text-cream/80 hover:border-gold/50",
+                                daypart === d ? "border-gold bg-accent text-gold" : "border-border text-foreground/80 hover:border-gold/50",
                               )}
                             >
                               {d}
@@ -302,7 +302,7 @@ function PlannerPage() {
                         />
                       </Field>
                       {suggestion && (
-                        <p className="flex items-center gap-3 text-sm text-gold-light">
+                        <p className="flex items-center gap-3 text-sm text-gold">
                           <Users className="size-4" aria-hidden />
                           Op basis van {guestCount} gasten adviseren wij de{" "}
                           <strong className="font-medium">{HALLS.find((h) => h.slug === suggestion)?.name}</strong>.
@@ -331,7 +331,7 @@ function PlannerPage() {
                               <img src={h.image} alt="" loading="lazy" width={1600} height={1008} className="aspect-[16/10] w-full object-cover" />
                               <div className="p-5">
                                 <div className="flex items-center justify-between">
-                                  <span className="font-display text-2xl text-cream">{h.name}</span>
+                                  <span className="font-display text-2xl text-foreground">{h.name}</span>
                                   {active && <Check className="size-4 text-gold" aria-hidden />}
                                 </div>
                                 <span className="mt-1 block text-xs text-muted-foreground">
@@ -362,10 +362,10 @@ function PlannerPage() {
                             id={`extra-${x.id}`}
                             checked={extras[x.id]}
                             onCheckedChange={(v) => setExtras((e) => ({ ...e, [x.id]: v === true }))}
-                            className="mt-1 border-gold/70 data-[state=checked]:bg-gold data-[state=checked]:text-ink"
+                            className="mt-1 border-gold/70 data-[state=checked]:bg-gold data-[state=checked]:text-primary-foreground"
                           />
                           <span>
-                            <span className="block font-display text-2xl text-cream">{x.label}</span>
+                            <span className="block font-display text-2xl text-foreground">{x.label}</span>
                             <span className="mt-1 block text-sm text-muted-foreground">{x.text}</span>
                           </span>
                         </label>

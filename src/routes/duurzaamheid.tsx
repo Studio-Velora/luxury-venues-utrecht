@@ -36,16 +36,16 @@ function DuurzaamheidPage() {
     <>
       <PageHero eyebrow="Duurzaamheid" title="Luxury Sustainability" subtitle="Wij geloven dat ware luxe verantwoordelijk is. Onvergetelijke evenementen, met respect voor mens, stad en planeet." image={heroImg} />
 
-      <section className="section-y section-light">
+      <section className="section-y bg-cream">
         <div className="container-lux">
           <SectionHeading eyebrow="Vier pijlers" title="Duurzaam zonder concessies" text="Uw gasten merken geen verschil in beleving. Wel in de impact die wij samen maken." />
           <div className="mt-20 grid gap-6 md:grid-cols-2">
             {PILLARS.map((p, i) => (
-              <Reveal key={p.name} delay={(i % 2) * 0.12} className="glass h-full p-10 md:p-12">
+              <Reveal key={p.name} delay={(i % 2) * 0.12} className="bg-card border border-border shadow-sm h-full p-10 md:p-12">
                 <p.icon className="size-8 text-gold" strokeWidth={1.1} aria-hidden />
-                <h3 className="mt-8 text-4xl text-cream">{p.name}</h3>
+                <h3 className="mt-8 text-4xl text-foreground">{p.name}</h3>
                 <p className="mt-5 leading-relaxed text-muted-foreground">{p.text}</p>
-                <ul className="mt-8 space-y-3 border-t border-border pt-6 text-sm text-cream/85">
+                <ul className="mt-8 space-y-3 border-t border-border pt-6 text-sm text-foreground/85">
                   {p.points.map((pt) => (
                     <li key={pt} className="flex items-center gap-3">
                       <span className="h-px w-4 bg-gold" aria-hidden />
@@ -59,14 +59,14 @@ function DuurzaamheidPage() {
         </div>
       </section>
 
-      <section className="section-y bg-surface">
+      <section className="section-y bg-card">
         <div className="container-lux">
           <SectionHeading eyebrow="Certificeringen" title="Aantoonbaar verantwoord" />
           <div className="mt-16 grid gap-px bg-border-gold/30 md:grid-cols-3">
             {CERTS.map((c, i) => (
-              <Reveal key={c.name} delay={i * 0.1} className="bg-surface p-10 text-center">
+              <Reveal key={c.name} delay={i * 0.1} className="bg-card p-10 text-center">
                 <BadgeCheck className="mx-auto size-8 text-gold" strokeWidth={1.1} aria-hidden />
-                <h3 className="mt-6 text-3xl text-cream">{c.name}</h3>
+                <h3 className="mt-6 text-3xl text-foreground">{c.name}</h3>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
               </Reveal>
             ))}
