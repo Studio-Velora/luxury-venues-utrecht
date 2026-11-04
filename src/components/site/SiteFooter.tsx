@@ -41,8 +41,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               {HALL_LINKS.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className={linkCls}>
+                <li key={l.slug}>
+                  <Link to="/zalen/$slug" params={{ slug: l.slug }} className={linkCls}>
                     {l.label}
                   </Link>
                 </li>
@@ -53,8 +53,8 @@ export function SiteFooter() {
             <h3 className="eyebrow mb-6 font-sans">Gelegenheden</h3>
             <ul className="space-y-3">
               {OCCASION_LINKS.map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className={linkCls}>
+                <li key={l.slug}>
+                  <Link to="/gelegenheden/$slug" params={{ slug: l.slug }} className={linkCls}>
                     {l.label}
                   </Link>
                 </li>

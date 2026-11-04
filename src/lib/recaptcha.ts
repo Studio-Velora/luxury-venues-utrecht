@@ -9,7 +9,7 @@ declare global {
   }
 }
 
-export const RECAPTCHA_SITE_KEY = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
+export const RECAPTCHA_SITE_KEY = import.meta.env["VITE_RECAPTCHA_SITE_KEY"] as string | undefined;
 
 let loading: Promise<void> | null = null;
 

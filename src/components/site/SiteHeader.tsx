@@ -59,9 +59,10 @@ export function SiteHeader() {
             <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-5 opacity-0 transition-all duration-500 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
               <ul className="glass min-w-56 p-3 shadow-deep">
                 {OCCASION_LINKS.map((l) => (
-                  <li key={l.to}>
+                  <li key={l.slug}>
                     <Link
-                      to={l.to}
+                      to="/gelegenheden/$slug"
+                      params={{ slug: l.slug }}
                       className="block px-4 py-3 font-display text-lg text-cream/85 transition-colors hover:bg-accent hover:text-gold-light"
                     >
                       {l.label}
@@ -120,7 +121,7 @@ export function SiteHeader() {
                 </Link>
                 <div className="mb-2 flex flex-col border-l border-gold/40 pl-5">
                   {OCCASION_LINKS.map((l) => (
-                    <Link key={l.to} to={l.to} className="py-2 text-sm uppercase tracking-[0.2em] text-muted-foreground hover:text-gold-light">
+                    <Link key={l.slug} to="/gelegenheden/$slug" params={{ slug: l.slug }} className="py-2 text-sm uppercase tracking-[0.2em] text-muted-foreground hover:text-gold-light">
                       {l.label}
                     </Link>
                   ))}

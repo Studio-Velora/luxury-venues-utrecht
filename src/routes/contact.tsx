@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Reveal } from "@/components/site/Reveal";
 import { MapEmbed } from "@/components/site/MapEmbed";
-import { Field, FormSuccess, RecaptchaNotice, areaClass, fieldClass } from "@/components/site/FormBits";
+import { Field, FormSuccess, RecaptchaNotice, areaClass, fieldClass, type FormErrors } from "@/components/site/FormBits";
 import { CONTACT } from "@/content/site";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { seo } from "@/lib/seo";
@@ -30,12 +30,12 @@ function ContactPage() {
   const [subject, setSubject] = useState("");
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FormErrors>({});
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const err: Record<string, string> = {};
+    const err: FormErrors = {};
     if (String(fd.get("name") ?? "").trim().length < 2) err.name = "Vul uw naam in.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(fd.get("email") ?? "").trim())) err.email = "Vul een geldig e-mailadres in.";
     if (!subject) err.subject = "Kies een onderwerp.";

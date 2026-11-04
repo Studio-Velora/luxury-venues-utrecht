@@ -22,7 +22,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FormSuccess, RecaptchaNotice, areaClass, fieldClass } from "@/components/site/FormBits";
+import { Field, FormSuccess, RecaptchaNotice, areaClass, fieldClass, type FormErrors } from "@/components/site/FormBits";
 import { HALLS, MAX_VENUE_GUESTS, hallFits, suggestHall, type HallSlug } from "@/content/halls";
 import { DAYPARTS, EVENT_TYPES, EXTRAS, buildBookingPayload, type ExtraId, type PlannerData } from "@/lib/planner";
 import { getRecaptchaToken } from "@/lib/recaptcha";
@@ -73,7 +73,7 @@ function PlannerPage() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState(user?.email ?? "");
   const [notes, setNotes] = useState("");
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState<"saved" | "guest" | null>(null);
 
@@ -85,7 +85,7 @@ function PlannerPage() {
   today.setHours(0, 0, 0, 0);
 
   function validate(s: number): boolean {
-    const e: Record<string, string> = {};
+    const e: FormErrors = {};
     if (s === 0 && !eventType) e.eventType = "Kies het type evenement.";
     if (s === 1) {
       if (!date) e.date = "Kies een datum.";
@@ -222,7 +222,7 @@ function PlannerPage() {
                   {step === 0 && (
                     <div role="radiogroup" aria-label="Type evenement" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                       {EVENT_TYPES.map((t) => {
-                        const Icon = TYPE_ICONS[t.id];
+                        const Icon = TYPE_ICONS[t.id] ?? Sparkles;
                         const active = eventType === t.id;
                         return (
                           <button

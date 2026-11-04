@@ -4,6 +4,14 @@ import { Label } from "@/components/ui/label";
 import { RECAPTCHA_SITE_KEY } from "@/lib/recaptcha";
 import { cn } from "@/lib/utils";
 
+export type FormErrors = Partial<
+  Record<
+    | "name" | "email" | "phone" | "subject" | "message" | "complaint" | "role" | "motivation"
+    | "eventType" | "date" | "daypart" | "guests" | "hall" | "notes" | "password" | "terms" | "form",
+    string
+  >
+>;
+
 export const fieldClass =
   "h-12 rounded-none border-0 border-b border-input bg-transparent px-0 text-base text-cream shadow-none placeholder:text-muted-foreground/60 focus-visible:border-gold focus-visible:ring-0";
 
@@ -20,8 +28,8 @@ export function Field({
   label: string;
   htmlFor: string;
   children: ReactNode;
-  error?: string;
-  className?: string;
+  error?: string | undefined;
+  className?: string | undefined;
 }) {
   return (
     <div className={cn("space-y-2", className)}>

@@ -9,26 +9,26 @@ export const CONTACT = {
 export const MAP_EMBED_URL = `https://www.google.com/maps?q=${CONTACT.lat},${CONTACT.lng}&z=15&output=embed`;
 
 export const OCCASION_LINKS = [
-  { to: "/gelegenheden/bruiloften", label: "Bruiloften" },
-  { to: "/gelegenheden/congressen", label: "Congressen" },
-  { to: "/gelegenheden/feesten", label: "Feesten" },
-  { to: "/gelegenheden/lezingen", label: "Lezingen" },
-  { to: "/gelegenheden/beurzen", label: "Beurzen" },
+  { slug: "bruiloften", label: "Bruiloften" },
+  { slug: "congressen", label: "Congressen" },
+  { slug: "feesten", label: "Feesten" },
+  { slug: "lezingen", label: "Lezingen" },
+  { slug: "beurzen", label: "Beurzen" },
 ] as const;
 
 export const HALL_LINKS = [
-  { to: "/zalen/diamond-ballroom", label: "Diamond Ballroom" },
-  { to: "/zalen/silver-ballroom", label: "Silver Ballroom" },
-  { to: "/zalen/luxury-ballroom", label: "Luxury Ballroom" },
+  { slug: "diamond-ballroom", label: "Diamond Ballroom" },
+  { slug: "silver-ballroom", label: "Silver Ballroom" },
+  { slug: "luxury-ballroom", label: "Luxury Ballroom" },
 ] as const;
 
 /** Every public, indexable path — used for the sitemap. */
 export const PUBLIC_PATHS = [
   "/",
   "/zalen",
-  ...HALL_LINKS.map((l) => l.to),
+  ...HALL_LINKS.map((l) => `/zalen/${l.slug}`),
   "/gelegenheden",
-  ...OCCASION_LINKS.map((l) => l.to),
+  ...OCCASION_LINKS.map((l) => `/gelegenheden/${l.slug}`),
   "/catering",
   "/decoratie",
   "/over-ons",

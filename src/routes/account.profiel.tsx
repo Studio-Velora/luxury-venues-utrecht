@@ -51,7 +51,10 @@ function ProfilePage() {
 
   async function saveProfile(e: FormEvent) {
     e.preventDefault();
-    if (form.full_name.trim().length < 2) return toast.error("Vul uw naam in.");
+    if (form.full_name.trim().length < 2) {
+      toast.error("Vul uw naam in.");
+      return;
+    }
     setSaving(true);
     const payload = {
       id: user.id,
@@ -67,7 +70,8 @@ function ProfilePage() {
     setSaving(false);
     if (error) {
       console.error(error);
-      return toast.error("Profiel kon niet worden opgeslagen");
+      toast.error("Profiel kon niet worden opgeslagen");
+      return;
     }
     await queryClient.invalidateQueries({ queryKey: ["profile", user.id] });
     toast.success("Profiel opgeslagen");
@@ -100,9 +104,10 @@ function ProfilePage() {
     if (error) {
       setDeleting(false);
       console.error(error);
-      return toast.error("Account kon niet worden verwijderd", {
+      toast.error("Account kon niet worden verwijderd", {
         description: "Neem contact met ons op via info@luxuryvenues.nl, dan verwijderen wij uw account voor u.",
       });
+      return;
     }
     await queryClient.cancelQueries();
     queryClient.clear();

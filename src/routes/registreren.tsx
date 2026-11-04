@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { AuthCard, authErrorMessage } from "@/components/site/AuthCard";
-import { Field, FormSuccess, fieldClass } from "@/components/site/FormBits";
+import { Field, FormSuccess, fieldClass, type FormErrors } from "@/components/site/FormBits";
 import { getSupabase } from "@/lib/supabase";
 import { seo } from "@/lib/seo";
 
@@ -19,7 +19,7 @@ function RegisterPage() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", password: "", phone: "" });
   const [terms, setTerms] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FormErrors>({});
   const [busy, setBusy] = useState(false);
   const [confirmEmail, setConfirmEmail] = useState("");
 
@@ -27,7 +27,7 @@ function RegisterPage() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const err: Record<string, string> = {};
+    const err: FormErrors = {};
     if (form.name.trim().length < 2) err.name = "Vul uw volledige naam in.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) err.email = "Vul een geldig e-mailadres in.";
     if (form.password.length < 8) err.password = "Minimaal 8 tekens.";
