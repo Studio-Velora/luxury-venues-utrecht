@@ -16,13 +16,17 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DecoratieRouteImport } from './routes/decoratie'
 import { Route as DuurzaamheidRouteImport } from './routes/duurzaamheid'
 import { Route as KlachtencommissieRouteImport } from './routes/klachtencommissie'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as OverOnsRouteImport } from './routes/over-ons'
 import { Route as PlannerRouteImport } from './routes/planner'
 import { Route as PrivacyverklaringRouteImport } from './routes/privacyverklaring'
+import { Route as RegistrerenRouteImport } from './routes/registreren'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ToegankelijkheidRouteImport } from './routes/toegankelijkheid'
 import { Route as VacaturesRouteImport } from './routes/vacatures'
 import { Route as VeelgesteldeVragenRouteImport } from './routes/veelgestelde-vragen'
+import { Route as WachtwoordVergetenRouteImport } from './routes/wachtwoord-vergeten'
 import { Route as GelegenhedenIndexRouteImport } from './routes/gelegenheden.index'
 import { Route as GelegenhedenSlugRouteImport } from './routes/gelegenheden.$slug'
 import { Route as ZalenIndexRouteImport } from './routes/zalen.index'
@@ -63,6 +67,11 @@ const KlachtencommissieRoute = KlachtencommissieRouteImport.update({
   path: '/klachtencommissie',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OverOnsRoute = OverOnsRouteImport.update({
   id: '/over-ons',
   path: '/over-ons',
@@ -76,6 +85,16 @@ const PlannerRoute = PlannerRouteImport.update({
 const PrivacyverklaringRoute = PrivacyverklaringRouteImport.update({
   id: '/privacyverklaring',
   path: '/privacyverklaring',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistrerenRoute = RegistrerenRouteImport.update({
+  id: '/registreren',
+  path: '/registreren',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewsRoute = ReviewsRouteImport.update({
@@ -96,6 +115,11 @@ const VacaturesRoute = VacaturesRouteImport.update({
 const VeelgesteldeVragenRoute = VeelgesteldeVragenRouteImport.update({
   id: '/veelgestelde-vragen',
   path: '/veelgestelde-vragen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WachtwoordVergetenRoute = WachtwoordVergetenRouteImport.update({
+  id: '/wachtwoord-vergeten',
+  path: '/wachtwoord-vergeten',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GelegenhedenIndexRoute = GelegenhedenIndexRouteImport.update({
@@ -127,13 +151,17 @@ export interface FileRoutesByFullPath {
   '/decoratie': typeof DecoratieRoute
   '/duurzaamheid': typeof DuurzaamheidRoute
   '/klachtencommissie': typeof KlachtencommissieRoute
+  '/login': typeof LoginRoute
   '/over-ons': typeof OverOnsRoute
   '/planner': typeof PlannerRoute
   '/privacyverklaring': typeof PrivacyverklaringRoute
+  '/registreren': typeof RegistrerenRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
+  '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
   '/gelegenheden/': typeof GelegenhedenIndexRoute
@@ -147,13 +175,17 @@ export interface FileRoutesByTo {
   '/decoratie': typeof DecoratieRoute
   '/duurzaamheid': typeof DuurzaamheidRoute
   '/klachtencommissie': typeof KlachtencommissieRoute
+  '/login': typeof LoginRoute
   '/over-ons': typeof OverOnsRoute
   '/planner': typeof PlannerRoute
   '/privacyverklaring': typeof PrivacyverklaringRoute
+  '/registreren': typeof RegistrerenRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
+  '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
   '/gelegenheden': typeof GelegenhedenIndexRoute
@@ -168,13 +200,17 @@ export interface FileRoutesById {
   '/decoratie': typeof DecoratieRoute
   '/duurzaamheid': typeof DuurzaamheidRoute
   '/klachtencommissie': typeof KlachtencommissieRoute
+  '/login': typeof LoginRoute
   '/over-ons': typeof OverOnsRoute
   '/planner': typeof PlannerRoute
   '/privacyverklaring': typeof PrivacyverklaringRoute
+  '/registreren': typeof RegistrerenRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/reviews': typeof ReviewsRoute
   '/toegankelijkheid': typeof ToegankelijkheidRoute
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
+  '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
   '/gelegenheden/': typeof GelegenhedenIndexRoute
@@ -190,13 +226,17 @@ export interface FileRouteTypes {
     | '/decoratie'
     | '/duurzaamheid'
     | '/klachtencommissie'
+    | '/login'
     | '/over-ons'
     | '/planner'
     | '/privacyverklaring'
+    | '/registreren'
+    | '/reset-password'
     | '/reviews'
     | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
+    | '/wachtwoord-vergeten'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
     | '/gelegenheden/'
@@ -210,13 +250,17 @@ export interface FileRouteTypes {
     | '/decoratie'
     | '/duurzaamheid'
     | '/klachtencommissie'
+    | '/login'
     | '/over-ons'
     | '/planner'
     | '/privacyverklaring'
+    | '/registreren'
+    | '/reset-password'
     | '/reviews'
     | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
+    | '/wachtwoord-vergeten'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
     | '/gelegenheden'
@@ -230,13 +274,17 @@ export interface FileRouteTypes {
     | '/decoratie'
     | '/duurzaamheid'
     | '/klachtencommissie'
+    | '/login'
     | '/over-ons'
     | '/planner'
     | '/privacyverklaring'
+    | '/registreren'
+    | '/reset-password'
     | '/reviews'
     | '/toegankelijkheid'
     | '/vacatures'
     | '/veelgestelde-vragen'
+    | '/wachtwoord-vergeten'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
     | '/gelegenheden/'
@@ -251,13 +299,17 @@ export interface RootRouteChildren {
   DecoratieRoute: typeof DecoratieRoute
   DuurzaamheidRoute: typeof DuurzaamheidRoute
   KlachtencommissieRoute: typeof KlachtencommissieRoute
+  LoginRoute: typeof LoginRoute
   OverOnsRoute: typeof OverOnsRoute
   PlannerRoute: typeof PlannerRoute
   PrivacyverklaringRoute: typeof PrivacyverklaringRoute
+  RegistrerenRoute: typeof RegistrerenRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ReviewsRoute: typeof ReviewsRoute
   ToegankelijkheidRoute: typeof ToegankelijkheidRoute
   VacaturesRoute: typeof VacaturesRoute
   VeelgesteldeVragenRoute: typeof VeelgesteldeVragenRoute
+  WachtwoordVergetenRoute: typeof WachtwoordVergetenRoute
   GelegenhedenSlugRoute: typeof GelegenhedenSlugRoute
   ZalenSlugRoute: typeof ZalenSlugRoute
   GelegenhedenIndexRoute: typeof GelegenhedenIndexRoute
@@ -315,6 +367,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KlachtencommissieRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/over-ons': {
       id: '/over-ons'
       path: '/over-ons'
@@ -334,6 +393,20 @@ declare module '@tanstack/react-router' {
       path: '/privacyverklaring'
       fullPath: '/privacyverklaring'
       preLoaderRoute: typeof PrivacyverklaringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registreren': {
+      id: '/registreren'
+      path: '/registreren'
+      fullPath: '/registreren'
+      preLoaderRoute: typeof RegistrerenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reviews': {
@@ -362,6 +435,13 @@ declare module '@tanstack/react-router' {
       path: '/veelgestelde-vragen'
       fullPath: '/veelgestelde-vragen'
       preLoaderRoute: typeof VeelgesteldeVragenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wachtwoord-vergeten': {
+      id: '/wachtwoord-vergeten'
+      path: '/wachtwoord-vergeten'
+      fullPath: '/wachtwoord-vergeten'
+      preLoaderRoute: typeof WachtwoordVergetenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gelegenheden/': {
@@ -403,13 +483,17 @@ const rootRouteChildren: RootRouteChildren = {
   DecoratieRoute: DecoratieRoute,
   DuurzaamheidRoute: DuurzaamheidRoute,
   KlachtencommissieRoute: KlachtencommissieRoute,
+  LoginRoute: LoginRoute,
   OverOnsRoute: OverOnsRoute,
   PlannerRoute: PlannerRoute,
   PrivacyverklaringRoute: PrivacyverklaringRoute,
+  RegistrerenRoute: RegistrerenRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ReviewsRoute: ReviewsRoute,
   ToegankelijkheidRoute: ToegankelijkheidRoute,
   VacaturesRoute: VacaturesRoute,
   VeelgesteldeVragenRoute: VeelgesteldeVragenRoute,
+  WachtwoordVergetenRoute: WachtwoordVergetenRoute,
   GelegenhedenSlugRoute: GelegenhedenSlugRoute,
   ZalenSlugRoute: ZalenSlugRoute,
   GelegenhedenIndexRoute: GelegenhedenIndexRoute,
