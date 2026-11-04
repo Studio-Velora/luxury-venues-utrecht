@@ -83,8 +83,8 @@ function HomePage() {
           </Reveal>
           <div className="grid grid-cols-1 gap-px bg-border-gold/40 sm:grid-cols-3">
             {STATS.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.12} className="bg-background px-6 py-10 text-center">
-                <p className="text-gold-gradient font-display text-6xl md:text-7xl">{s.value}</p>
+              <Reveal key={s.label} delay={i * 0.12} className="bg-background px-4 py-10 text-center">
+                <p className="text-gold-gradient whitespace-nowrap font-display text-5xl xl:text-6xl">{s.value}</p>
                 <p className="eyebrow mt-4 text-[0.6rem] text-muted-foreground">{s.label}</p>
               </Reveal>
             ))}
