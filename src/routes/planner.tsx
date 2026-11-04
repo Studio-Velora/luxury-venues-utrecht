@@ -190,9 +190,9 @@ function PlannerPage() {
           <>
             {/* Progress */}
             <div className="mt-16">
-              <div className="relative h-px w-full bg-border">
+              <div className="relative h-0.5 w-full bg-border">
                 <motion.div
-                  className="bg-gold-gradient absolute inset-y-0 left-0"
+                  className="absolute inset-y-0 left-0 bg-gold"
                   animate={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
                   transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 />

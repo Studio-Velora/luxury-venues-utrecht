@@ -60,7 +60,7 @@ function HomePage() {
               height={1088}
               fetchPriority="high"
             />
-            <div className="absolute bottom-6 left-6 border border-border-gold/60 bg-card/90 px-6 py-4 shadow-soft backdrop-blur-md md:bottom-10 md:left-10">
+            <div className="absolute bottom-6 left-6 border border-border-gold/60 bg-card px-6 py-4 shadow-soft md:bottom-10 md:left-10">
               <p className="font-display text-2xl text-foreground">Tot 750 gasten</p>
               <p className="eyebrow mt-1 text-[0.58rem]">Drie balzalen · Utrecht</p>
             </div>
