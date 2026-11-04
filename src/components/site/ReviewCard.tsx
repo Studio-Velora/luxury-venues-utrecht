@@ -13,7 +13,7 @@ export function Stars({ count = 5 }: { count?: number }) {
 
 export function ReviewCard({ review }: { review: Review }) {
   return (
-    <figure className="glass flex h-full flex-col p-8 transition-colors duration-500 hover:border-gold">
+    <figure className="flex h-full flex-col border border-border bg-card p-8 shadow-sm transition-colors duration-500 hover:border-gold">
       <Stars />
       <blockquote className="mt-6 flex-1 font-display text-xl leading-snug text-cream/90">
         “{review.text}”
