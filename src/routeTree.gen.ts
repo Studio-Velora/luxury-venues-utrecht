@@ -10,33 +10,219 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CateringRouteImport } from './routes/catering'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DecoratieRouteImport } from './routes/decoratie'
+import { Route as DuurzaamheidRouteImport } from './routes/duurzaamheid'
+import { Route as KlachtencommissieRouteImport } from './routes/klachtencommissie'
+import { Route as OverOnsRouteImport } from './routes/over-ons'
+import { Route as PlannerRouteImport } from './routes/planner'
+import { Route as ReviewsRouteImport } from './routes/reviews'
+import { Route as VacaturesRouteImport } from './routes/vacatures'
+import { Route as VeelgesteldeVragenRouteImport } from './routes/veelgestelde-vragen'
+import { Route as GelegenhedenIndexRouteImport } from './routes/gelegenheden.index'
+import { Route as GelegenhedenSlugRouteImport } from './routes/gelegenheden.$slug'
+import { Route as ZalenIndexRouteImport } from './routes/zalen.index'
+import { Route as ZalenSlugRouteImport } from './routes/zalen.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CateringRoute = CateringRouteImport.update({
+  id: '/catering',
+  path: '/catering',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecoratieRoute = DecoratieRouteImport.update({
+  id: '/decoratie',
+  path: '/decoratie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuurzaamheidRoute = DuurzaamheidRouteImport.update({
+  id: '/duurzaamheid',
+  path: '/duurzaamheid',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KlachtencommissieRoute = KlachtencommissieRouteImport.update({
+  id: '/klachtencommissie',
+  path: '/klachtencommissie',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OverOnsRoute = OverOnsRouteImport.update({
+  id: '/over-ons',
+  path: '/over-ons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlannerRoute = PlannerRouteImport.update({
+  id: '/planner',
+  path: '/planner',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VacaturesRoute = VacaturesRouteImport.update({
+  id: '/vacatures',
+  path: '/vacatures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VeelgesteldeVragenRoute = VeelgesteldeVragenRouteImport.update({
+  id: '/veelgestelde-vragen',
+  path: '/veelgestelde-vragen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GelegenhedenIndexRoute = GelegenhedenIndexRouteImport.update({
+  id: '/gelegenheden/',
+  path: '/gelegenheden/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GelegenhedenSlugRoute = GelegenhedenSlugRouteImport.update({
+  id: '/gelegenheden/$slug',
+  path: '/gelegenheden/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZalenIndexRoute = ZalenIndexRouteImport.update({
+  id: '/zalen/',
+  path: '/zalen/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ZalenSlugRoute = ZalenSlugRouteImport.update({
+  id: '/zalen/$slug',
+  path: '/zalen/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/catering': typeof CateringRoute
+  '/contact': typeof ContactRoute
+  '/decoratie': typeof DecoratieRoute
+  '/duurzaamheid': typeof DuurzaamheidRoute
+  '/klachtencommissie': typeof KlachtencommissieRoute
+  '/over-ons': typeof OverOnsRoute
+  '/planner': typeof PlannerRoute
+  '/reviews': typeof ReviewsRoute
+  '/vacatures': typeof VacaturesRoute
+  '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
+  '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
+  '/zalen/$slug': typeof ZalenSlugRoute
+  '/gelegenheden/': typeof GelegenhedenIndexRoute
+  '/zalen/': typeof ZalenIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/catering': typeof CateringRoute
+  '/contact': typeof ContactRoute
+  '/decoratie': typeof DecoratieRoute
+  '/duurzaamheid': typeof DuurzaamheidRoute
+  '/klachtencommissie': typeof KlachtencommissieRoute
+  '/over-ons': typeof OverOnsRoute
+  '/planner': typeof PlannerRoute
+  '/reviews': typeof ReviewsRoute
+  '/vacatures': typeof VacaturesRoute
+  '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
+  '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
+  '/zalen/$slug': typeof ZalenSlugRoute
+  '/gelegenheden': typeof GelegenhedenIndexRoute
+  '/zalen': typeof ZalenIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/catering': typeof CateringRoute
+  '/contact': typeof ContactRoute
+  '/decoratie': typeof DecoratieRoute
+  '/duurzaamheid': typeof DuurzaamheidRoute
+  '/klachtencommissie': typeof KlachtencommissieRoute
+  '/over-ons': typeof OverOnsRoute
+  '/planner': typeof PlannerRoute
+  '/reviews': typeof ReviewsRoute
+  '/vacatures': typeof VacaturesRoute
+  '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
+  '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
+  '/zalen/$slug': typeof ZalenSlugRoute
+  '/gelegenheden/': typeof GelegenhedenIndexRoute
+  '/zalen/': typeof ZalenIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/catering'
+    | '/contact'
+    | '/decoratie'
+    | '/duurzaamheid'
+    | '/klachtencommissie'
+    | '/over-ons'
+    | '/planner'
+    | '/reviews'
+    | '/vacatures'
+    | '/veelgestelde-vragen'
+    | '/gelegenheden/$slug'
+    | '/zalen/$slug'
+    | '/gelegenheden/'
+    | '/zalen/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/catering'
+    | '/contact'
+    | '/decoratie'
+    | '/duurzaamheid'
+    | '/klachtencommissie'
+    | '/over-ons'
+    | '/planner'
+    | '/reviews'
+    | '/vacatures'
+    | '/veelgestelde-vragen'
+    | '/gelegenheden/$slug'
+    | '/zalen/$slug'
+    | '/gelegenheden'
+    | '/zalen'
+  id:
+    | '__root__'
+    | '/'
+    | '/catering'
+    | '/contact'
+    | '/decoratie'
+    | '/duurzaamheid'
+    | '/klachtencommissie'
+    | '/over-ons'
+    | '/planner'
+    | '/reviews'
+    | '/vacatures'
+    | '/veelgestelde-vragen'
+    | '/gelegenheden/$slug'
+    | '/zalen/$slug'
+    | '/gelegenheden/'
+    | '/zalen/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CateringRoute: typeof CateringRoute
+  ContactRoute: typeof ContactRoute
+  DecoratieRoute: typeof DecoratieRoute
+  DuurzaamheidRoute: typeof DuurzaamheidRoute
+  KlachtencommissieRoute: typeof KlachtencommissieRoute
+  OverOnsRoute: typeof OverOnsRoute
+  PlannerRoute: typeof PlannerRoute
+  ReviewsRoute: typeof ReviewsRoute
+  VacaturesRoute: typeof VacaturesRoute
+  VeelgesteldeVragenRoute: typeof VeelgesteldeVragenRoute
+  GelegenhedenSlugRoute: typeof GelegenhedenSlugRoute
+  ZalenSlugRoute: typeof ZalenSlugRoute
+  GelegenhedenIndexRoute: typeof GelegenhedenIndexRoute
+  ZalenIndexRoute: typeof ZalenIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +234,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catering': {
+      id: '/catering'
+      path: '/catering'
+      fullPath: '/catering'
+      preLoaderRoute: typeof CateringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decoratie': {
+      id: '/decoratie'
+      path: '/decoratie'
+      fullPath: '/decoratie'
+      preLoaderRoute: typeof DecoratieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duurzaamheid': {
+      id: '/duurzaamheid'
+      path: '/duurzaamheid'
+      fullPath: '/duurzaamheid'
+      preLoaderRoute: typeof DuurzaamheidRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/klachtencommissie': {
+      id: '/klachtencommissie'
+      path: '/klachtencommissie'
+      fullPath: '/klachtencommissie'
+      preLoaderRoute: typeof KlachtencommissieRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/over-ons': {
+      id: '/over-ons'
+      path: '/over-ons'
+      fullPath: '/over-ons'
+      preLoaderRoute: typeof OverOnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planner': {
+      id: '/planner'
+      path: '/planner'
+      fullPath: '/planner'
+      preLoaderRoute: typeof PlannerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vacatures': {
+      id: '/vacatures'
+      path: '/vacatures'
+      fullPath: '/vacatures'
+      preLoaderRoute: typeof VacaturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/veelgestelde-vragen': {
+      id: '/veelgestelde-vragen'
+      path: '/veelgestelde-vragen'
+      fullPath: '/veelgestelde-vragen'
+      preLoaderRoute: typeof VeelgesteldeVragenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gelegenheden/': {
+      id: '/gelegenheden/'
+      path: '/gelegenheden'
+      fullPath: '/gelegenheden/'
+      preLoaderRoute: typeof GelegenhedenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gelegenheden/$slug': {
+      id: '/gelegenheden/$slug'
+      path: '/gelegenheden/$slug'
+      fullPath: '/gelegenheden/$slug'
+      preLoaderRoute: typeof GelegenhedenSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zalen/': {
+      id: '/zalen/'
+      path: '/zalen'
+      fullPath: '/zalen/'
+      preLoaderRoute: typeof ZalenIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/zalen/$slug': {
+      id: '/zalen/$slug'
+      path: '/zalen/$slug'
+      fullPath: '/zalen/$slug'
+      preLoaderRoute: typeof ZalenSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CateringRoute: CateringRoute,
+  ContactRoute: ContactRoute,
+  DecoratieRoute: DecoratieRoute,
+  DuurzaamheidRoute: DuurzaamheidRoute,
+  KlachtencommissieRoute: KlachtencommissieRoute,
+  OverOnsRoute: OverOnsRoute,
+  PlannerRoute: PlannerRoute,
+  ReviewsRoute: ReviewsRoute,
+  VacaturesRoute: VacaturesRoute,
+  VeelgesteldeVragenRoute: VeelgesteldeVragenRoute,
+  GelegenhedenSlugRoute: GelegenhedenSlugRoute,
+  ZalenSlugRoute: ZalenSlugRoute,
+  GelegenhedenIndexRoute: GelegenhedenIndexRoute,
+  ZalenIndexRoute: ZalenIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
