@@ -36,6 +36,9 @@
   --color-gold-light: var(--gold-light);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-gold-deep: var(--gold-deep);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -74,6 +77,9 @@
   --cream: oklch(0.957 0.012 79.8); /* #F5F0E8 */
   --gold: oklch(0.75 0.085 82.1); /* #C9A96E */
   --gold-light: oklch(0.877 0.068 89.7); /* #E8D5A3 */
+  --paper: oklch(0.957 0.012 79.8); /* cream page tone for light sections, never remapped */
+  --paper-deep: oklch(0.925 0.018 80);
+  --gold-deep: oklch(0.6 0.09 74); /* gold that stays legible on cream */
 
   --background: var(--ink);
   --foreground: var(--cream);
@@ -171,6 +177,38 @@
   }
 }
 
+/*
+ * Light (cream) editorial section. Re-scopes the semantic tokens so every
+ * child that uses text-cream / text-muted-foreground / bg-surface / border-border
+ * automatically renders ink-on-cream, like a local light theme.
+ */
+@utility section-light {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --cream: var(--ink);
+  --surface: oklch(1 0 0);
+  --surface-raised: var(--paper-deep);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: oklch(0.159 0 0 / 68%);
+  --gold: var(--gold-deep);
+  --gold-light: oklch(0.63 0.09 76);
+  --eyebrow: oklch(0.52 0.08 72);
+  --accent: oklch(0.6 0.09 74 / 10%);
+  --accent-foreground: var(--gold-deep);
+  --border: oklch(0.159 0 0 / 12%);
+  --border-gold: oklch(0.6 0.09 74 / 40%);
+  --input: oklch(0.159 0 0 / 24%);
+  --shadow-gold: 0 20px 50px -30px oklch(0.6 0.09 74 / 50%);
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
 @utility section-y {
   padding-block: 5rem;
   @media (min-width: 768px) {
@@ -184,7 +222,7 @@
   font-weight: 500;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--eyebrow, var(--gold));
 }
 
 @utility text-gold-gradient {

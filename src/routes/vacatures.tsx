@@ -73,13 +73,13 @@ function VacaturesPage() {
     <>
       <PageHero eyebrow="Vacatures" title="Werken Bij Luxury Venues" subtitle="Word onderdeel van een team dat elke dag werkt aan de mooiste momenten in het leven van anderen." image={heroImg} size="compact" />
 
-      <section className="section-y">
+      <section className="section-y section-light">
         <div className="container-lux">
           <SectionHeading eyebrow="Openstaande functies" title="Huidige vacatures" />
           <div className="mt-16 space-y-6">
             {JOBS.map((j, i) => (
               <Reveal key={j.title} delay={i * 0.08}>
-                <article className="grid gap-8 border border-border bg-surface p-8 transition-colors duration-700 hover:border-gold/50 md:grid-cols-[1fr_1.4fr] md:p-12">
+                <article className="grid gap-8 border border-border bg-card p-8 transition-colors duration-700 hover:border-gold/50 md:grid-cols-[1fr_1.4fr] md:p-12">
                   <div>
                     <h3 className="text-4xl text-cream">{j.title}</h3>
                     <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">

@@ -50,7 +50,8 @@ function KlachtenPage() {
   }
 
   return (
-    <div className="pb-24 pt-40 md:pt-48">
+    <>
+    <div className="pb-20 pt-40 md:pt-48">
       <div className="container-lux">
         <Reveal className="max-w-3xl">
           <p className="eyebrow mb-6">Klachtencommissie</p>
@@ -61,8 +62,12 @@ function KlachtenPage() {
             over, dan horen wij dat graag. Iedere klacht wordt vertrouwelijk en zorgvuldig behandeld.
           </p>
         </Reveal>
+      </div>
+    </div>
 
-        <div className="mt-20 grid gap-16 lg:grid-cols-2 lg:gap-24">
+    <section className="section-y section-light">
+      <div className="container-lux">
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-24">
           <div>
             <h2 className="text-4xl text-cream">De procedure</h2>
             <ol className="mt-10 space-y-8">
@@ -94,7 +99,7 @@ function KlachtenPage() {
                 <p>U ontvangt binnen twee werkdagen een bevestiging en binnen 5 werkdagen een inhoudelijke reactie.</p>
               </FormSuccess>
             ) : (
-              <form onSubmit={onSubmit} className="glass space-y-8 p-8 md:p-12" noValidate>
+              <form onSubmit={onSubmit} className="space-y-8 border border-border bg-card p-8 shadow-sm md:p-12" noValidate>
                 <h2 className="text-3xl text-cream">Klacht indienen</h2>
                 <Field label="Naam" htmlFor="k-name" error={errors.name}>
                   <Input id="k-name" name="name" autoComplete="name" maxLength={100} className={fieldClass} />
@@ -122,6 +127,7 @@ function KlachtenPage() {
           </Reveal>
         </div>
       </div>
-    </div>
+    </section>
+    </>
   );
 }

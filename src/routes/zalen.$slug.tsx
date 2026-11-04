@@ -36,7 +36,7 @@ function HallPage() {
         </Button>
       </PageHero>
 
-      <section className="section-y">
+      <section className="section-y section-light">
         <div className="container-lux grid gap-16 lg:grid-cols-[1.3fr_1fr] lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">De zaal</p>
@@ -47,7 +47,7 @@ function HallPage() {
               ))}
             </div>
           </Reveal>
-          <Reveal delay={0.15} className="glass self-start p-8 md:p-10">
+          <Reveal delay={0.15} className="self-start border border-border-gold bg-card p-8 shadow-sm md:p-10">
             <p className="eyebrow mb-6">Specificaties</p>
             <dl className="divide-y divide-border">
               {hall.specs.map((s) => (
@@ -61,7 +61,7 @@ function HallPage() {
         </div>
       </section>
 
-      <section className="section-y bg-surface">
+      <section className="section-y section-light border-t border-border-gold">
         <div className="container-lux">
           <SectionHeading eyebrow="Voorzieningen" title="Alles binnen handbereik" />
           <ul className="mt-16 grid gap-x-12 gap-y-6 md:grid-cols-2">

@@ -40,7 +40,7 @@ function OccasionPage() {
         </Button>
       </PageHero>
 
-      <section className="section-y">
+      <section className="section-y section-light">
         <div className="container-lux grid gap-16 lg:grid-cols-2 lg:gap-24">
           <Reveal>
             <p className="eyebrow mb-6">{o.name}</p>
@@ -54,15 +54,15 @@ function OccasionPage() {
         </div>
       </section>
 
-      <section className="section-y bg-surface">
+      <section className="section-y section-light border-t border-border-gold">
         <div className="container-lux">
           <SectionHeading eyebrow="Inbegrepen" title="Onze diensten" />
           <ul className="mt-16 grid gap-px bg-border-gold/30 sm:grid-cols-2 lg:grid-cols-4">
             {o.services.map((s, i) => (
-              <Reveal key={s} delay={(i % 4) * 0.06} className="bg-surface">
+              <Reveal key={s} delay={(i % 4) * 0.06} className="bg-paper-deep">
                 <li className="flex h-full flex-col gap-6 p-8">
                   <span className="font-display text-3xl text-gold">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-cream/90">{s}</span>
+                  <span className="text-ink/80">{s}</span>
                 </li>
               </Reveal>
             ))}
@@ -72,7 +72,7 @@ function OccasionPage() {
 
       <section className="section-y">
         <div className="container-lux">
-          <SectionHeading eyebrow="Pakketten" title={o.packagesTitle} text="Elk pakket is een vertrekpunt. Wij stemmen alles af op uw wensen, aantallen en budget. Prijs op aanvraag." />
+          <SectionHeading eyebrow="Pakketten" title={o.packagesTitle} text="Elk pakket is een vertrekpunt. Wij stemmen alles af op uw wensen, aantallen en budget. Een persoonlijk voorstel ontvangt u op aanvraag." />
           <div className="mt-20 grid gap-6 lg:grid-cols-3">
             {o.packages.map((p, i) => (
               <Reveal key={p.name} delay={i * 0.12}>
@@ -118,7 +118,7 @@ function OccasionPage() {
         </div>
       </section>
 
-      <section className="section-y">
+      <section className="section-y section-light">
         <div className="container-lux grid gap-16 lg:grid-cols-[1fr_1.6fr]">
           <SectionHeading align="left" eyebrow="Veelgestelde vragen" title={`Vragen over ${o.name.toLowerCase()}`} text="Staat uw vraag er niet tussen? Ons team beantwoordt hem graag persoonlijk." />
           <Reveal delay={0.1}>

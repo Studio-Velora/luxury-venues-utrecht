@@ -83,7 +83,7 @@ function FaqPage() {
           </Reveal>
         </div>
       </div>
-      <div className="pb-16">
+      <div className="section-y section-light">
         <div className="container-lux grid gap-12 lg:grid-cols-[14rem_1fr] lg:gap-20">
           <nav aria-label="Categorieën" className="lg:sticky lg:top-32 lg:self-start">
             <ul className="flex flex-wrap gap-3 lg:flex-col lg:gap-2 lg:border-l lg:border-border-gold/50 lg:pl-5">

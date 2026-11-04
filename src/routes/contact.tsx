@@ -50,7 +50,8 @@ function ContactPage() {
   }
 
   return (
-    <div className="pb-24 pt-40 md:pt-48">
+    <>
+    <div className="pb-20 pt-40 md:pt-48">
       <div className="container-lux">
         <Reveal className="max-w-3xl">
           <p className="eyebrow mb-6">Contact</p>
@@ -60,8 +61,12 @@ function ContactPage() {
             Heeft u een vraag, wilt u een bezichtiging plannen of uw evenement bespreken? Wij horen graag van u.
           </p>
         </Reveal>
+      </div>
+    </div>
 
-        <div className="mt-20 grid gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
+    <section className="section-y section-light">
+      <div className="container-lux">
+        <div className="grid gap-16 lg:grid-cols-[1fr_1.4fr] lg:gap-24">
           <Reveal className="space-y-10">
             <div className="flex gap-5">
               <Mail className="mt-1 size-5 text-gold" strokeWidth={1.3} aria-hidden />
@@ -97,7 +102,7 @@ function ContactPage() {
                 <p>Wij reageren binnen 1 werkdag op uw bericht.</p>
               </FormSuccess>
             ) : (
-              <form onSubmit={onSubmit} className="glass grid gap-8 p-8 md:grid-cols-2 md:p-12" noValidate>
+              <form onSubmit={onSubmit} className="grid gap-8 border border-border bg-card p-8 shadow-sm md:grid-cols-2 md:p-12" noValidate>
                 <Field label="Naam" htmlFor="c-name" error={errors.name}>
                   <Input id="c-name" name="name" autoComplete="name" maxLength={100} className={fieldClass} />
                 </Field>
@@ -134,11 +139,16 @@ function ContactPage() {
             )}
           </Reveal>
         </div>
+      </div>
+    </section>
 
-        <Reveal className="mt-24">
+    <section className="section-y">
+      <div className="container-lux">
+        <Reveal>
           <MapEmbed />
         </Reveal>
       </div>
-    </div>
+    </section>
+    </>
   );
 }

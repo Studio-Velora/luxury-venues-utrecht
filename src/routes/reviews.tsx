@@ -35,7 +35,7 @@ function ReviewsPage() {
         </div>
       </section>
 
-      <section className="pb-24">
+      <section className="section-y section-light">
         <div className="container-lux grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {REVIEWS.map((r, i) => (
             <Reveal key={r.name} delay={(i % 3) * 0.08}>
@@ -45,7 +45,7 @@ function ReviewsPage() {
         </div>
       </section>
 
-      <section className="pb-12">
+      <section className="pb-12 pt-24 md:pt-32">
         <div className="container-lux">
           <SectionHeading eyebrow="Bezoek ons" title="Ervaar het zelf" text="Plan een rondleiding en ontdek waarom onze gasten zo lovend zijn." />
           <Reveal className="mt-16">

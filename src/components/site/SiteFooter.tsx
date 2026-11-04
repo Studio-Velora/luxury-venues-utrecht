@@ -10,6 +10,7 @@ const INFO_LINKS = [
   { to: "/vacatures", label: "Vacatures" },
   { to: "/veelgestelde-vragen", label: "Veelgestelde Vragen" },
   { to: "/klachtencommissie", label: "Klachtencommissie" },
+  { to: "/toegankelijkheid", label: "Toegankelijkheid" },
 ] as const;
 
 const linkCls = "text-sm text-muted-foreground transition-colors duration-500 hover:text-gold-light";
