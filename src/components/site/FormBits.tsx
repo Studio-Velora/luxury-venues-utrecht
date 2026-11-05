@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 export type FormErrors = Partial<
   Record<
-    | "name" | "email" | "phone" | "subject" | "message" | "complaint" | "role" | "motivation"
+    | "name" | "passwordConfirm" | "email" | "phone" | "subject" | "message" | "complaint" | "role" | "motivation"
     | "eventType" | "date" | "daypart" | "guests" | "hall" | "notes" | "password" | "terms" | "form",
     string
   >
