@@ -17,7 +17,7 @@ export const Route = createFileRoute("/registreren")({
 
 function RegisterPage() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", password: "", phone: "" });
+  const [form, setForm] = useState({ name: "", email: "", password: "", passwordConfirm: "", phone: "" });
   const [terms, setTerms] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [busy, setBusy] = useState(false);
@@ -31,6 +31,7 @@ function RegisterPage() {
     if (form.name.trim().length < 2) err.name = "Vul uw volledige naam in.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) err.email = "Vul een geldig e-mailadres in.";
     if (form.password.length < 8) err.password = "Minimaal 8 tekens.";
+    if (form.passwordConfirm !== form.password) err.passwordConfirm = "Wachtwoorden komen niet overeen";
     if (form.phone && !/^[+0-9\s()-]{8,20}$/.test(form.phone.trim())) err.phone = "Vul een geldig telefoonnummer in.";
     if (!terms) err.terms = "U dient akkoord te gaan met de voorwaarden.";
     setErrors(err);
@@ -66,11 +67,12 @@ function RegisterPage() {
     return (
       <div className="flex min-h-svh items-center justify-center px-5 pb-20 pt-36">
         <div className="w-full max-w-lg">
-          <FormSuccess title="Bevestig uw e-mailadres">
+          <FormSuccess title="Bedankt voor uw aanmelding!">
             <p>
-              Wij hebben een bevestigingslink gestuurd naar <strong className="text-foreground">{confirmEmail}</strong>. Klik op de link om
-              uw account te activeren; u komt dan direct in uw persoonlijke portaal.
+              U ontvangt een bevestigingsmail op <strong className="text-foreground">{confirmEmail}</strong>.
             </p>
+            <p className="mt-3">Klik op de link in de e-mail om uw account te activeren.</p>
+            <p className="mt-3">Controleer ook uw spammap als u de e-mail niet ziet.</p>
           </FormSuccess>
         </div>
       </div>
@@ -100,6 +102,9 @@ function RegisterPage() {
         </Field>
         <Field label="Wachtwoord" htmlFor="r-password" error={errors.password}>
           <Input id="r-password" type="password" autoComplete="new-password" value={form.password} onChange={set("password")} className={fieldClass} />
+        </Field>
+        <Field label="Wachtwoord herhalen" htmlFor="r-password2" error={errors.passwordConfirm}>
+          <Input id="r-password2" type="password" autoComplete="new-password" value={form.passwordConfirm} onChange={set("passwordConfirm")} className={fieldClass} />
         </Field>
         <Field label="Telefoonnummer" htmlFor="r-phone" error={errors.phone}>
           <Input id="r-phone" type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} maxLength={20} className={fieldClass} />
