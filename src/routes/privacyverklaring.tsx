@@ -30,12 +30,12 @@ function PrivacyPage() {
     <LegalPage
       eyebrow="Privacy"
       title="Privacyverklaring"
-      updated="1 januari 2025"
+      updated="1 januari 2026"
       intro="Uw privacy is voor ons net zo belangrijk als uw evenement. In deze verklaring leest u welke gegevens wij verwerken, waarom wij dat doen en welke rechten u heeft op grond van de Algemene Verordening Gegevensbescherming (AVG)."
       toc={TOC}
     >
       <h2 id="verantwoordelijke">1. Verwerkingsverantwoordelijke</h2>
-      <p>Luxury Venues Utrecht, gevestigd te Utrecht, is verwerkingsverantwoordelijke voor de verwerking van persoonsgegevens zoals beschreven in deze privacyverklaring. Voor vragen over privacy kunt u contact opnemen via <strong>{CONTACT.email}</strong>.</p>
+      <p>Luxury Venues Utrecht, gevestigd aan de Californiëdreef 16-18, 3565 BL Utrecht (KvK 76603156), is verwerkingsverantwoordelijke voor de verwerking van persoonsgegevens zoals beschreven in deze privacyverklaring. Voor vragen over privacy kunt u contact opnemen via <strong>{CONTACT.email}</strong>.</p>
 
       <h2 id="gegevens">2. Welke persoonsgegevens wij verwerken</h2>
       <p>Wij verwerken persoonsgegevens die u zelf aan ons verstrekt of die ontstaan door het gebruik van onze website en diensten:</p>

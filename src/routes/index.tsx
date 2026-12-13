@@ -178,7 +178,7 @@ function HomePage() {
           <SectionHeading
             eyebrow="Ervaringen"
             title="Wat onze gasten vertellen"
-            text="Gemiddeld 4.9 / 5 gebaseerd op meer dan 200 beoordelingen."
+            text="Lees wat onze gasten over hun ervaring bij Luxury Venues Utrecht vertellen."
           />
           <div className="mt-20 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {REVIEWS.slice(0, 6).map((r, i) => (

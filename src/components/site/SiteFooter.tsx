@@ -86,6 +86,10 @@ export function SiteFooter() {
                 {CONTACT.city}, {CONTACT.country}
               </li>
               <li>Bezichtiging uitsluitend op afspraak</li>
+              <li className="pt-2 text-xs text-muted-foreground/70">
+                {CONTACT.address}, {CONTACT.postalCode} {CONTACT.city}
+              </li>
+              <li className="text-xs text-muted-foreground/70">KvK {CONTACT.kvk}</li>
               <li className="pt-3">
                 <Link to="/planner" className="link-gold text-gold">
                   Plan uw evenement
@@ -102,7 +106,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="container-lux flex flex-col gap-4 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <p>© 2025 Luxury Venues Utrecht</p>
+          <p>© 2026 Luxury Venues Utrecht</p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li>
               <Link to="/privacyverklaring" className={linkCls}>

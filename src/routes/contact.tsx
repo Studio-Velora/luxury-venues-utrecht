@@ -82,8 +82,9 @@ function ContactPage() {
               <div>
                 <p className="eyebrow text-[0.6rem] text-muted-foreground">Locatie</p>
                 <p className="mt-2 font-display text-2xl text-foreground">
-                  {CONTACT.city}, {CONTACT.country}
+                  {CONTACT.address}
                 </p>
+                <p className="mt-1 text-sm text-muted-foreground">{CONTACT.postalCode} {CONTACT.city}</p>
                 <p className="mt-1 text-sm text-muted-foreground">Bezichtiging uitsluitend op afspraak</p>
               </div>
             </div>

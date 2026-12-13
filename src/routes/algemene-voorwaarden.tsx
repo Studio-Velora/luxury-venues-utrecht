@@ -32,14 +32,14 @@ function VoorwaardenPage() {
     <LegalPage
       eyebrow="Juridisch"
       title="Algemene Voorwaarden"
-      updated="1 januari 2025"
+      updated="1 januari 2026"
       intro="Deze voorwaarden zijn van toepassing op alle reserveringen en overeenkomsten met Luxury Venues Utrecht. Wij raden u aan ze zorgvuldig door te lezen voordat u een reservering maakt."
       toc={TOC}
     >
       <h2 id="definities">1. Definities</h2>
       <p>In deze algemene voorwaarden wordt verstaan onder:</p>
       <ul>
-        <li><strong>Luxury Venues:</strong> Luxury Venues Utrecht, gevestigd te Utrecht, ingeschreven bij de Kamer van Koophandel, exploitant van de evenementenlocatie.</li>
+        <li><strong>Luxury Venues:</strong> Luxury Venues Utrecht, gevestigd te Utrecht, ingeschreven bij de Kamer van Koophandel onder nummer 76603156, exploitant van de evenementenlocatie.</li>
         <li><strong>Opdrachtgever:</strong> de natuurlijke persoon of rechtspersoon die met Luxury Venues een overeenkomst sluit.</li>
         <li><strong>Consument:</strong> een opdrachtgever die handelt voor doeleinden buiten zijn bedrijfs- of beroepsactiviteit.</li>
         <li><strong>Evenement:</strong> de bijeenkomst, bruiloft, het congres, feest of andere gelegenheid waarvoor de locatie wordt gereserveerd.</li>

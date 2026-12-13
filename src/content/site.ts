@@ -1,7 +1,11 @@
 export const CONTACT = {
   email: "info@luxuryvenues.nl",
+  phone: "",
+  address: "Californiëdreef 16-18",
+  postalCode: "3565 BL",
   city: "Utrecht",
   country: "Nederland",
+  kvk: "76603156",
   lat: 52.125633,
   lng: 5.0874222,
 };
