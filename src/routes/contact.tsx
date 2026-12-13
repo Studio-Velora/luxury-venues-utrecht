@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Clock, LoaderCircle, Mail, MapPin } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -42,11 +42,36 @@ function ContactPage() {
     if (String(fd.get("message") ?? "").trim().length < 10) err.message = "Schrijf een bericht (minimaal 10 tekens).";
     setErrors(err);
     if (Object.keys(err).length) return;
+
     setBusy(true);
-    await getRecaptchaToken("contact");
-    setBusy(false);
-    setDone(true);
-    toast.success("Bericht verzonden", { description: "Wij reageren binnen 1 werkdag." });
+    try {
+      const recaptchaToken = await getRecaptchaToken("contact");
+      if (!recaptchaToken) throw new Error("reCAPTCHA kon niet worden uitgevoerd");
+
+      const response = await fetch("https://xqizhrzjwqoxlxnjufrh.supabase.co/functions/v1/send-contact-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(fd.get("name") ?? "").trim(),
+          email: String(fd.get("email") ?? "").trim(),
+          phone: String(fd.get("phone") ?? "").trim(),
+          subject,
+          message: String(fd.get("message") ?? "").trim(),
+          recaptchaToken,
+        }),
+      });
+
+      if (!response.ok) throw new Error(`Versturen mislukt met status ${response.status}`);
+
+      setDone(true);
+      toast.success("Bericht verzonden", { description: "Wij reageren binnen 1 werkdag." });
+    } catch {
+      setErrors({
+        form: "Er is iets misgegaan. Probeer het opnieuw of mail ons direct op info@luxuryvenues.nl",
+      });
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -103,40 +128,48 @@ function ContactPage() {
                 <p>Wij reageren binnen 1 werkdag op uw bericht.</p>
               </FormSuccess>
             ) : (
-              <form onSubmit={onSubmit} className="grid gap-8 border border-border bg-card p-8 shadow-sm md:grid-cols-2 md:p-12" noValidate>
-                <Field label="Naam" htmlFor="c-name" error={errors.name}>
-                  <Input id="c-name" name="name" autoComplete="name" maxLength={100} className={fieldClass} />
-                </Field>
-                <Field label="E-mailadres" htmlFor="c-email" error={errors.email}>
-                  <Input id="c-email" name="email" type="email" autoComplete="email" maxLength={255} className={fieldClass} />
-                </Field>
-                <Field label="Telefoonnummer" htmlFor="c-phone">
-                  <Input id="c-phone" name="phone" type="tel" autoComplete="tel" maxLength={20} className={fieldClass} />
-                </Field>
-                <Field label="Onderwerp" htmlFor="c-subject" error={errors.subject}>
-                  <Select value={subject} onValueChange={setSubject}>
-                    <SelectTrigger id="c-subject" className={fieldClass}>
-                      <SelectValue placeholder="Kies een onderwerp" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {SUBJECTS.map((s) => (
-                        <SelectItem key={s} value={s}>
-                          {s}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="Bericht" htmlFor="c-message" error={errors.message} className="md:col-span-2">
-                  <Textarea id="c-message" name="message" maxLength={2000} className={areaClass} />
-                </Field>
-                <div className="flex flex-col gap-6 md:col-span-2 md:flex-row md:items-center md:justify-between">
-                  <RecaptchaNotice />
-                  <Button type="submit" variant="gold" size="lg" disabled={busy}>
-                    Verstuur Bericht
-                  </Button>
-                </div>
-              </form>
+              <>
+                <form onSubmit={onSubmit} className="grid gap-8 border border-border bg-card p-8 shadow-sm md:grid-cols-2 md:p-12" noValidate>
+                  <Field label="Naam" htmlFor="c-name" error={errors.name}>
+                    <Input id="c-name" name="name" autoComplete="name" maxLength={100} className={fieldClass} />
+                  </Field>
+                  <Field label="E-mailadres" htmlFor="c-email" error={errors.email}>
+                    <Input id="c-email" name="email" type="email" autoComplete="email" maxLength={255} className={fieldClass} />
+                  </Field>
+                  <Field label="Telefoonnummer" htmlFor="c-phone">
+                    <Input id="c-phone" name="phone" type="tel" autoComplete="tel" maxLength={20} className={fieldClass} />
+                  </Field>
+                  <Field label="Onderwerp" htmlFor="c-subject" error={errors.subject}>
+                    <Select value={subject} onValueChange={setSubject}>
+                      <SelectTrigger id="c-subject" className={fieldClass}>
+                        <SelectValue placeholder="Kies een onderwerp" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {SUBJECTS.map((s) => (
+                          <SelectItem key={s} value={s}>
+                            {s}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                  <Field label="Bericht" htmlFor="c-message" error={errors.message} className="md:col-span-2">
+                    <Textarea id="c-message" name="message" maxLength={2000} className={areaClass} />
+                  </Field>
+                  <div className="flex flex-col gap-6 md:col-span-2 md:flex-row md:items-center md:justify-between">
+                    <RecaptchaNotice />
+                    <Button type="submit" variant="gold" size="lg" disabled={busy} aria-busy={busy}>
+                      {busy && <LoaderCircle className="animate-spin" aria-hidden />}
+                      {busy ? "Versturen..." : "Verstuur Bericht"}
+                    </Button>
+                  </div>
+                </form>
+                {errors.form && (
+                  <p className="mt-4 text-sm text-destructive" role="alert">
+                    {errors.form}
+                  </p>
+                )}
+              </>
             )}
           </Reveal>
         </div>
