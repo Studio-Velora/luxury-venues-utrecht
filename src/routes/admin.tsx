@@ -6,7 +6,7 @@ import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
-const ADMIN_EMAILS = ["info@luxuryvenues.nl", "tarik_karramass@icloud.com"];
+const ADMIN_EMAILS = ["info@luxuryvenues.nl"];
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
