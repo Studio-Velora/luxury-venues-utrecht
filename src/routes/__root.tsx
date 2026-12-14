@@ -144,25 +144,33 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  const isAdmin = router.state.location.pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <SmoothScroll />
-        <CursorGlow />
-        <a
-          href="#inhoud"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-primary-foreground"
-        >
-          Direct naar inhoud
-        </a>
-        <SiteHeader />
+        {!isAdmin && <CursorGlow />}
+        {!isAdmin && (
+          <a
+            href="#inhoud"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-2 focus:text-primary-foreground"
+          >
+            Direct naar inhoud
+          </a>
+        )}
+        {!isAdmin && <SiteHeader />}
         <div id="inhoud">
-          <PageTransition>
+          {isAdmin ? (
             <Outlet />
-          </PageTransition>
+          ) : (
+            <PageTransition>
+              <Outlet />
+            </PageTransition>
+          )}
         </div>
-        <SiteFooter />
+        {!isAdmin && <SiteFooter />}
         <Toaster position="top-center" theme="light" />
       </AuthProvider>
     </QueryClientProvider>
