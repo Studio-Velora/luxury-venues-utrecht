@@ -10,7 +10,7 @@ export const CONTACT = {
   lng: 5.0874222,
 };
 
-export const MAP_EMBED_URL = `https://www.google.com/maps?q=${CONTACT.lat},${CONTACT.lng}&z=15&output=embed`;
+export const MAP_EMBED_URL = `https://maps.google.com/maps?q=${CONTACT.lat},${CONTACT.lng}&z=16&hl=nl&output=embed`;
 
 export const OCCASION_LINKS = [
   { slug: "bruiloften", label: "Bruiloften" },
