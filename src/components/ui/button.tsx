@@ -15,7 +15,7 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "bg-transparent text-foreground hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        gold: "bg-gold text-primary-foreground uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:bg-gold-dark hover:shadow-[var(--shadow-gold)]",
+        gold: "btn-shimmer bg-gold text-primary-foreground uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:bg-gold-dark hover:shadow-[var(--shadow-gold)]",
         goldOutline:
           "border border-gold bg-transparent text-gold-dark uppercase tracking-[0.22em] text-[0.7rem] font-medium hover:bg-gold hover:text-primary-foreground",
         quiet:

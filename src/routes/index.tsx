@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Quote } from "lucide-react";
+import { useRef, useEffect } from "react";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 
 import heroImg from "@/assets/hero-ballroom.jpg";
 import { Button } from "@/components/ui/button";
@@ -11,6 +13,41 @@ import { HALLS } from "@/content/halls";
 import { OCCASIONS } from "@/content/occasions";
 import { REVIEWS } from "@/content/reviews";
 import { seo } from "@/lib/seo";
+
+function AnimatedStat({ value, label, delay }: { value: string; label: string; delay: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true });
+  const numericPart = parseInt(value.replace(/\D/g, ""), 10);
+  const suffix = value.replace(/[0-9]/g, "");
+  const displayRef = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    if (!inView) return;
+    const el = displayRef.current;
+    if (!el) return;
+    const startTime = performance.now() + delay * 1000;
+    const duration = 2000;
+    let raf: number;
+    const tick = (now: number) => {
+      const elapsed = Math.max(0, now - startTime);
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * numericPart) + suffix;
+      if (progress < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, numericPart, suffix, delay]);
+
+  return (
+    <div ref={ref} className="bg-background px-4 py-10 text-center">
+      <p className="text-gold-gradient whitespace-nowrap font-display text-5xl xl:text-6xl">
+        <span ref={displayRef}>0{suffix}</span>
+      </p>
+      <p className="eyebrow mt-4 text-[0.6rem] text-muted-foreground">{label}</p>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -28,45 +65,64 @@ const STATS = [
   { value: "1000+", label: "Evenementen" },
 ];
 
+function HeroSection() {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+
+  return (
+    <section ref={heroRef} className="relative overflow-hidden bg-cream">
+      <div className="container-lux grid items-center gap-12 pb-16 pt-32 lg:min-h-svh lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-36">
+        <Reveal y={40} className="relative z-10">
+          <p className="eyebrow mb-8">Luxury Venues Utrecht</p>
+          <h1 className="max-w-2xl text-4xl leading-[1.02] text-foreground sm:text-6xl lg:text-7xl xl:text-[6.25rem]">
+            Waar Uw Droom <em className="text-gold-gradient font-light">Werkelijkheid</em> Wordt
+          </h1>
+          <GoldDivider className="mt-10 justify-start" />
+          <p className="mt-10 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            Luxury Venues Utrecht — specialist in bruiloften en exclusieve evenementen sinds 2000
+          </p>
+          <div className="mt-12 flex flex-col gap-4 sm:flex-row">
+            <Button asChild variant="gold" size="xl">
+              <Link to="/planner">Plan Uw Evenement</Link>
+            </Button>
+            <Button asChild variant="goldOutline" size="xl">
+              <Link to="/zalen">Ontdek Onze Zalen</Link>
+            </Button>
+          </div>
+        </Reveal>
+        <div className="relative aspect-[4/3] overflow-hidden lg:absolute lg:bottom-0 lg:right-0 lg:top-24 lg:aspect-auto lg:w-[48%]">
+          <motion.img
+            src={heroImg}
+            alt="Balzaal van Luxury Venues met kristallen kroonluchters en gedekte tafels"
+            className="h-[115%] w-full object-cover"
+            style={{ y: imgY, top: "-7.5%" }}
+            initial={{ scale: 1.08, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 2.2, ease: [0.22, 1, 0.36, 1] }}
+            width={1920}
+            height={1088}
+            fetchPriority="high"
+          />
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute bottom-6 left-6 border border-border-gold/60 bg-card px-6 py-4 shadow-soft md:bottom-10 md:left-10"
+          >
+            <p className="font-display text-2xl text-foreground">Tot 750 gasten</p>
+            <p className="eyebrow mt-1 text-[0.58rem]">Drie balzalen · Utrecht</p>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-cream">
-        <div className="container-lux grid items-center gap-12 pb-16 pt-32 lg:min-h-svh lg:grid-cols-2 lg:gap-16 lg:pb-24 lg:pt-36">
-          <Reveal y={40} className="relative z-10">
-            <p className="eyebrow mb-8">Luxury Venues Utrecht</p>
-            <h1 className="max-w-2xl text-4xl leading-[1.02] text-foreground sm:text-6xl lg:text-7xl xl:text-[6.25rem]">
-              Waar Uw Droom <em className="text-gold-gradient font-light">Werkelijkheid</em> Wordt
-            </h1>
-            <GoldDivider className="mt-10 justify-start" />
-            <p className="mt-10 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-              Luxury Venues Utrecht — specialist in bruiloften en exclusieve evenementen sinds 2000
-            </p>
-            <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-              <Button asChild variant="gold" size="xl">
-                <Link to="/planner">Plan Uw Evenement</Link>
-              </Button>
-              <Button asChild variant="goldOutline" size="xl">
-                <Link to="/zalen">Ontdek Onze Zalen</Link>
-              </Button>
-            </div>
-          </Reveal>
-          <div className="relative aspect-[4/3] overflow-hidden lg:absolute lg:bottom-0 lg:right-0 lg:top-24 lg:aspect-auto lg:w-[48%]">
-            <img
-              src={heroImg}
-              alt="Balzaal van Luxury Venues met kristallen kroonluchters en gedekte tafels"
-              className="h-full w-full object-cover"
-              width={1920}
-              height={1088}
-              fetchPriority="high"
-            />
-            <div className="absolute bottom-6 left-6 border border-border-gold/60 bg-card px-6 py-4 shadow-soft md:bottom-10 md:left-10">
-              <p className="font-display text-2xl text-foreground">Tot 750 gasten</p>
-              <p className="eyebrow mt-1 text-[0.58rem]">Drie balzalen · Utrecht</p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection />
 
       {/* Intro strip */}
       <section className="section-y bg-background">
@@ -84,10 +140,7 @@ function HomePage() {
           </Reveal>
           <div className="grid grid-cols-1 gap-px bg-border-gold/40 sm:grid-cols-3">
             {STATS.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.12} className="bg-background px-4 py-10 text-center">
-                <p className="text-gold-gradient whitespace-nowrap font-display text-5xl xl:text-6xl">{s.value}</p>
-                <p className="eyebrow mt-4 text-[0.6rem] text-muted-foreground">{s.label}</p>
-              </Reveal>
+              <AnimatedStat key={s.label} value={s.value} label={s.label} delay={i * 0.3} />
             ))}
           </div>
         </div>
