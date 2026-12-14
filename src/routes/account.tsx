@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { CalendarDays, FileSignature, LayoutDashboard, LogOut, UserRound } from "lucide-react";
+import { CalendarDays, FileSignature, LayoutDashboard, LogOut, MessageSquare, UserRound } from "lucide-react";
 
 import { getSupabase } from "@/lib/supabase";
 import { useAuth, displayName } from "@/lib/auth";
@@ -31,6 +31,7 @@ const NAV = [
   { to: "/account", label: "Overzicht", icon: LayoutDashboard, exact: true },
   { to: "/account/boekingen", label: "Mijn Boekingen", icon: CalendarDays, exact: false },
   { to: "/account/contracten", label: "Mijn Contracten", icon: FileSignature, exact: false },
+  { to: "/account/berichten", label: "Berichten", icon: MessageSquare, exact: false },
   { to: "/account/profiel", label: "Profiel", icon: UserRound, exact: false },
 ] as const;
 
