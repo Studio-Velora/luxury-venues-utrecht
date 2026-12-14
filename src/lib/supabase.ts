@@ -1,13 +1,11 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-// Publishable (anon) credentials for the Luxury Venues Supabase project.
-// Safe to ship to the browser: every table is protected by row-level security.
-const SUPABASE_URL =
-  (import.meta.env["VITE_SUPABASE_URL"] as string | undefined) ??
-  "https://xqizhrzjwqoxlxnjufrh.supabase.co";
-const SUPABASE_ANON_KEY =
-  (import.meta.env["VITE_SUPABASE_ANON_KEY"] as string | undefined) ??
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxaXpocnpqd3FveGx4bmp1ZnJoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MjcwODksImV4cCI6MjEwOTQwMzA4OX0.BK-iGvoX-9-ZgMhnKi8N2hIoaIYV7G5CTIpmZ9zir9I";
+const SUPABASE_URL = import.meta.env["VITE_SUPABASE_URL"] as string;
+const SUPABASE_ANON_KEY = import.meta.env["VITE_SUPABASE_ANON_KEY"] as string;
+
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+  throw new Error("VITE_SUPABASE_URL en VITE_SUPABASE_ANON_KEY zijn vereist");
+}
 
 export type BookingStatus = "aanvraag" | "bevestigd" | "afgerond" | string;
 
@@ -54,6 +52,11 @@ export function getSupabase(): SupabaseClient {
         persistSession: true,
         autoRefreshToken: typeof window !== "undefined",
         detectSessionInUrl: typeof window !== "undefined",
+        // Session verloopt na 8 uur inactiviteit
+        storageKey: "lv_session",
+      },
+      global: {
+        headers: { "x-application": "luxury-venues-utrecht" },
       },
     });
   }

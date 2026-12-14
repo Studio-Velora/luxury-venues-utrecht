@@ -65,15 +65,25 @@ function PrivacyPage() {
       <p>Wij bewaren persoonsgegevens niet langer dan noodzakelijk voor het doel waarvoor zij zijn verzameld:</p>
       <ul>
         <li>Aanvragen zonder vervolg: twaalf maanden na de laatste contactmoment.</li>
-        <li>Klant- en evenementgegevens: twee jaar na afloop van het evenement.</li>
+        <li>Klant- en evenementgegevens (naam, datum, zaal): vijf jaar na afloop van het evenement.</li>
+        <li>Overige profielgegevens (telefoon, bedrijfsnaam): twee jaar na het laatste inlogmoment, waarna deze automatisch worden verwijderd.</li>
         <li>Facturen en financiële administratie: zeven jaar, conform de fiscale bewaarplicht.</li>
         <li>Dieet- en allergiegegevens: uiterlijk één maand na het evenement.</li>
         <li>Sollicitatiegegevens: vier weken na afronding van de procedure, of één jaar met uw toestemming.</li>
-        <li>Accountgegevens: zolang uw account actief is. U kunt uw account op elk moment verwijderen.</li>
+        <li>Accountgegevens: zolang uw account actief is. Accounts die twee jaar inactief zijn worden automatisch geanonimiseerd. U kunt uw account op elk moment verwijderen via uw profiel.</li>
       </ul>
 
       <h2 id="beveiliging">6. Beveiliging</h2>
-      <p>Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen tegen verlies en onrechtmatige verwerking, waaronder versleutelde verbindingen (TLS), toegangsbeperking op basis van rollen en beveiliging op rijniveau in onze database, zodat u uitsluitend uw eigen gegevens kunt inzien.</p>
+      <p>Wij nemen passende technische en organisatorische maatregelen om uw gegevens te beschermen tegen verlies en onrechtmatige verwerking, waaronder:</p>
+      <ul>
+        <li>Versleutelde verbindingen via HTTPS/TLS op alle pagina's.</li>
+        <li>Beveiliging op rijniveau (Row Level Security) in onze database: u kunt uitsluitend uw eigen gegevens inzien.</li>
+        <li>Wachtwoorden worden uitsluitend versleuteld (gehashed) opgeslagen en zijn voor niemand leesbaar.</li>
+        <li>Automatische accountblokkering bij herhaalde mislukte inlogpogingen.</li>
+        <li>Sessies verlopen automatisch na inactiviteit.</li>
+        <li>reCAPTCHA-beveiliging op contactformulieren ter voorkoming van misbruik.</li>
+        <li>API-sleutels en geheime codes worden nooit opgeslagen in de broncode en zijn uitsluitend via beveiligde serveromgevingen toegankelijk.</li>
+      </ul>
 
       <h2 id="rechten">7. Uw rechten</h2>
       <p>Op grond van de AVG heeft u de volgende rechten:</p>
