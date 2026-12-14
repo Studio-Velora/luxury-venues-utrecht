@@ -26,8 +26,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       router.invalidate();
       if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
     });
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setState({ user: session?.user ?? null, session, loading: false });
+    // getUser() verifieert bij de server — voorkomt flip-loop bij verlopen/verwijderde accounts
+    supabase.auth.getUser().then(({ data: { user }, error }) => {
+      if (error || !user) {
+        // Verwijder verlopen sessie uit storage
+        supabase.auth.signOut({ scope: "local" });
+        setState({ user: null, session: null, loading: false });
+      } else {
+        supabase.auth.getSession().then(({ data: { session } }) => {
+          setState({ user: session?.user ?? null, session, loading: false });
+        });
+      }
     });
     return () => data.subscription.unsubscribe();
   }, [router, queryClient]);
