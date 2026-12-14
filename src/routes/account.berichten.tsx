@@ -36,7 +36,7 @@ function BerichtenPage() {
 
   return (
     <div>
-      <p className="eyebrow">Mijn Account</p>
+
       <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Berichten</h1>
       <p className="mt-4 text-muted-foreground max-w-lg">
         Berichten zijn gekoppeld aan uw boeking. Open een boeking om een vraag te stellen of het gesprek te bekijken.

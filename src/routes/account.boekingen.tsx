@@ -216,7 +216,7 @@ function BookingsPage() {
 
   return (
     <div>
-      <p className="eyebrow">Mijn Account</p>
+
       <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Uw evenementen</h1>
 
       <div className="mt-12 overflow-x-auto border border-border">

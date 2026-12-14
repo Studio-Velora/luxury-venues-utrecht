@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from "@tanstack/react-router";
-import { LayoutDashboard, CalendarDays, FileSignature, MessageSquare, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, LogOut } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 
 import { getSupabase } from "@/lib/supabase";
@@ -27,9 +27,7 @@ export const Route = createFileRoute("/admin")({
 
 const NAV = [
   { to: "/admin", label: "Overzicht", icon: LayoutDashboard, exact: true },
-  { to: "/admin/boekingen", label: "Boekingen", icon: CalendarDays, exact: false },
-  { to: "/admin/contracten", label: "Contracten", icon: FileSignature, exact: false },
-  { to: "/admin/tickets", label: "Berichten", icon: MessageSquare, exact: false },
+  { to: "/admin/klanten", label: "Klanten", icon: Users, exact: false },
 ] as const;
 
 function AdminLayout() {
