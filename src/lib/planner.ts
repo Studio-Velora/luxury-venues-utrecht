@@ -23,7 +23,7 @@ export type ExtraId = (typeof EXTRAS)[number]["id"];
 
 export interface PlannerData {
   eventType: string;
-  date?: Date | undefined;
+  dates: Date[];
   daypart: string;
   guests: number;
   hall: HallSlug | "";
@@ -49,7 +49,7 @@ export function buildBookingPayload(data: PlannerData, userId: string) {
   return {
     user_id: userId,
     event_type: typeLabel,
-    event_date: data.date ? format(data.date, "yyyy-MM-dd") : "",
+    event_date: data.dates[0] ? format(data.dates[0], "yyyy-MM-dd") : "",
     hall: hallName,
     guest_count: data.guests,
     catering: data.extras.catering,

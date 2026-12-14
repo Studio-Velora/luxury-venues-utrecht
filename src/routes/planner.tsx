@@ -63,7 +63,7 @@ function PlannerPage() {
   const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [eventType, setEventType] = useState("");
-  const [date, setDate] = useState<Date | undefined>();
+  const [dates, setDates] = useState<Date[]>([]);
   const [daypart, setDaypart] = useState("");
   const [guests, setGuests] = useState("");
   const [hall, setHall] = useState<HallSlug | "">("");
@@ -88,7 +88,7 @@ function PlannerPage() {
     const e: FormErrors = {};
     if (s === 0 && !eventType) e.eventType = "Kies het type evenement.";
     if (s === 1) {
-      if (!date) e.date = "Kies een datum.";
+      if (dates.length === 0) e.date = "Kies minimaal één datum.";
       if (!daypart) e.daypart = "Kies een dagdeel.";
     }
     if (s === 2) {
@@ -140,7 +140,9 @@ function PlannerPage() {
         email: data.email,
         phone: data.phone,
         eventType: eventLabel,
-        date: data.date ? format(data.date, "EEEE d MMMM yyyy", { locale: nl }) : "Onbekend",
+        date: data.dates.length > 0
+          ? data.dates.map((d) => format(d, "EEEE d MMMM yyyy", { locale: nl })).join(", ")
+          : "Onbekend",
         daypart: data.daypart,
         hall: hallName,
         guests: String(data.guests),
@@ -156,7 +158,7 @@ function PlannerPage() {
     const recaptchaToken = await getRecaptchaToken("planner");
     const data: PlannerData = {
       eventType,
-      date,
+      dates,
       daypart,
       guests: guestCount,
       hall: effectiveHall,
@@ -176,6 +178,21 @@ function PlannerPage() {
         toast.success("Uw aanvraag is ontvangen", { description: "U vindt hem terug onder Mijn Boekingen." });
         setDone("saved");
       } else {
+        // Gastboeking opslaan — wordt automatisch gekoppeld als men later een account aanmaakt
+        const { format } = await import("date-fns");
+        await getSupabase().from("guest_bookings").insert({
+          email: data.email,
+          event_type: EVENT_TYPES.find((t) => t.id === data.eventType)?.label ?? data.eventType,
+          event_dates: data.dates.map((d) => format(d, "yyyy-MM-dd")).join(", "),
+          daypart: data.daypart,
+          hall: HALLS.find((h) => h.slug === data.hall)?.name ?? data.hall,
+          guest_count: data.guests,
+          catering: data.extras.catering,
+          decoration: data.extras.decoration,
+          av_equipment: data.extras.av,
+          notes: data.notes,
+          status: "aanvraag",
+        });
         toast.success("Uw aanvraag is verstuurd", { description: "Wij nemen binnen één werkdag contact met u op." });
         setDone("guest");
       }
@@ -289,19 +306,43 @@ function PlannerPage() {
                     <div className="grid gap-10 md:grid-cols-[auto_1fr]">
                       <div className="border border-border p-2">
                         <Calendar
-                          mode="single"
-                          selected={date}
-                          onSelect={setDate}
+                          mode="multiple"
+                          selected={dates}
+                          onSelect={(selected) => {
+                            if (!selected) { setDates([]); return; }
+                            if (selected.length <= 5) setDates(selected);
+                          }}
                           locale={nl}
                           disabled={{ before: today }}
                           className="bg-transparent [--cell-size:2.6rem]"
                         />
                       </div>
                       <div>
-                        <p className="eyebrow mb-3 text-[0.62rem] text-muted-foreground">Gekozen datum</p>
-                        <p className="font-display text-3xl text-foreground">
-                          {date ? format(date, "EEEE d MMMM yyyy", { locale: nl }) : "Nog geen datum gekozen"}
+                        <p className="eyebrow mb-3 text-[0.62rem] text-muted-foreground">
+                          Gekozen datums {dates.length > 0 && <span className="text-gold">({dates.length}/5)</span>}
                         </p>
+                        {dates.length === 0 ? (
+                          <p className="font-display text-2xl text-muted-foreground">Nog geen datum gekozen</p>
+                        ) : (
+                          <ul className="space-y-2">
+                            {[...dates].sort((a, b) => a.getTime() - b.getTime()).map((d) => (
+                              <li key={d.toISOString()} className="flex items-center justify-between gap-4 border-b border-border pb-2">
+                                <span className="font-display text-xl text-foreground">{format(d, "EEEE d MMMM yyyy", { locale: nl })}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => setDates((prev) => prev.filter((x) => x.getTime() !== d.getTime()))}
+                                  className="text-xs text-muted-foreground hover:text-destructive transition-colors"
+                                  aria-label="Verwijder datum"
+                                >
+                                  ✕
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {dates.length === 5 && (
+                          <p className="mt-3 text-xs text-gold">Maximum van 5 datums bereikt.</p>
+                        )}
                         {errors.date && <p className="mt-2 text-xs text-destructive">{errors.date}</p>}
                         <p className="eyebrow mb-4 mt-10 text-[0.62rem] text-muted-foreground">Dagdeel</p>
                         <div role="radiogroup" aria-label="Dagdeel" className="grid grid-cols-2 gap-3">
