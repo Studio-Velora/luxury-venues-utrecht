@@ -1,8 +1,6 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { nl } from "date-fns/locale";
-import { format } from "date-fns";
 import { toast } from "sonner";
 import {
   ArrowLeft,
@@ -28,6 +26,8 @@ import { DAYPARTS, EVENT_TYPES, EXTRAS, buildBookingPayload, type ExtraId, type 
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { getSupabase } from "@/lib/supabase";
 import { useAuth } from "@/lib/auth";
+import { format } from "date-fns";
+import { nl } from "date-fns/locale";
 import { seo } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -113,10 +113,47 @@ function PlannerPage() {
     if (validate(step)) setStep((s) => Math.min(s + 1, STEPS.length - 1));
   }
 
+  async function sendPlannerEmail(data: PlannerData, recaptchaToken: string | null) {
+    const { format } = await import("date-fns");
+    const { nl } = await import("date-fns/locale");
+    const selectedExtras = Object.entries(data.extras)
+      .filter(([, v]) => v)
+      .map(([k]) => {
+        const labels: Record<string, string> = {
+          catering: "Catering",
+          decoration: "Decoratie",
+          av: "AV-apparatuur",
+          parking: "Parkeren",
+          photographer: "Fotografie",
+        };
+        return labels[k] ?? k;
+      });
+    const hallName = HALLS.find((h) => h.slug === data.hall)?.name ?? data.hall;
+    const eventLabel = EVENT_TYPES.find((t) => t.id === data.eventType)?.label ?? data.eventType;
+
+    await fetch("https://xqizhrzjwqoxlxnjufrh.supabase.co/functions/v1/send-planner-email", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        recaptchaToken,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        eventType: eventLabel,
+        date: data.date ? format(data.date, "EEEE d MMMM yyyy", { locale: nl }) : "Onbekend",
+        daypart: data.daypart,
+        hall: hallName,
+        guests: String(data.guests),
+        extras: JSON.stringify(selectedExtras),
+        notes: data.notes,
+      }),
+    });
+  }
+
   async function submit() {
     if (!validate(4)) return;
     setSubmitting(true);
-    await getRecaptchaToken("planner");
+    const recaptchaToken = await getRecaptchaToken("planner");
     const data: PlannerData = {
       eventType,
       date,
@@ -130,6 +167,9 @@ function PlannerPage() {
       notes,
     };
     try {
+      // Altijd e-mail versturen (naar venue én bevestiging naar klant)
+      await sendPlannerEmail(data, recaptchaToken);
+
       if (user) {
         const { error } = await getSupabase().from("bookings").insert(buildBookingPayload(data, user.id));
         if (error) throw error;

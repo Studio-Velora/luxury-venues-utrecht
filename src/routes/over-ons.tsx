@@ -32,14 +32,6 @@ const VALUES = [
   { icon: Sparkles, name: "Passie", text: "Na ruim vijfentwintig jaar raakt ieder evenement ons nog steeds. Die liefde voor het vak proeft u in alles." },
 ];
 
-const TEAM = [
-  { initials: "AO", name: "Arie Omar", role: "CEO & oprichter" },
-  { initials: "SL", name: "Sophie Lambrecht", role: "Head of Events" },
-  { initials: "MK", name: "Mourad Kaddouri", role: "Executive Chef" },
-  { initials: "EV", name: "Eline Verhoeven", role: "Senior Weddingmanager" },
-  { initials: "TB", name: "Tim Brouwer", role: "Hoofd Techniek" },
-  { initials: "NR", name: "Nadia Rahimi", role: "Lead Stylist" },
-];
 
 function OverOnsPage() {
   return (
@@ -115,23 +107,6 @@ function OverOnsPage() {
                 <v.icon className="mx-auto size-8 text-gold" strokeWidth={1.1} aria-hidden />
                 <h3 className="mt-8 text-4xl text-foreground">{v.name}</h3>
                 <p className="mt-5 leading-relaxed text-muted-foreground">{v.text}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-y bg-cream">
-        <div className="container-lux">
-          <SectionHeading eyebrow="Het team" title="De mensen achter uw evenement" text="Een vast team van specialisten dat elkaar blind begrijpt." />
-          <div className="mt-20 grid grid-cols-2 gap-6 md:grid-cols-3">
-            {TEAM.map((m, i) => (
-              <Reveal key={m.name} delay={(i % 3) * 0.1} className="group border border-border bg-card p-8 text-center transition-colors duration-700 hover:border-gold/60 md:p-12">
-                <div className="mx-auto flex size-24 items-center justify-center rounded-full border border-gold/60 font-display text-3xl text-gold transition-colors duration-700 group-hover:bg-gold group-hover:text-primary-foreground md:size-28">
-                  {m.initials}
-                </div>
-                <p className="mt-8 font-display text-2xl text-foreground">{m.name}</p>
-                <p className="eyebrow mt-2 text-[0.58rem] text-muted-foreground">{m.role}</p>
               </Reveal>
             ))}
           </div>
