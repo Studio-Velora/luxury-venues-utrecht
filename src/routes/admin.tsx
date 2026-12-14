@@ -44,26 +44,26 @@ function AdminLayout() {
   }
 
   return (
-    <div className="flex min-h-svh bg-background">
+    <div className="flex min-h-svh bg-background overflow-hidden">
       {/* Sidebar */}
-      <aside className="sticky top-0 h-screen w-64 shrink-0 border-r border-border-gold/40 bg-cream flex flex-col">
-        <div className="p-8 pb-6 border-b border-border">
-          <p className="font-display text-2xl text-gold">Admin</p>
-          <p className="eyebrow mt-1 text-[0.58rem] text-muted-foreground">Luxury Venues Utrecht</p>
+      <aside className="fixed top-0 left-0 h-screen w-56 shrink-0 border-r border-gold/20 bg-cream flex flex-col z-20">
+        <div className="px-6 py-7 border-b border-border">
+          <p className="font-display text-xl text-gold">Admin</p>
+          <p className="eyebrow mt-1 text-[0.56rem] text-muted-foreground">Luxury Venues Utrecht</p>
         </div>
-        <nav className="flex-1 p-4 space-y-1">
+        <nav className="flex-1 py-4 space-y-0.5 px-3">
           {NAV.map(({ to, label, icon: Icon, exact }) => (
             <Link
               key={to}
               to={to}
               activeOptions={{ exact }}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 text-sm transition-colors duration-300 rounded-sm",
-                "text-muted-foreground hover:text-foreground hover:bg-background",
+                "flex items-center gap-3 px-3 py-2.5 text-sm transition-colors duration-200",
+                "text-muted-foreground hover:text-foreground hover:bg-background/60",
               )}
-              activeProps={{ className: "text-gold bg-background border border-border-gold/40" }}
+              activeProps={{ className: "!text-gold bg-background border-l-2 border-gold pl-[10px]" }}
             >
-              <Icon className="size-4" strokeWidth={1.5} />
+              <Icon className="size-4 shrink-0" strokeWidth={1.5} />
               {label}
             </Link>
           ))}
@@ -80,8 +80,8 @@ function AdminLayout() {
         </div>
       </aside>
 
-      {/* Content */}
-      <main className="flex-1 p-10 max-w-6xl">
+      {/* Content — offset voor vaste sidebar */}
+      <main className="flex-1 ml-56 p-10 min-w-0 overflow-y-auto">
         <Outlet />
       </main>
     </div>

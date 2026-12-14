@@ -1,259 +1,88 @@
-import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { CalendarDays, ChevronRight } from "lucide-react";
 import { format } from "date-fns";
 import { nl } from "date-fns/locale";
-import { toast } from "sonner";
-import { Plus, Send, ChevronLeft } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Field, fieldClass, areaClass } from "@/components/site/FormBits";
 import { getSupabase } from "@/lib/supabase";
-import { cn } from "@/lib/utils";
+import { bookingsQuery } from "@/lib/portal";
 
 export const Route = createFileRoute("/account/berichten")({
   component: BerichtenPage,
 });
 
-const STATUS_LABELS: Record<string, string> = {
-  open: "Open",
-  in_behandeling: "In behandeling",
-  gesloten: "Gesloten",
-};
-
 function BerichtenPage() {
   const { user } = Route.useRouteContext();
-  const qc = useQueryClient();
-  const [selected, setSelected] = useState<string | null>(null);
-  const [newMode, setNewMode] = useState(false);
-  const [subject, setSubject] = useState("");
-  const [firstMsg, setFirstMsg] = useState("");
-  const [reply, setReply] = useState("");
 
-  const { data: tickets } = useQuery({
-    queryKey: ["tickets", user.id],
+  // Berichten zijn gekoppeld aan boekingen — toon lijst van boekingen met berichtenthread
+  const { data: bookings, isLoading } = useQuery(bookingsQuery(user.id));
+
+  const { data: messageCounts } = useQuery({
+    queryKey: ["booking-message-counts", user.id],
     queryFn: async () => {
       const { data, error } = await getSupabase()
-        .from("tickets")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("updated_at", { ascending: false });
+        .from("booking_messages")
+        .select("booking_id")
+        .in("booking_id", bookings?.map((b) => b.id) ?? []);
       if (error) throw error;
-      return data as any[];
+      const counts: Record<string, number> = {};
+      for (const m of data ?? []) {
+        counts[m.booking_id] = (counts[m.booking_id] ?? 0) + 1;
+      }
+      return counts;
     },
+    enabled: (bookings?.length ?? 0) > 0,
   });
-
-  const { data: messages } = useQuery({
-    queryKey: ["ticket-messages", selected],
-    enabled: !!selected,
-    queryFn: async () => {
-      const { data, error } = await getSupabase()
-        .from("ticket_messages")
-        .select("*")
-        .eq("ticket_id", selected)
-        .order("created_at");
-      if (error) throw error;
-      return data as any[];
-    },
-    refetchInterval: 15000,
-  });
-
-  const createTicket = useMutation({
-    mutationFn: async () => {
-      if (!subject.trim() || !firstMsg.trim()) return;
-      const { data: ticket, error: te } = await getSupabase()
-        .from("tickets")
-        .insert({ user_id: user.id, subject: subject.trim() })
-        .select()
-        .single();
-      if (te) throw te;
-
-      const { error: me } = await getSupabase().from("ticket_messages").insert({
-        ticket_id: ticket.id,
-        sender: "klant",
-        body: firstMsg.trim(),
-      });
-      if (me) throw me;
-      return ticket;
-    },
-    onSuccess: (ticket) => {
-      setNewMode(false);
-      setSubject("");
-      setFirstMsg("");
-      setSelected(ticket?.id ?? null);
-      qc.invalidateQueries({ queryKey: ["tickets", user.id] });
-      toast.success("Bericht verstuurd");
-    },
-    onError: () => toast.error("Kon bericht niet versturen"),
-  });
-
-  const sendReply = useMutation({
-    mutationFn: async () => {
-      if (!reply.trim() || !selected) return;
-      const { error } = await getSupabase().from("ticket_messages").insert({
-        ticket_id: selected,
-        sender: "klant",
-        body: reply.trim(),
-      });
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      setReply("");
-      qc.invalidateQueries({ queryKey: ["ticket-messages", selected] });
-      qc.invalidateQueries({ queryKey: ["tickets", user.id] });
-    },
-    onError: () => toast.error("Kon bericht niet versturen"),
-  });
-
-  const selectedTicket = tickets?.find((t) => t.id === selected);
 
   return (
     <div>
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="eyebrow">Mijn Account</p>
-          <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Berichten</h1>
-        </div>
-        {!newMode && !selected && (
-          <Button variant="gold" size="lg" onClick={() => setNewMode(true)}>
-            <Plus className="size-4" /> Nieuw bericht
-          </Button>
+      <p className="eyebrow">Mijn Account</p>
+      <h1 className="mt-4 text-5xl text-foreground md:text-6xl">Berichten</h1>
+      <p className="mt-4 text-muted-foreground max-w-lg">
+        Berichten zijn gekoppeld aan uw boeking. Open een boeking om een vraag te stellen of het gesprek te bekijken.
+      </p>
+
+      <div className="mt-10 border border-border">
+        {isLoading && <p className="p-8 text-muted-foreground text-sm">Laden…</p>}
+        {!isLoading && !bookings?.length && (
+          <div className="p-8">
+            <p className="text-muted-foreground text-sm">U heeft nog geen boekingen.</p>
+            <Link to="/planner" className="mt-3 inline-block text-sm text-gold underline-offset-2 hover:underline">
+              Plan uw evenement
+            </Link>
+          </div>
         )}
-      </div>
-
-      {/* Nieuw ticket formulier */}
-      {newMode && (
-        <div className="mt-10 border border-border bg-card p-8 max-w-2xl">
-          <p className="eyebrow mb-6 text-[0.62rem]">Nieuw bericht sturen</p>
-          <div className="space-y-6">
-            <Field label="Onderwerp" htmlFor="subject">
-              <Input
-                id="subject"
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                placeholder="bijv. Vraag over catering / Datum wijzigen"
-                maxLength={200}
-                className={fieldClass}
-              />
-            </Field>
-            <Field label="Uw bericht" htmlFor="first-msg">
-              <Textarea
-                id="first-msg"
-                value={firstMsg}
-                onChange={(e) => setFirstMsg(e.target.value)}
-                placeholder="Schrijf hier uw vraag of verzoek…"
-                maxLength={2000}
-                rows={5}
-                className={areaClass}
-              />
-            </Field>
-          </div>
-          <div className="mt-8 flex gap-3">
-            <Button variant="gold" size="lg" onClick={() => createTicket.mutate()} disabled={createTicket.isPending}>
-              <Send className="size-4" /> Verstuur
-            </Button>
-            <Button variant="goldOutline" size="lg" onClick={() => setNewMode(false)}>Annuleer</Button>
-          </div>
-        </div>
-      )}
-
-      {/* Ticket lijst */}
-      {!newMode && !selected && (
-        <div className="mt-10 border border-border">
-          {tickets?.length === 0 && (
-            <p className="p-8 text-muted-foreground text-sm">U heeft nog geen berichten verstuurd.</p>
-          )}
-          {tickets?.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setSelected(t.id)}
-              className="w-full text-left border-b border-border px-6 py-5 hover:bg-surface transition-colors flex items-center justify-between gap-4"
-            >
+        {bookings?.map((b) => (
+          <Link
+            key={b.id}
+            to="/account/boekingen"
+            className="flex items-center justify-between gap-4 border-b border-border px-6 py-5 hover:bg-surface transition-colors last:border-0"
+          >
+            <div className="flex items-center gap-4">
+              <CalendarDays className="size-5 text-gold shrink-0" strokeWidth={1.3} />
               <div>
-                <p className="font-display text-xl text-foreground">{t.subject}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {format(new Date(t.updated_at), "d MMMM yyyy HH:mm", { locale: nl })}
+                <p className="font-display text-xl text-foreground">{b.event_type}</p>
+                <p className="text-sm text-muted-foreground mt-0.5">
+                  {b.event_date
+                    ? format(new Date(`${b.event_date}T00:00:00`), "d MMMM yyyy", { locale: nl })
+                    : "–"}{" "}
+                  · {b.hall}
                 </p>
               </div>
-              <span className={cn(
-                "eyebrow text-[0.58rem]",
-                t.status === "open" ? "text-gold" : t.status === "gesloten" ? "text-muted-foreground" : "text-foreground",
-              )}>
-                {STATUS_LABELS[t.status]}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-
-      {/* Conversatie */}
-      {selected && selectedTicket && (
-        <div className="mt-10 border border-border flex flex-col" style={{ height: "60vh" }}>
-          <div className="border-b border-border px-6 py-4 bg-cream flex items-center gap-4">
-            <button onClick={() => setSelected(null)} className="text-muted-foreground hover:text-foreground transition-colors">
-              <ChevronLeft className="size-5" />
-            </button>
-            <div>
-              <p className="font-display text-xl text-foreground">{selectedTicket.subject}</p>
-              <p className="text-xs text-muted-foreground">
-                {STATUS_LABELS[selectedTicket.status]}
-              </p>
             </div>
-          </div>
-
-          <div className="flex-1 overflow-y-auto p-6 space-y-4">
-            {messages?.map((m) => (
-              <div key={m.id} className={cn("flex", m.sender === "klant" ? "justify-end" : "justify-start")}>
-                <div className={cn(
-                  "max-w-md px-5 py-3 text-sm",
-                  m.sender === "klant"
-                    ? "bg-gold text-primary-foreground"
-                    : "bg-surface border border-border-gold/40 text-foreground",
-                )}>
-                  {m.sender === "admin" && (
-                    <p className="eyebrow text-[0.55rem] text-gold mb-2">Luxury Venues</p>
-                  )}
-                  <p className="whitespace-pre-line">{m.body}</p>
-                  <p className={cn("mt-2 text-xs", m.sender === "klant" ? "text-primary-foreground/70" : "text-muted-foreground")}>
-                    {format(new Date(m.created_at), "d MMM HH:mm", { locale: nl })}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {selectedTicket.status !== "gesloten" && (
-            <div className="border-t border-border p-4 flex gap-3">
-              <Textarea
-                value={reply}
-                onChange={(e) => setReply(e.target.value)}
-                placeholder="Typ uw bericht… (Ctrl+Enter om te versturen)"
-                rows={2}
-                className={`${areaClass} flex-1`}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) sendReply.mutate();
-                }}
-              />
-              <Button
-                variant="gold"
-                size="icon"
-                className="h-auto px-5"
-                onClick={() => sendReply.mutate()}
-                disabled={sendReply.isPending || !reply.trim()}
-              >
-                <Send className="size-4" />
-              </Button>
+            <div className="flex items-center gap-3">
+              {messageCounts?.[b.id] ? (
+                <span className="eyebrow text-[0.56rem] text-gold bg-gold/10 border border-gold/30 px-2.5 py-1">
+                  {messageCounts[b.id]} bericht{messageCounts[b.id] !== 1 ? "en" : ""}
+                </span>
+              ) : (
+                <span className="eyebrow text-[0.56rem] text-muted-foreground">Geen berichten</span>
+              )}
+              <ChevronRight className="size-4 text-muted-foreground" />
             </div>
-          )}
-          {selectedTicket.status === "gesloten" && (
-            <div className="border-t border-border p-4 text-center text-sm text-muted-foreground">
-              Dit gesprek is gesloten. Start een nieuw bericht voor een nieuwe vraag.
-            </div>
-          )}
-        </div>
-      )}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }
