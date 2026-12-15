@@ -14,7 +14,7 @@ import { areaClass, fieldClass, Field } from "@/components/site/FormBits";
 import { getSupabase, type Booking } from "@/lib/supabase";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/admin/klanten/$userId")({
+export const Route = createFileRoute("/admin/klanten_/$userId")({
   component: KlantPage,
 });
 

@@ -45,7 +45,7 @@ import { Route as GelegenhedenIndexRouteImport } from './routes/gelegenheden.ind
 import { Route as GelegenhedenSlugRouteImport } from './routes/gelegenheden.$slug'
 import { Route as ZalenIndexRouteImport } from './routes/zalen.index'
 import { Route as ZalenSlugRouteImport } from './routes/zalen.$slug'
-import { Route as AdminKlantenUserIdRouteImport } from './routes/admin.klanten.$userId'
+import { Route as AdminKlantenUserIdRouteImport } from './routes/admin.klanten_.$userId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -228,9 +228,9 @@ const ZalenSlugRoute = ZalenSlugRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminKlantenUserIdRoute = AdminKlantenUserIdRouteImport.update({
-  id: '/$userId',
-  path: '/$userId',
-  getParentRoute: () => AdminKlantenRoute,
+  id: '/klanten_/$userId',
+  path: '/klanten/$userId',
+  getParentRoute: () => AdminRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -262,7 +262,7 @@ export interface FileRoutesByFullPath {
   '/account/profiel': typeof AccountProfielRoute
   '/admin/boekingen': typeof AdminBoekingenRoute
   '/admin/contracten': typeof AdminContractenRoute
-  '/admin/klanten': typeof AdminKlantenRouteWithChildren
+  '/admin/klanten': typeof AdminKlantenRoute
   '/admin/tickets': typeof AdminTicketsRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
@@ -299,7 +299,7 @@ export interface FileRoutesByTo {
   '/account/profiel': typeof AccountProfielRoute
   '/admin/boekingen': typeof AdminBoekingenRoute
   '/admin/contracten': typeof AdminContractenRoute
-  '/admin/klanten': typeof AdminKlantenRouteWithChildren
+  '/admin/klanten': typeof AdminKlantenRoute
   '/admin/tickets': typeof AdminTicketsRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
@@ -339,7 +339,7 @@ export interface FileRoutesById {
   '/account/profiel': typeof AccountProfielRoute
   '/admin/boekingen': typeof AdminBoekingenRoute
   '/admin/contracten': typeof AdminContractenRoute
-  '/admin/klanten': typeof AdminKlantenRouteWithChildren
+  '/admin/klanten': typeof AdminKlantenRoute
   '/admin/tickets': typeof AdminTicketsRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
@@ -347,7 +347,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/gelegenheden/': typeof GelegenhedenIndexRoute
   '/zalen/': typeof ZalenIndexRoute
-  '/admin/klanten/$userId': typeof AdminKlantenUserIdRoute
+  '/admin/klanten_/$userId': typeof AdminKlantenUserIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -464,7 +464,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/gelegenheden/'
     | '/zalen/'
-    | '/admin/klanten/$userId'
+    | '/admin/klanten_/$userId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -749,12 +749,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZalenSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/klanten/$userId': {
-      id: '/admin/klanten/$userId'
-      path: '/$userId'
+    '/admin/klanten_/$userId': {
+      id: '/admin/klanten_/$userId'
+      path: '/klanten/$userId'
       fullPath: '/admin/klanten/$userId'
       preLoaderRoute: typeof AdminKlantenUserIdRouteImport
-      parentRoute: typeof AdminKlantenRoute
+      parentRoute: typeof AdminRoute
     }
   }
 }
@@ -780,32 +780,22 @@ const AccountRouteChildren: AccountRouteChildren = {
 const AccountRouteWithChildren =
   AccountRoute._addFileChildren(AccountRouteChildren)
 
-interface AdminKlantenRouteChildren {
-  AdminKlantenUserIdRoute: typeof AdminKlantenUserIdRoute
-}
-
-const AdminKlantenRouteChildren: AdminKlantenRouteChildren = {
-  AdminKlantenUserIdRoute: AdminKlantenUserIdRoute,
-}
-
-const AdminKlantenRouteWithChildren = AdminKlantenRoute._addFileChildren(
-  AdminKlantenRouteChildren,
-)
-
 interface AdminRouteChildren {
   AdminBoekingenRoute: typeof AdminBoekingenRoute
   AdminContractenRoute: typeof AdminContractenRoute
-  AdminKlantenRoute: typeof AdminKlantenRouteWithChildren
+  AdminKlantenRoute: typeof AdminKlantenRoute
   AdminTicketsRoute: typeof AdminTicketsRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  AdminKlantenUserIdRoute: typeof AdminKlantenUserIdRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminBoekingenRoute: AdminBoekingenRoute,
   AdminContractenRoute: AdminContractenRoute,
-  AdminKlantenRoute: AdminKlantenRouteWithChildren,
+  AdminKlantenRoute: AdminKlantenRoute,
   AdminTicketsRoute: AdminTicketsRoute,
   AdminIndexRoute: AdminIndexRoute,
+  AdminKlantenUserIdRoute: AdminKlantenUserIdRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
