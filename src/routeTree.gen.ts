@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AlgemeneVoorwaardenRouteImport } from './routes/algemene-voorwaarden'
 import { Route as CateringRouteImport } from './routes/catering'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -30,13 +31,21 @@ import { Route as VacaturesRouteImport } from './routes/vacatures'
 import { Route as VeelgesteldeVragenRouteImport } from './routes/veelgestelde-vragen'
 import { Route as WachtwoordVergetenRouteImport } from './routes/wachtwoord-vergeten'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
+import { Route as AccountBerichtenRouteImport } from './routes/account.berichten'
+import { Route as AccountBeveiligingRouteImport } from './routes/account.beveiliging'
 import { Route as AccountBoekingenRouteImport } from './routes/account.boekingen'
 import { Route as AccountContractenRouteImport } from './routes/account.contracten'
 import { Route as AccountProfielRouteImport } from './routes/account.profiel'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminBoekingenRouteImport } from './routes/admin.boekingen'
+import { Route as AdminContractenRouteImport } from './routes/admin.contracten'
+import { Route as AdminKlantenRouteImport } from './routes/admin.klanten'
+import { Route as AdminTicketsRouteImport } from './routes/admin.tickets'
 import { Route as GelegenhedenIndexRouteImport } from './routes/gelegenheden.index'
 import { Route as GelegenhedenSlugRouteImport } from './routes/gelegenheden.$slug'
 import { Route as ZalenIndexRouteImport } from './routes/zalen.index'
 import { Route as ZalenSlugRouteImport } from './routes/zalen.$slug'
+import { Route as AdminKlantenUserIdRouteImport } from './routes/admin.klanten.$userId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +55,11 @@ const IndexRoute = IndexRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AlgemeneVoorwaardenRoute = AlgemeneVoorwaardenRouteImport.update({
@@ -143,6 +157,16 @@ const AccountIndexRoute = AccountIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AccountRoute,
 } as any)
+const AccountBerichtenRoute = AccountBerichtenRouteImport.update({
+  id: '/berichten',
+  path: '/berichten',
+  getParentRoute: () => AccountRoute,
+} as any)
+const AccountBeveiligingRoute = AccountBeveiligingRouteImport.update({
+  id: '/beveiliging',
+  path: '/beveiliging',
+  getParentRoute: () => AccountRoute,
+} as any)
 const AccountBoekingenRoute = AccountBoekingenRouteImport.update({
   id: '/boekingen',
   path: '/boekingen',
@@ -157,6 +181,31 @@ const AccountProfielRoute = AccountProfielRouteImport.update({
   id: '/profiel',
   path: '/profiel',
   getParentRoute: () => AccountRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBoekingenRoute = AdminBoekingenRouteImport.update({
+  id: '/boekingen',
+  path: '/boekingen',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminContractenRoute = AdminContractenRouteImport.update({
+  id: '/contracten',
+  path: '/contracten',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminKlantenRoute = AdminKlantenRouteImport.update({
+  id: '/klanten',
+  path: '/klanten',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTicketsRoute = AdminTicketsRouteImport.update({
+  id: '/tickets',
+  path: '/tickets',
+  getParentRoute: () => AdminRoute,
 } as any)
 const GelegenhedenIndexRoute = GelegenhedenIndexRouteImport.update({
   id: '/gelegenheden/',
@@ -178,10 +227,16 @@ const ZalenSlugRoute = ZalenSlugRouteImport.update({
   path: '/zalen/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminKlantenUserIdRoute = AdminKlantenUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => AdminKlantenRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
@@ -200,14 +255,22 @@ export interface FileRoutesByFullPath {
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
+  '/account/berichten': typeof AccountBerichtenRoute
+  '/account/beveiliging': typeof AccountBeveiligingRoute
   '/account/boekingen': typeof AccountBoekingenRoute
   '/account/contracten': typeof AccountContractenRoute
   '/account/profiel': typeof AccountProfielRoute
+  '/admin/boekingen': typeof AdminBoekingenRoute
+  '/admin/contracten': typeof AdminContractenRoute
+  '/admin/klanten': typeof AdminKlantenRouteWithChildren
+  '/admin/tickets': typeof AdminTicketsRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
   '/account/': typeof AccountIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/gelegenheden/': typeof GelegenhedenIndexRoute
   '/zalen/': typeof ZalenIndexRoute
+  '/admin/klanten/$userId': typeof AdminKlantenUserIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -229,19 +292,28 @@ export interface FileRoutesByTo {
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
+  '/account/berichten': typeof AccountBerichtenRoute
+  '/account/beveiliging': typeof AccountBeveiligingRoute
   '/account/boekingen': typeof AccountBoekingenRoute
   '/account/contracten': typeof AccountContractenRoute
   '/account/profiel': typeof AccountProfielRoute
+  '/admin/boekingen': typeof AdminBoekingenRoute
+  '/admin/contracten': typeof AdminContractenRoute
+  '/admin/klanten': typeof AdminKlantenRouteWithChildren
+  '/admin/tickets': typeof AdminTicketsRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
   '/account': typeof AccountIndexRoute
+  '/admin': typeof AdminIndexRoute
   '/gelegenheden': typeof GelegenhedenIndexRoute
   '/zalen': typeof ZalenIndexRoute
+  '/admin/klanten/$userId': typeof AdminKlantenUserIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRouteWithChildren
+  '/admin': typeof AdminRouteWithChildren
   '/algemene-voorwaarden': typeof AlgemeneVoorwaardenRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
@@ -260,20 +332,29 @@ export interface FileRoutesById {
   '/vacatures': typeof VacaturesRoute
   '/veelgestelde-vragen': typeof VeelgesteldeVragenRoute
   '/wachtwoord-vergeten': typeof WachtwoordVergetenRoute
+  '/account/berichten': typeof AccountBerichtenRoute
+  '/account/beveiliging': typeof AccountBeveiligingRoute
   '/account/boekingen': typeof AccountBoekingenRoute
   '/account/contracten': typeof AccountContractenRoute
   '/account/profiel': typeof AccountProfielRoute
+  '/admin/boekingen': typeof AdminBoekingenRoute
+  '/admin/contracten': typeof AdminContractenRoute
+  '/admin/klanten': typeof AdminKlantenRouteWithChildren
+  '/admin/tickets': typeof AdminTicketsRoute
   '/gelegenheden/$slug': typeof GelegenhedenSlugRoute
   '/zalen/$slug': typeof ZalenSlugRoute
   '/account/': typeof AccountIndexRoute
+  '/admin/': typeof AdminIndexRoute
   '/gelegenheden/': typeof GelegenhedenIndexRoute
   '/zalen/': typeof ZalenIndexRoute
+  '/admin/klanten/$userId': typeof AdminKlantenUserIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/account'
+    | '/admin'
     | '/algemene-voorwaarden'
     | '/catering'
     | '/contact'
@@ -292,14 +373,22 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/wachtwoord-vergeten'
+    | '/account/berichten'
+    | '/account/beveiliging'
     | '/account/boekingen'
     | '/account/contracten'
     | '/account/profiel'
+    | '/admin/boekingen'
+    | '/admin/contracten'
+    | '/admin/klanten'
+    | '/admin/tickets'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
     | '/account/'
+    | '/admin/'
     | '/gelegenheden/'
     | '/zalen/'
+    | '/admin/klanten/$userId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -321,18 +410,27 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/wachtwoord-vergeten'
+    | '/account/berichten'
+    | '/account/beveiliging'
     | '/account/boekingen'
     | '/account/contracten'
     | '/account/profiel'
+    | '/admin/boekingen'
+    | '/admin/contracten'
+    | '/admin/klanten'
+    | '/admin/tickets'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
     | '/account'
+    | '/admin'
     | '/gelegenheden'
     | '/zalen'
+    | '/admin/klanten/$userId'
   id:
     | '__root__'
     | '/'
     | '/account'
+    | '/admin'
     | '/algemene-voorwaarden'
     | '/catering'
     | '/contact'
@@ -351,19 +449,28 @@ export interface FileRouteTypes {
     | '/vacatures'
     | '/veelgestelde-vragen'
     | '/wachtwoord-vergeten'
+    | '/account/berichten'
+    | '/account/beveiliging'
     | '/account/boekingen'
     | '/account/contracten'
     | '/account/profiel'
+    | '/admin/boekingen'
+    | '/admin/contracten'
+    | '/admin/klanten'
+    | '/admin/tickets'
     | '/gelegenheden/$slug'
     | '/zalen/$slug'
     | '/account/'
+    | '/admin/'
     | '/gelegenheden/'
     | '/zalen/'
+    | '/admin/klanten/$userId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRouteWithChildren
+  AdminRoute: typeof AdminRouteWithChildren
   AlgemeneVoorwaardenRoute: typeof AlgemeneVoorwaardenRoute
   CateringRoute: typeof CateringRoute
   ContactRoute: typeof ContactRoute
@@ -402,6 +509,13 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/algemene-voorwaarden': {
@@ -537,6 +651,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AccountIndexRouteImport
       parentRoute: typeof AccountRoute
     }
+    '/account/berichten': {
+      id: '/account/berichten'
+      path: '/berichten'
+      fullPath: '/account/berichten'
+      preLoaderRoute: typeof AccountBerichtenRouteImport
+      parentRoute: typeof AccountRoute
+    }
+    '/account/beveiliging': {
+      id: '/account/beveiliging'
+      path: '/beveiliging'
+      fullPath: '/account/beveiliging'
+      preLoaderRoute: typeof AccountBeveiligingRouteImport
+      parentRoute: typeof AccountRoute
+    }
     '/account/boekingen': {
       id: '/account/boekingen'
       path: '/boekingen'
@@ -557,6 +685,41 @@ declare module '@tanstack/react-router' {
       fullPath: '/account/profiel'
       preLoaderRoute: typeof AccountProfielRouteImport
       parentRoute: typeof AccountRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/boekingen': {
+      id: '/admin/boekingen'
+      path: '/boekingen'
+      fullPath: '/admin/boekingen'
+      preLoaderRoute: typeof AdminBoekingenRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/contracten': {
+      id: '/admin/contracten'
+      path: '/contracten'
+      fullPath: '/admin/contracten'
+      preLoaderRoute: typeof AdminContractenRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/klanten': {
+      id: '/admin/klanten'
+      path: '/klanten'
+      fullPath: '/admin/klanten'
+      preLoaderRoute: typeof AdminKlantenRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/tickets': {
+      id: '/admin/tickets'
+      path: '/tickets'
+      fullPath: '/admin/tickets'
+      preLoaderRoute: typeof AdminTicketsRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/gelegenheden/': {
       id: '/gelegenheden/'
@@ -586,10 +749,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ZalenSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/klanten/$userId': {
+      id: '/admin/klanten/$userId'
+      path: '/$userId'
+      fullPath: '/admin/klanten/$userId'
+      preLoaderRoute: typeof AdminKlantenUserIdRouteImport
+      parentRoute: typeof AdminKlantenRoute
+    }
   }
 }
 
 interface AccountRouteChildren {
+  AccountBerichtenRoute: typeof AccountBerichtenRoute
+  AccountBeveiligingRoute: typeof AccountBeveiligingRoute
   AccountBoekingenRoute: typeof AccountBoekingenRoute
   AccountContractenRoute: typeof AccountContractenRoute
   AccountProfielRoute: typeof AccountProfielRoute
@@ -597,6 +769,8 @@ interface AccountRouteChildren {
 }
 
 const AccountRouteChildren: AccountRouteChildren = {
+  AccountBerichtenRoute: AccountBerichtenRoute,
+  AccountBeveiligingRoute: AccountBeveiligingRoute,
   AccountBoekingenRoute: AccountBoekingenRoute,
   AccountContractenRoute: AccountContractenRoute,
   AccountProfielRoute: AccountProfielRoute,
@@ -606,9 +780,40 @@ const AccountRouteChildren: AccountRouteChildren = {
 const AccountRouteWithChildren =
   AccountRoute._addFileChildren(AccountRouteChildren)
 
+interface AdminKlantenRouteChildren {
+  AdminKlantenUserIdRoute: typeof AdminKlantenUserIdRoute
+}
+
+const AdminKlantenRouteChildren: AdminKlantenRouteChildren = {
+  AdminKlantenUserIdRoute: AdminKlantenUserIdRoute,
+}
+
+const AdminKlantenRouteWithChildren = AdminKlantenRoute._addFileChildren(
+  AdminKlantenRouteChildren,
+)
+
+interface AdminRouteChildren {
+  AdminBoekingenRoute: typeof AdminBoekingenRoute
+  AdminContractenRoute: typeof AdminContractenRoute
+  AdminKlantenRoute: typeof AdminKlantenRouteWithChildren
+  AdminTicketsRoute: typeof AdminTicketsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminBoekingenRoute: AdminBoekingenRoute,
+  AdminContractenRoute: AdminContractenRoute,
+  AdminKlantenRoute: AdminKlantenRouteWithChildren,
+  AdminTicketsRoute: AdminTicketsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRouteWithChildren,
+  AdminRoute: AdminRouteWithChildren,
   AlgemeneVoorwaardenRoute: AlgemeneVoorwaardenRoute,
   CateringRoute: CateringRoute,
   ContactRoute: ContactRoute,
@@ -635,13 +840,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
