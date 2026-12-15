@@ -55,7 +55,7 @@ function AdminKlanten() {
     queryFn: async () => {
       const { data, error } = await getSupabase()
         .from("profiles")
-        .select("id, full_name, phone, created_at, bookings(id, event_type, event_date, hall, status)")
+        .select("id, full_name, phone, created_at, bookings!bookings_profile_fkey(id, event_type, event_date, hall, status)")
         .order("created_at", { ascending: false });
       if (error) throw error;
       return data as any[];

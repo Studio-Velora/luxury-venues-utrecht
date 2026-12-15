@@ -22,7 +22,7 @@ function AdminOverview() {
     queryFn: async () => {
       const { data, error } = await getSupabase()
         .from("bookings")
-        .select("*, profiles(full_name)")
+        .select("*, profiles!bookings_profile_fkey(full_name)")
         .eq("status", "aanvraag")
         .order("created_at", { ascending: false })
         .limit(10);
@@ -37,7 +37,7 @@ function AdminOverview() {
       const today = new Date().toISOString().split("T")[0];
       const { data, error } = await getSupabase()
         .from("bookings")
-        .select("*, profiles(full_name)")
+        .select("*, profiles!bookings_profile_fkey(full_name)")
         .eq("status", "bevestigd")
         .gte("event_date", today)
         .order("event_date", { ascending: true })
