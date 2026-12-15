@@ -124,7 +124,7 @@ function KlantPage() {
       qc.invalidateQueries({ queryKey: ["admin", "klant-bookings", userId] });
       qc.invalidateQueries({ queryKey: ["admin", "aanvragen"] });
     },
-    onError: () => toast.error("Kon boeking niet bevestigen"),
+    onError: (e: any) => toast.error(`Kon boeking niet bevestigen: ${e?.message ?? "onbekende fout"}`),
   });
 
   const wijs_af = useMutation({
@@ -332,9 +332,19 @@ function KlantPage() {
                     </div>
 
                     {/* Berichten */}
-                    <div className="px-6 py-5 border-b border-border">
-                      <p className="eyebrow text-[0.56rem] text-muted-foreground mb-4">Berichten</p>
-                      <div className="space-y-3 max-h-56 overflow-y-auto mb-4">
+                    <div className="border-b border-border flex flex-col">
+                      <p className="eyebrow text-[0.56rem] text-muted-foreground px-6 pt-5 pb-3">Berichten</p>
+                      <div className="flex gap-2 px-6 pb-3 border-b border-border/50">
+                        <Textarea value={replyText} onChange={(e) => setReplyText(e.target.value)}
+                          placeholder="Stuur een bericht aan de klant…" rows={2}
+                          className={`${areaClass} flex-1`}
+                          onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) sendReply.mutate(); }}
+                        />
+                        <Button variant="gold" size="icon" className="h-auto px-4" onClick={() => sendReply.mutate()} disabled={!replyText.trim()}>
+                          <Send className="size-4" />
+                        </Button>
+                      </div>
+                      <div className="space-y-3 max-h-48 overflow-y-auto px-6 py-4">
                         {!messages?.length && <p className="text-sm text-muted-foreground">Nog geen berichten.</p>}
                         {messages?.map((m) => (
                           <div key={m.id} className={cn("flex", m.sender === "admin" ? "justify-end" : "justify-start")}>
@@ -346,16 +356,6 @@ function KlantPage() {
                             </div>
                           </div>
                         ))}
-                      </div>
-                      <div className="flex gap-2">
-                        <Textarea value={replyText} onChange={(e) => setReplyText(e.target.value)}
-                          placeholder="Stuur een bericht aan de klant…" rows={2}
-                          className={`${areaClass} flex-1`}
-                          onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) sendReply.mutate(); }}
-                        />
-                        <Button variant="gold" size="icon" className="h-auto px-4" onClick={() => sendReply.mutate()} disabled={!replyText.trim()}>
-                          <Send className="size-4" />
-                        </Button>
                       </div>
                     </div>
 
