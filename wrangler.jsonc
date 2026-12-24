@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers. De build vult `main` en `assets` zelf aan (zie vite.config.ts).
+  // De naam moet gelijk zijn aan die van de Worker in het dashboard.
+  "name": "luxury-venues-utrecht",
+  "compatibility_date": "2026-12-24",
+}
