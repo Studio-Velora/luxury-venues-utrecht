@@ -1,0 +1,17 @@
+# Eén keer per maand één PR met alle kleine updates (minor en patch).
+# Grote versiesprongen doen we met de hand.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      kleine-updates:
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
